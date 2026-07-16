@@ -2,7 +2,34 @@
   "name": "fetchmint.com",
   "version": "1.0.0",
   "private": true,
+  "description": "Corporate website for Fetchmint, providing Power Platform and Dynamics 365 technical consulting.",
+  "author": {
+    "name": "Kristof Schockaert",
+    "email": "kristof@fetchmint.com",
+    "url": "https://fetchmint.com"
+  },
+  "license": "UNLICENSED",
   "type": "module",
+  "homepage": "https://fetchmint.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fetchmint/fetchmint.com.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fetchmint/fetchmint.com/issues"
+  },
+  "keywords": [
+    "astro",
+    "dynamics-365",
+    "fetchmint",
+    "power-platform",
+    "technical-consulting"
+  ],
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "packageManager": "npm@11.9.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -17,4 +44,3 @@
     "tailwindcss": "^4.3.3"
   }
 }
-
