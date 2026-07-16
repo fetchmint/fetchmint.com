@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+docs/
+tmp/
+.DS_Store
+*.log
+

@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Consultant from "../components/Consultant.astro";
+import Footer from "../components/Footer.astro";
+
+const title = "Fetchmint — Power Platform & Dynamics 365 Consulting";
+const description =
+  "Fetchmint provides Power Platform and Dynamics 365 consulting across Sales, Marketing, Customer Service and Field Service, from platform configuration to custom code.";
+---
+
+<BaseLayout title={title} description={description}>
+  <main>
+    <Hero />
+    <Services />
+    <Consultant />
+  </main>
+  <Footer />
+</BaseLayout>
+

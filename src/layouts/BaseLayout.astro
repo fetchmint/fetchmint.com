@@ -1,0 +1,104 @@
+---
+import Brandmark from "../components/Brandmark.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        var savedTheme;
+
+        try {
+          savedTheme = localStorage.getItem("theme");
+        } catch (error) {}
+
+        function applyTheme(theme, persist) {
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+          window.__theme = theme;
+
+          if (persist) {
+            try {
+              localStorage.setItem("theme", theme);
+            } catch (error) {}
+          }
+
+          document.dispatchEvent(
+            new CustomEvent("themechange", { detail: { theme: theme } }),
+          );
+        }
+
+        window.__setTheme = function (theme) {
+          if (theme === "light" || theme === "dark") applyTheme(theme, true);
+        };
+
+        function followSystemPreference(event) {
+          var stored;
+          try {
+            stored = localStorage.getItem("theme");
+          } catch (error) {}
+          if (stored !== "light" && stored !== "dark") {
+            applyTheme(event.matches ? "dark" : "light", false);
+          }
+        }
+
+        if (darkQuery.addEventListener) {
+          darkQuery.addEventListener("change", followSystemPreference);
+        } else {
+          darkQuery.addListener(followSystemPreference);
+        }
+
+        applyTheme(
+          savedTheme === "light" || savedTheme === "dark"
+            ? savedTheme
+            : darkQuery.matches
+              ? "dark"
+              : "light",
+          false,
+        );
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://fetchmint.com/Kristof-Schockaert.jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://fetchmint.com/Kristof-Schockaert.jpeg" />
+    <noscript><style>.theme-toggle{display:none!important}</style></noscript>
+  </head>
+  <body>
+    <nav>
+      <div class="wrap nav-inner">
+        <a class="home" href="/"><Brandmark /></a>
+        <ThemeToggle />
+      </div>
+    </nav>
+
+    <slot />
+  </body>
+</html>
+

@@ -1,3 +1,18 @@
-# Fetchmint | Javascript Development, Salesforce and Dynamics 365 Consulting
+# fetchmint.com
 
-Fetchmint is the freelance company of Kristof Schockaert, providing JavaScript Development, Salesforce and Dynamics 365 Consulting services.
+Corporate website for Fetchmint, built as a static Astro site and deployed on Vercel.
+
+## Development
+
+```sh
+npm install
+npm run dev
+```
+
+## Production build
+
+```sh
+npm run build
+npm run preview
+```
+
