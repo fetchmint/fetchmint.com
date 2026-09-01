@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty for Salesforce Teams</title>
+<meta name="description" content="A capability-by-capability brief on replacing Salesforce with Twenty: the platform, the developer path, the blueprints, and the honest gaps.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* ═══════════════ TOKENS ═══════════════ */
+:root{
+  color-scheme: light;
+  --bg:#FFFFFF;
+  --surface:#FAFAFB;
+  --sunken:#F3F4F6;
+  --raised:#FFFFFF;
+  --border:#E7E8EC;
+  --border-strong:#D7D9E0;
+  --text:#0B0C0E;
+  --text-2:#5A5E68;
+  --text-3:#8A8E98;
+  --accent:#1961ED;
+  --accent-hover:#0F4CC4;
+  --accent-wash:rgba(25,97,237,.07);
+  --accent-line:rgba(25,97,237,.28);
+  --ok:#127A3E;
+  --ok-wash:rgba(18,122,62,.09);
+  --warn:#9A5B00;
+  --warn-wash:rgba(200,120,0,.11);
+  --risk:#B42318;
+  --risk-wash:rgba(180,35,24,.09);
+  --shadow-sm:0 1px 2px rgba(11,12,14,.04);
+  --shadow:0 1px 2px rgba(11,12,14,.04), 0 12px 32px -22px rgba(11,12,14,.35);
+  --r:14px; --r-sm:8px; --r-xs:5px;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:1140px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#08090A;
+    --surface:#0F1113;
+    --sunken:#15171A;
+    --raised:#111315;
+    --border:#22252A;
+    --border-strong:#31353C;
+    --text:#F3F4F6;
+    --text-2:#A0A4AD;
+    --text-3:#72767F;
+    --accent:#5B96FF;
+    --accent-hover:#7FADFF;
+    --accent-wash:rgba(91,150,255,.10);
+    --accent-line:rgba(91,150,255,.32);
+    --ok:#4ADE80;
+    --ok-wash:rgba(74,222,128,.11);
+    --warn:#FBBF4E;
+    --warn-wash:rgba(251,191,78,.11);
+    --risk:#F87171;
+    --risk-wash:rgba(248,113,113,.11);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 32px -22px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#08090A; --surface:#0F1113; --sunken:#15171A; --raised:#111315;
+  --border:#22252A; --border-strong:#31353C;
+  --text:#F3F4F6; --text-2:#A0A4AD; --text-3:#72767F;
+  --accent:#5B96FF; --accent-hover:#7FADFF; --accent-wash:rgba(91,150,255,.10); --accent-line:rgba(91,150,255,.32);
+  --ok:#4ADE80; --ok-wash:rgba(74,222,128,.11);
+  --warn:#FBBF4E; --warn-wash:rgba(251,191,78,.11);
+  --risk:#F87171; --risk-wash:rgba(248,113,113,.11);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 32px -22px rgba(0,0,0,.9);
+}
+
+/* ═══════════════ BASE ═══════════════ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+section[id]{scroll-margin-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--f); font-size:16px; line-height:1.62;
+  -webkit-font-smoothing:antialiased; letter-spacing:-0.006em;
+}
+img{max-width:100%}
+a{color:var(--accent); text-decoration:none}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:200;background:var(--text);color:var(--bg);padding:.65rem .85rem;border-radius:var(--r-sm)}
+.skip:focus{top:1rem;color:var(--bg)}
+
+h1,h2,h3,h4{margin:0; font-weight:600; letter-spacing:-0.032em; line-height:1.1; text-wrap:balance; color:var(--text)}
+h1{font-size:clamp(2.35rem,4.6vw,3.9rem); font-weight:700; letter-spacing:-0.042em; line-height:1.04}
+h2{font-size:clamp(1.75rem,3vw,2.6rem); letter-spacing:-0.036em}
+h3{font-size:clamp(1.1rem,1.5vw,1.32rem); letter-spacing:-0.024em}
+h4{font-size:1rem; letter-spacing:-0.018em; line-height:1.35}
+p{margin:0}
+strong,b{font-weight:600; color:var(--text)}
+
+.wrap{max-width:var(--maxw); margin-inline:auto; padding-inline:clamp(1.1rem,4vw,2rem)}
+.band{padding-block:clamp(3.5rem,7vw,6.5rem)}
+.band.soft{background:var(--surface); border-block:1px solid var(--border)}
+.band.tight{padding-block:clamp(2.4rem,4vw,3.6rem)}
+.stack{display:flex; flex-direction:column}
+.g2{gap:.5rem}.g3{gap:.75rem}.g4{gap:1rem}.g6{gap:1.5rem}.g8{gap:2rem}
+
+.pill{
+  display:inline-flex; align-items:center; gap:.45rem; align-self:flex-start;
+  font-family:var(--fm); font-size:.72rem; font-weight:500; letter-spacing:.02em;
+  color:var(--text-2); background:var(--sunken); border:1px solid var(--border);
+  padding:.3rem .68rem; border-radius:999px;
+}
+.pill.accent{color:var(--accent); background:var(--accent-wash); border-color:var(--accent-line)}
+.pill i{width:6px; height:6px; border-radius:50%; background:currentColor; flex:none}
+
+.lede{font-size:clamp(1.02rem,1.35vw,1.16rem); color:var(--text-2); line-height:1.58; max-width:66ch; letter-spacing:-.008em}
+.small{font-size:.885rem; color:var(--text-2); line-height:1.6}
+.micro{font-size:.775rem; color:var(--text-3); line-height:1.55}
+.mono{font-family:var(--fm)}
+.num{font-variant-numeric:tabular-nums}
+
+.sec-head{display:flex; flex-direction:column; gap:.95rem; margin-bottom:2.6rem; max-width:74ch}
+
+/* ═══════════════ NAV ═══════════════ */
+.nav{position:sticky; top:0; z-index:80; background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--border)}
+.nav-in{display:flex; align-items:center; gap:1rem; height:60px}
+.mark{display:flex; align-items:center; gap:.6rem; font-weight:600; letter-spacing:-.02em; font-size:.95rem; white-space:nowrap; flex:none}
+.nav ul{display:none; list-style:none; margin:0 0 0 auto; padding:0; gap:1.45rem; font-size:.85rem}
+.nav ul a{color:var(--text-2); white-space:nowrap}
+.nav ul a:hover{color:var(--text)}
+@media(min-width:1040px){.nav ul{display:flex}}
+.nav-act{margin-left:auto; display:flex; gap:.5rem; align-items:center; flex:none}
+.nav-act .btn.primary{display:none}
+@media(min-width:560px){.nav-act .btn.primary{display:inline-flex}}
+@media(min-width:1040px){.nav-act{margin-left:1.4rem}}
+#menuBtn{display:inline-flex}
+@media(min-width:1040px){#menuBtn{display:none}}
+@media(max-width:1039px){
+  .nav.open ul{display:flex;position:absolute;left:0;right:0;top:60px;margin:0;padding:.75rem clamp(1.1rem,4vw,2rem) 1rem;
+    flex-direction:column;gap:.15rem;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+  .nav.open ul a{display:block;padding:.58rem 0}
+}
+.btn{display:inline-flex; align-items:center; gap:.45rem; font-family:var(--f); font-size:.855rem; font-weight:500;
+  padding:.5rem .9rem; border-radius:var(--r-sm); border:1px solid var(--border-strong); background:var(--raised);
+  color:var(--text); cursor:pointer; white-space:nowrap; transition:background .15s, border-color .15s}
+.btn:hover{background:var(--sunken); color:var(--text)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{background:var(--accent-hover); border-color:var(--accent-hover); color:#fff}
+.btn.icon{padding:.5rem .62rem; font-family:var(--fm); font-size:.72rem; color:var(--text-2)}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero{padding-block:clamp(3rem,7vw,5.5rem) clamp(2rem,4vw,3rem); text-align:center}
+.hero .inner{display:flex; flex-direction:column; align-items:center; gap:1.5rem}
+.hero .pill{align-self:center}
+.hero h1{max-width:17ch}
+.hero .lede{text-align:center; max-width:64ch}
+.hero-cta{display:flex; gap:.65rem; flex-wrap:wrap; justify-content:center}
+.trustline{display:flex; gap:.5rem; align-items:center; justify-content:center; flex-wrap:wrap;
+  font-size:.79rem; color:var(--text-3); margin-top:.4rem}
+.trust-meta{display:flex; flex-direction:column; align-items:center; gap:.2rem}
+.trust-meta .prepared{font-size:.79rem; color:var(--text-3)}
+.trust-meta .disclosure{font-size:.72rem; color:var(--text-3)}
+
+/* mock product panel */
+.mock{border:1px solid var(--border); border-radius:var(--r); background:var(--raised); box-shadow:var(--shadow);
+  overflow:hidden; text-align:left}
+.mock-bar{display:flex; align-items:center; gap:.5rem; padding:.6rem .85rem; border-bottom:1px solid var(--border);
+  background:var(--surface)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--border-strong)}
+.mock-bar .t{margin-left:.4rem; font-family:var(--fm); font-size:.7rem; color:var(--text-3)}
+.mock-body{padding:0}
+.mock-caption{padding:.55rem .85rem;border-top:1px solid var(--border);font-family:var(--fm);font-size:.66rem;color:var(--text-3);background:var(--surface)}
+.mrow{display:grid; grid-template-columns:1.5fr 1fr 1fr .8fr; gap:.5rem; padding:.62rem .9rem;
+  border-bottom:1px solid var(--border); font-size:.83rem; align-items:center}
+.mrow:last-child{border-bottom:0}
+.mrow.head{background:var(--surface); font-family:var(--fm); font-size:.68rem; color:var(--text-3);
+  text-transform:uppercase; letter-spacing:.06em}
+.mrow .av{display:inline-flex; align-items:center; gap:.5rem}
+.mrow .av span.a{width:20px;height:20px;border-radius:5px;background:var(--accent-wash);color:var(--accent);
+  display:grid;place-items:center;font-size:.62rem;font-weight:600;flex:none}
+.tag{display:inline-flex; align-items:center; font-size:.72rem; padding:.1rem .45rem; border-radius:var(--r-xs);
+  background:var(--sunken); color:var(--text-2); border:1px solid var(--border)}
+.tag.b{background:var(--accent-wash); color:var(--accent); border-color:var(--accent-line)}
+.tag.g{background:var(--ok-wash); color:var(--ok); border-color:transparent}
+@media(max-width:640px){.mrow{grid-template-columns:1.4fr 1fr}.mrow > :nth-child(n+3){display:none}}
+
+/* ═══════════════ CARDS ═══════════════ */
+.grid{display:grid; gap:1rem}
+@media(min-width:700px){.grid.c2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grid.c3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){.grid.c4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--raised); border:1px solid var(--border); border-radius:var(--r); padding:1.45rem 1.5rem 1.6rem;
+  display:flex; flex-direction:column; gap:.7rem; box-shadow:var(--shadow-sm)}
+.card.flat{box-shadow:none; background:var(--surface)}
+.card .k,.card-k{font-family:var(--fm); font-size:.7rem; letter-spacing:.05em; text-transform:uppercase; color:var(--text-3)}
+.card ul{margin:0; padding-left:1.05rem; color:var(--text-2); font-size:.875rem; line-height:1.6}
+.card li{margin-bottom:.3rem}
+.card li::marker{color:var(--text-3)}
+
+.feat{display:flex; gap:.9rem; align-items:flex-start}
+.feat .ic{width:30px;height:30px;border-radius:var(--r-sm);background:var(--accent-wash); color:var(--accent);
+  display:grid;place-items:center;flex:none}
+.feat .ic svg{width:16px;height:16px}
+
+/* ═══════════════ TABLES ═══════════════ */
+.tscroll{overflow-x:auto; border:1px solid var(--border); border-radius:var(--r); background:var(--raised)}
+table{border-collapse:collapse; width:100%; font-size:.86rem}
+thead th{position:sticky; top:0; z-index:4; background:var(--surface); text-align:left;
+  font-family:var(--fm); font-size:.68rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--text-3); padding:.72rem .95rem; border-bottom:1px solid var(--border); white-space:nowrap}
+tbody td{padding:.72rem .95rem; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.5; color:var(--text-2)}
+tbody td:first-child{color:var(--text)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--surface)}
+td.n,th.n{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+tr.grp td{background:var(--sunken); font-family:var(--fm); font-size:.68rem; letter-spacing:.07em;
+  text-transform:uppercase; color:var(--text-3); font-weight:500}
+caption{caption-side:bottom; text-align:left; padding:.75rem .95rem; font-size:.75rem; color:var(--text-3)}
+
+.chip{display:inline-flex; align-items:center; gap:.34rem; font-family:var(--fm); font-size:.67rem; font-weight:500;
+  padding:.16rem .46rem; border-radius:999px; border:1px solid var(--border); background:var(--sunken);
+  color:var(--text-2); white-space:nowrap}
+.chip::before{content:""; width:6px;height:6px;border-radius:50%; background:var(--text-3); flex:none}
+.chip.native{color:var(--ok); background:var(--ok-wash); border-color:transparent}
+.chip.native::before{background:var(--ok)}
+.chip.config{color:var(--accent); background:var(--accent-wash); border-color:transparent}
+.chip.config::before{background:var(--accent)}
+.chip.build{color:var(--warn); background:var(--warn-wash); border-color:transparent}
+.chip.build::before{background:var(--warn)}
+.chip.integrate::before{background:var(--text-2)}
+.chip.gap{color:var(--risk); background:var(--risk-wash); border-color:transparent}
+.chip.gap::before{background:var(--risk)}
+
+.sev{font-family:var(--fm); font-size:.69rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+.sev.h{color:var(--risk)} .sev.m{color:var(--warn)} .sev.l{color:var(--ok)}
+
+/* ═══════════════ CODE ═══════════════ */
+.codewrap{border:1px solid var(--border); border-radius:var(--r); overflow:hidden; background:var(--raised)}
+.codetab{display:flex; align-items:center; gap:.55rem; padding:.55rem .9rem; background:var(--surface);
+  border-bottom:1px solid var(--border); font-family:var(--fm); font-size:.72rem; color:var(--text-3)}
+.codetab .lang{margin-left:auto; font-size:.66rem; padding:.1rem .4rem; border-radius:var(--r-xs);
+  background:var(--sunken); border:1px solid var(--border)}
+pre{margin:0; padding:1rem 1.05rem; overflow-x:auto; font-family:var(--fm); font-size:.755rem; line-height:1.68;
+  color:var(--text); background:var(--raised)}
+code{font-family:var(--fm); font-size:.88em; background:var(--sunken); padding:.1em .32em; border-radius:4px; color:var(--text)}
+pre code{background:none; padding:0; font-size:1em}
+.c-com{color:var(--text-3)} .c-kw{color:var(--accent)} .c-str{color:var(--ok)} .c-fn{color:var(--warn)}
+
+.split{display:grid; gap:1rem}
+@media(min-width:920px){.split{grid-template-columns:1fr 1fr}}
+
+/* ═══════════════ ATLAS ═══════════════ */
+.atlas-bar{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:1.1rem}
+.atlas-bar input{flex:1 1 250px; font-family:var(--f); font-size:.885rem; padding:.55rem .8rem;
+  background:var(--raised); border:1px solid var(--border-strong); border-radius:var(--r-sm); color:var(--text)}
+.atlas-bar input::placeholder{color:var(--text-3)}
+.fpill{font-family:var(--f); font-size:.8rem; padding:.42rem .75rem; border:1px solid var(--border-strong);
+  background:var(--raised); color:var(--text-2); border-radius:999px; cursor:pointer; transition:all .14s}
+.fpill:hover{color:var(--text); border-color:var(--text-3)}
+.fpill[aria-pressed=true]{background:var(--text); color:var(--bg); border-color:var(--text)}
+.count{font-family:var(--fm); font-size:.73rem; color:var(--text-3); margin-left:auto}
+
+/* ═══════════════ BLUEPRINTS ═══════════════ */
+.bp{border:1px solid var(--border); border-radius:var(--r); background:var(--raised); overflow:hidden; box-shadow:var(--shadow-sm)}
+.bp-head{display:flex; flex-wrap:wrap; gap:.7rem 1rem; align-items:baseline; padding:1.2rem 1.4rem;
+  border-bottom:1px solid var(--border); background:var(--surface)}
+.bp-head h3{flex:1 1 auto}
+.bp-body{display:grid; gap:1px; background:var(--border)}
+@media(min-width:880px){.bp-body{grid-template-columns:.9fr 1.1fr}}
+.bp-col{background:var(--raised); padding:1.2rem 1.4rem; display:flex; flex-direction:column; gap:.7rem}
+.objs{display:flex; flex-wrap:wrap; gap:.32rem}
+.obj{font-family:var(--fm); font-size:.72rem; padding:.18rem .48rem; border-radius:var(--r-xs);
+  background:var(--sunken); border:1px solid var(--border); color:var(--text-2)}
+.bp-warn{padding:.95rem 1.4rem; background:var(--warn-wash); border-top:1px solid var(--border); font-size:.845rem; color:var(--text)}
+.bp-warn b{color:var(--warn)}
+
+/* ═══════════════ ECON ═══════════════ */
+.econ{display:grid; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--r); overflow:hidden}
+@media(min-width:880px){.econ{grid-template-columns:1fr 1fr}}
+.econ-col{background:var(--raised); padding:1.5rem 1.5rem 1.7rem; display:flex; flex-direction:column; gap:.85rem}
+.econ-col.tw{background:var(--accent-wash)}
+.econ-col .price{font-size:clamp(2rem,3.4vw,2.7rem); font-weight:700; letter-spacing:-.04em; line-height:1}
+.econ-col.tw .price{color:var(--accent)}
+.meter{height:9px; border-radius:999px; background:var(--sunken); overflow:hidden; border:1px solid var(--border)}
+.meter i{display:block; height:100%; background:var(--text-3)}
+.econ-col.tw .meter i{background:var(--accent)}
+.kv{display:flex; justify-content:space-between; gap:1rem; font-size:.85rem; color:var(--text-2);
+  padding:.42rem 0; border-bottom:1px dashed var(--border)}
+.kv:last-of-type{border-bottom:0}
+.kv b{color:var(--text); font-variant-numeric:tabular-nums; font-weight:500}
+
+.note{border-left:2px solid var(--accent); background:var(--accent-wash); padding:.95rem 1.15rem;
+  border-radius:0 var(--r-sm) var(--r-sm) 0; font-size:.875rem; color:var(--text)}
+.note.warn{border-left-color:var(--warn); background:var(--warn-wash)}
+.note.risk{border-left-color:var(--risk); background:var(--risk-wash)}
+.econ-controls{display:grid;gap:.8rem;margin-top:.45rem;padding-top:.9rem;border-top:1px solid var(--border)}
+.econ-control{display:grid;gap:.38rem}
+.econ-control label{display:flex;justify-content:space-between;gap:1rem;font-family:var(--fm);font-size:.7rem;color:var(--text-2)}
+.econ-control input[type="range"]{width:100%;accent-color:var(--accent)}
+.econ-control input[type="number"],.econ-control select{width:100%;min-height:40px;padding:.45rem .6rem;border:1px solid var(--border-strong);
+  border-radius:var(--r-sm);background:var(--raised);color:var(--text)}
+.price-result{padding:.8rem .9rem;border-radius:var(--r-sm);background:var(--sunken);font-size:.82rem;color:var(--text-2)}
+.price-result b{display:block;margin-top:.15rem;font-size:1.15rem;color:var(--text)}
+
+/* ═══════════════ STEPS ═══════════════ */
+.steps{display:grid; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--r); overflow:hidden}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.steps{grid-template-columns:repeat(5,1fr)}}
+.step{background:var(--raised); padding:1.25rem 1.3rem; display:flex; flex-direction:column; gap:.55rem}
+.step .n{font-family:var(--fm); font-size:.7rem; color:var(--accent); letter-spacing:.06em}
+.step p{font-size:.845rem; color:var(--text-2); line-height:1.55}
+
+/* ═══════════════ FAQ ═══════════════ */
+.faq{border:1px solid var(--border); border-radius:var(--r); background:var(--raised); overflow:hidden}
+.faq details{border-bottom:1px solid var(--border)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer; padding:1.05rem 1.3rem; font-weight:500; font-size:.98rem; letter-spacing:-.015em;
+  list-style:none; display:flex; gap:1rem; align-items:center; color:var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; margin-left:auto; color:var(--text-3); font-family:var(--fm); font-weight:400; flex:none}
+.faq details[open] summary::after{content:"−"}
+.faq details[open] summary{color:var(--accent)}
+.faq .a{padding:0 1.3rem 1.3rem; font-size:.895rem; color:var(--text-2); line-height:1.65; max-width:82ch}
+.faq .a p+p{margin-top:.7rem}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer{border-top:1px solid var(--border); background:var(--surface); padding-block:2.6rem 3.4rem}
+.srcgrid{display:grid; gap:.55rem 1.6rem; font-size:.78rem; line-height:1.5}
+@media(min-width:760px){.srcgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.srcgrid{grid-template-columns:repeat(3,1fr)}}
+.srcgrid div{color:var(--text-3)}
+.srcgrid b{font-family:var(--fm); font-size:.7rem; color:var(--text-2); font-weight:500}
+
+/* reveal: content stays visible if JavaScript fails */
+.rv{opacity:1;transform:none}
+.rv.motion-ready{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1)}
+.rv.motion-ready.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv.motion-ready{opacity:1;transform:none}}
+
+@media print{
+  .nav,.atlas-bar,.btn,.hero-cta{display:none!important}
+  body{background:#fff;color:#000;font-size:10pt}
+  .band{padding-block:1.1rem}
+  .card,.bp,.econ,.tscroll,.codewrap{break-inside:avoid}
+  thead th{position:static}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="nav" aria-label="Primary navigation">
+  <div class="wrap nav-in">
+    <a class="mark" href="#main">Twenty vs Salesforce</a>
+    <ul id="navLinks">
+      <li><a href="#platform">Platform</a></li>
+      <li><a href="#developers">Developers</a></li>
+      <li><a href="#atlas">Capability atlas</a></li>
+      <li><a href="#blueprints">Blueprints</a></li>
+      <li><a href="#agents">Agents</a></li>
+      <li><a href="#gaps">Gaps</a></li>
+      <li><a href="#economics">Economics</a></li>
+      <li><a href="#migration">Migration</a></li>
+    </ul>
+    <div class="nav-act">
+      <button class="btn icon" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <button class="btn icon" id="themeBtn" type="button" aria-label="Switch colour theme" aria-pressed="false">Theme</button>
+      <a class="btn primary" href="#atlas">See the atlas</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ══════════ HERO ══════════ -->
+<section class="wrap hero">
+  <div class="inner">
+    <h1>Assemble your enterprise CRM. Then change it on a Tuesday.</h1>
+    <p class="lede">Twenty gives technical teams a working CRM, TypeScript apps, React components, generated APIs, workflows and an open-source core. Managed Cloud keeps operations with Twenty. Self-hosting gives the customer control of the database and infrastructure. This brief maps 160 Salesforce and operations capabilities to a delivery path, shows the developer translation, and names the gaps that still need code, integration or a retained product.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#atlas">Inspect <span data-count>160</span> capability mappings</a>
+      <a class="btn" href="#gaps">Read the gap register first</a>
+    </div>
+    <div class="trust-meta">
+      <p class="trustline">Managed Cloud or self-hosted · TypeScript and React apps · REST and GraphQL · OAuth, webhooks and MCP</p>
+      <p class="prepared">Prepared by <a href="https://schockaertks.com/">Kristof Schockaert</a> (<a href="https://fetchmint.com/">Fetchmint</a>)</p>
+      <p class="disclosure">Independent analysis. Not affiliated with Twenty or Salesforce.</p>
+    </div>
+  </div>
+
+  <div class="mock" style="margin-top:2.6rem" aria-hidden="true">
+    <div class="mock-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="t">Opportunities · All · grouped by stage</span>
+    </div>
+    <div class="mock-body">
+      <div class="mrow head"><span>Name</span><span>Company</span><span>Stage</span><span>ARR</span></div>
+      <div class="mrow"><span class="av"><span class="a">NR</span>Northwind renewal</span><span>Northwind</span><span><span class="tag b">Proposal</span></span><span class="num">€248,000</span></div>
+      <div class="mrow"><span class="av"><span class="a">AC</span>Acme platform expansion</span><span>Acme Industrial</span><span><span class="tag g">Closed won</span></span><span class="num">€612,500</span></div>
+      <div class="mrow"><span class="av"><span class="a">HL</span>Helix multi-site rollout</span><span>Helix Group</span><span><span class="tag">Discovery</span></span><span class="num">€1,140,000</span></div>
+      <div class="mrow"><span class="av"><span class="a">VT</span>Vertex service contract</span><span>Vertex BV</span><span><span class="tag b">Negotiation</span></span><span class="num">€96,400</span></div>
+    </div>
+    <p class="mock-caption">Illustrative target workspace. This is not a Twenty product screenshot.</p>
+  </div>
+</section>
+
+<!-- ══════════ THE PROBLEM ══════════ -->
+<section class="band soft" id="problem">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">The problem</span>
+      <h2>The useful middle between a packaged suite and a CRM built from scratch.</h2>
+      <p class="lede">Salesforce buys breadth and a mature ecosystem. A greenfield build buys control but makes the company responsible for every basic CRM function. Twenty starts with the common machinery and leaves the differentiating work to the product team.</p>
+    </div>
+    <div class="grid c3">
+      <div class="card rv">
+        <span class="k">Option one</span>
+        <h3>The suite you adapt around</h3>
+        <p class="small">Salesforce provides deep product coverage, mature enterprise controls and a large package market. The trade is a proprietary runtime, complex packaging and a roadmap the customer does not control.</p>
+        <p class="micro">Apex · Flow · metadata deployments · governor limits · edition and add-on boundaries</p>
+      </div>
+      <div class="card rv">
+        <span class="k">Option two</span>
+        <h3>The CRM you must maintain</h3>
+        <p class="small">Build it yourself and V1 ships fast. Then someone has to maintain auth, permissions, imports, email sync, search, audit, views, mobile layout and the twelve small things a CRM quietly needs. Two years later the team maintains a CRM instead of a business.</p>
+        <p class="micro">Every permission check, import, view, audit event and integration becomes product work</p>
+      </div>
+      <div class="card rv" style="border-color:var(--accent-line); background:var(--accent-wash)">
+        <span class="k" style="color:var(--accent)">The third option</span>
+        <h3>The adaptable middle</h3>
+        <p class="small">Start with records, permissions, email and calendar, views, workflows, dashboards and generated APIs. Put engineering effort into the processes that make the business different. Keep specialist systems where they reduce risk.</p>
+        <p class="micro">Native CRM · configured data model · versioned apps · explicit integration boundaries</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ THREE PILLARS ══════════ -->
+<section class="band" id="platform">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">The platform</span>
+      <h2>A working CRM underneath every custom process.</h2>
+      <p class="lede">The value is not a slogan. It is the amount of ordinary CRM work the team does not have to build before it can deliver a company-specific workflow.</p>
+    </div>
+
+    <div class="grid c3">
+      <div class="card rv">
+        <div class="feat">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>
+          <div><h3>The common machinery</h3></div>
+        </div>
+        <p class="small">The parts nobody wants to build are already built and already governed: role-based object, field and row-level permissions, SSO with SAML and OIDC, audit logs, mailbox and calendar sync for Google and Microsoft 365, imports with relation matching, exports, views, dashboards, files, search and a full REST and GraphQL surface generated from your own schema.</p>
+        <p class="micro">You start at the line where a from-scratch build runs out of budget.</p>
+      </div>
+      <div class="card rv">
+        <div class="feat">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M3 12h3m12 0h3M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <div><h3>A codebase agents can read</h3></div>
+        </div>
+        <p class="small">The whole workspace is declarable as typed code: objects, fields, roles, page layouts, logic and agents. That is exactly the shape a coding agent can read, change and test. Twenty also exposes MCP, so your CRM becomes a set of permission-checked tools for coding agents and your own automation rather than an API someone has to wrap first.</p>
+        <p class="micro">A metadata API and a change set were never legible to a model. <code>defineObject</code> is.</p>
+      </div>
+      <div class="card rv">
+        <div class="feat">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>
+          <div><h3>A deployment choice</h3></div>
+        </div>
+        <p class="small">Run Twenty Cloud, or self-host the core in your own environment. Self-hosting gives direct control of Postgres, storage, region, keys, backups and retention. App definitions live in git. A credible exit plan still needs tested exports, files, configuration, app source, integrations, identity and a cutover procedure.</p>
+        <p class="micro">Self-hosting creates control. It also creates operational responsibility.</p>
+      </div>
+    </div>
+
+    <div class="sec-head rv" style="margin-top:4rem">
+      <span class="pill">Out of the box</span>
+      <h2>Skip the clunky UX that always comes with custom.</h2>
+      <p class="lede">The native core is a complete CRM before you write a line. These are the standard capabilities a Salesforce org uses every day, and what they map to.</p>
+    </div>
+
+    <div class="grid c3">
+      <div class="card flat rv"><span class="k">Contacts &amp; companies</span><h4>Your network, fully mapped</h4><p class="small">People and Companies as first-class objects with relations, morph relations to several object types, timelines, files and notes. Replaces Account and Contact, and can replace Lead when that fits the process.</p></div>
+      <div class="card flat rv"><span class="k">Pipeline</span><h4>Deals that move themselves</h4><p class="small">Opportunities with custom stages, kanban with drag-to-transition, weighted amounts, time-in-stage. Assignment by random, round-robin or least-loaded is native.</p></div>
+      <div class="card flat rv"><span class="k">Email &amp; calendar</span><h4>Every thread, on the right record</h4><p class="small">Gmail and Microsoft 365 two-way sync, several mailboxes per user, shared-inbox forwarding channels, calendar events created from workflows. Replaces Einstein Activity Capture and Inbox.</p></div>
+      <div class="card flat rv"><span class="k">Tasks &amp; activities</span><h4>Context lives with the record</h4><p class="small">Tasks, notes, attachments and a unified timeline on every object including custom ones, with timeline activity types your own apps can publish.</p></div>
+      <div class="card flat rv"><span class="k">Views</span><h4>Table, kanban, calendar</h4><p class="small">AND/OR filters, multi-field sort, grouping, relation traversal in filter dropdowns, per-view access restrictions. Replaces list views and report-lite usage.</p></div>
+      <div class="card flat rv"><span class="k">Dashboards</span><h4>Metrics you can actually trust</h4><p class="small">Bar, line, pie, aggregate KPI, table, kanban, calendar, rich text and iframe widgets, buildable by AI prompt. See the gap register for what dashboards still cannot do.</p></div>
+      <div class="card flat rv"><span class="k">Workflows</span><h4>Automation without a proprietary language</h4><p class="small">Record, schedule, manual and webhook triggers; branches, filters, iterators, delays, forms, email, HTTP, code and AI-agent steps; run history and manual retry.</p></div>
+      <div class="card flat rv"><span class="k">Permissions</span><h4>Object, field and row level</h4><p class="small">Custom roles with create, read, edit, delete and destroy per object, field-level visibility, and row-level rules on the Organization plan. API keys and agents carry roles too.</p></div>
+      <div class="card flat rv"><span class="k">Data</span><h4>From CSV to CRM in minutes</h4><p class="small">Import with field mapping, relation matching, uniqueness handling and error reporting, AI-assisted since 2.18. Exports, plus a documented API path for volume migrations.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEVELOPERS ══════════ -->
+<section class="band soft" id="developers">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">The developer platform</span>
+      <h2>Your Salesforce skills transfer. The runtime is the part that gets better.</h2>
+      <p class="lede">The conceptual model is familiar: objects, triggers, flows, components, roles and packages. What changes is that the implementation uses mainstream web tooling: TypeScript, React, npm, git, CI and Postgres. Nothing about the platform requires a language that exists only inside one vendor.</p>
+    </div>
+
+    <div class="split">
+      <div class="codewrap rv">
+        <div class="codetab"><span>AccountTrigger.trigger</span><span class="lang">Apex</span></div>
+<pre><code><span class="c-com">// plus a handler class, plus a test class at 75% coverage,</span>
+<span class="c-com">// deployed by change set or SFDX</span>
+<span class="c-kw">trigger</span> AccountTrigger <span class="c-kw">on</span> Account (after update) {
+  <span class="c-kw">List</span>&lt;Task&gt; todo = <span class="c-kw">new List</span>&lt;Task&gt;();
+  <span class="c-kw">for</span> (Account a : Trigger.new) {
+    <span class="c-kw">if</span> (a.AnnualRevenue &gt; 1000000 &amp;&amp;
+        Trigger.oldMap.get(a.Id).AnnualRevenue &lt;= 1000000) {
+      todo.add(<span class="c-kw">new</span> Task(WhatId = a.Id,
+                        Subject = <span class="c-str">'Tier review'</span>));
+    }
+  }
+  <span class="c-kw">insert</span> todo;  <span class="c-com">// 1 of your 150 DML statements</span>
+}</code></pre>
+      </div>
+      <div class="codewrap rv">
+        <div class="codetab"><span>company-tier.logic-function.ts</span><span class="lang">TypeScript</span></div>
+<pre><code><span class="c-kw">import</span> { defineLogicFunction } <span class="c-kw">from</span> <span class="c-str">'twenty-sdk/define'</span>;
+<span class="c-kw">import type</span> {
+  DatabaseEventPayload,
+  ObjectRecordUpdateEvent,
+} <span class="c-kw">from</span> <span class="c-str">'twenty-sdk/logic-function'</span>;
+<span class="c-kw">import</span> { CoreApiClient } <span class="c-kw">from</span> <span class="c-str">'twenty-client-sdk/core'</span>;
+
+<span class="c-kw">type</span> Company = { annualRecurringRevenue?: number };
+<span class="c-kw">type</span> CompanyUpdated = DatabaseEventPayload&lt;
+  ObjectRecordUpdateEvent&lt;Company&gt;
+&gt;;
+
+<span class="c-kw">const</span> client = <span class="c-kw">new</span> CoreApiClient();
+
+<span class="c-kw">const</span> handler = <span class="c-kw">async</span> (event: CompanyUpdated) =&gt; {
+  <span class="c-kw">const</span> { before, after } = event.properties;
+  <span class="c-kw">if</span> ((before.annualRecurringRevenue ?? 0) &lt;= 1_000_000 &amp;&amp;
+      (after.annualRecurringRevenue ?? 0) &gt; 1_000_000) {
+    <span class="c-kw">return</span> client.<span class="c-fn">mutation</span>({
+      createTask: { __args: { data: {
+        title: <span class="c-str">'Tier review'</span>,
+        body: <span class="c-str">`Company ${event.recordId} crossed $1M ARR`</span>,
+      } }, id: true },
+    });
+  }
+};
+
+<span class="c-kw">export default</span> <span class="c-fn">defineLogicFunction</span>({
+  universalIdentifier: <span class="c-str">'2ec4fd17-a3e0-47ae-a405-93644ac98f75'</span>,
+  name: <span class="c-str">'company-tier-review'</span>,
+  timeoutSeconds: 30,
+  handler,
+  databaseEventTriggerSettings: {
+    eventName: <span class="c-str">'company.updated'</span>,
+    updatedFields: [<span class="c-str">'annualRecurringRevenue'</span>],
+  },
+});</code></pre>
+      </div>
+    </div>
+
+    <div class="split" style="margin-top:1rem">
+      <div class="codewrap rv">
+        <div class="codetab"><span>quote.object.ts</span><span class="lang">Schema as code</span></div>
+<pre><code><span class="c-kw">import</span> { defineObject, FieldType } <span class="c-kw">from</span> <span class="c-str">'twenty-sdk/define'</span>;
+
+<span class="c-kw">export default</span> <span class="c-fn">defineObject</span>({
+  <span class="c-com">// stable across every environment and every deploy</span>
+  universalIdentifier: <span class="c-str">'54b589ca-eeed-4950-a176-358418b85c05'</span>,
+  nameSingular: <span class="c-str">'quote'</span>, namePlural: <span class="c-str">'quotes'</span>,
+  labelSingular: <span class="c-str">'Quote'</span>, labelPlural: <span class="c-str">'Quotes'</span>,
+  fields: [
+    { universalIdentifier: <span class="c-str">'1c1adc9b-ee79-4e7a-b1de-37fd853f4cb2'</span>,
+      name: <span class="c-str">'status'</span>, type: FieldType.SELECT, label: <span class="c-str">'Status'</span>,
+      defaultValue: <span class="c-str">"'DRAFT'"</span>,
+      options: [{ value: <span class="c-str">'DRAFT'</span>, label: <span class="c-str">'Draft'</span>, color: <span class="c-str">'gray'</span> }] },
+    { universalIdentifier: <span class="c-str">'db27da62-9f99-420f-a851-38356a8efaaa'</span>,
+      name: <span class="c-str">'netTotal'</span>, type: FieldType.CURRENCY, label: <span class="c-str">'Net total'</span> },
+  ],
+});</code></pre>
+      </div>
+      <div class="card rv" style="justify-content:center">
+        <span class="k">What that file buys you</span>
+        <h3>The whole workspace is reviewable in a pull request</h3>
+        <p class="small">Objects, fields, relations, indexes, page layouts, navigation items, roles, workflow actions, logic functions, front components, skills and agents can live in the same versioned app. Universal identifiers keep declared resources stable across environments and give reviewers a consistent deployment surface.</p>
+        <ul>
+          <li>Branch, open a PR, run an isolated test stack, merge and deploy through CI</li>
+          <li>Semantic versioning enforced server-side; install and upgrade hooks run your migrations</li>
+          <li>Scaffolded CI, CD and publish pipelines ship with the app template</li>
+          <li>Vitest integration tests can run against a real Twenty server, with customer-defined coverage and acceptance thresholds</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="rv" style="margin-top:3rem">Runtime limits, side by side</h3>
+    <p class="micro rv" style="margin:.5rem 0 1rem">Salesforce publishes fixed per-transaction limits. Twenty publishes different boundaries. A missing Apex-style quota is not the same as unlimited capacity.</p>
+    <div class="tscroll rv">
+      <table>
+        <thead><tr><th style="min-width:170px">Constraint</th><th style="min-width:200px">Salesforce</th><th style="min-width:230px">Twenty</th><th style="min-width:250px">What it changes</th></tr></thead>
+        <tbody>
+          <tr><td>Queries per transaction</td><td>100 SOQL synchronous, 200 asynchronous</td><td>No comparable published per-function query count. App logic uses generated clients; self-hosted deployments can govern database access separately.</td><td>Benchmark realistic query patterns. Do not design on the assumption that capacity is unlimited.</td></tr>
+          <tr><td>DML per transaction</td><td>150 statements and 10,000 processed rows</td><td>No comparable published per-function DML count. API rates, credits, payload size, timeout and database performance still apply.</td><td>Large recalculations still need pagination, idempotency, retry and load tests.</td></tr>
+          <tr><td>CPU and duration</td><td>10,000 ms synchronous and 60,000 ms asynchronous CPU</td><td>Logic functions and workflow Code actions can configure <code>timeoutSeconds</code> up to 900 seconds.</td><td>Split longer work into background jobs or use an external workflow engine.</td></tr>
+          <tr><td>Heap</td><td>6 MB synchronous and 12 MB asynchronous heap</td><td>No fixed public per-function heap figure was identified.</td><td>Test documents, files and large payloads in the contracted deployment.</td></tr>
+          <tr><td>Callouts</td><td>100 per transaction, with an aggregate timeout limit</td><td>No public per-run callout count was identified. Functions use <code>fetch</code>.</td><td>Function timeout, provider quotas, retries, credits and network behavior remain design constraints.</td></tr>
+          <tr><td>Language</td><td>Apex and Salesforce platform APIs</td><td>TypeScript, React, npm and generated workspace clients</td><td>The mainstream toolchain broadens the hiring pool, but the Twenty SDK still has its own lifecycle and conventions.</td></tr>
+          <tr><td>Deploy gate</td><td>Production Apex deployments require at least 75% code coverage, plus Salesforce test rules.</td><td>Twenty documents Vitest integration tests and type checks. The customer defines the CI gate.</td><td>Set explicit coverage, security, browser, migration and rollback requirements.</td></tr>
+          <tr><td>API rate</td><td>Daily org quota varies by edition, licence count and purchased capacity.</td><td>50/minute Pro, 100/minute Organization and custom Enterprise on Twenty Cloud.</td><td>Price and load-test the required enterprise rate. Self-hosted administrators own throttling and capacity.</td></tr>
+          <tr><td>Environments</td><td>Developer, Partial and Full Copy sandbox options vary by edition and contract.</td><td>The published plan lists Local and Production.</td><td>Additional workspaces, seeded test data, masking, refresh and isolation need a documented operating model.</td></tr>
+          <tr><td>Data access</td><td>Salesforce APIs and purchased storage</td><td>Generated REST and GraphQL on Cloud. Direct Postgres control applies to self-hosted deployments.</td><td>Cloud analytics needs an API or ELT path. Self-hosted analytics should use governed replicas rather than the production writer.</td></tr>
+        </tbody>
+        <caption>Apex governor limits from Salesforce developer documentation; Twenty limits from its published API, workflow, logic-function and pricing documentation.</caption>
+      </table>
+    </div>
+
+    <h3 class="rv" style="margin-top:3rem">The translation table</h3>
+    <p class="micro rv" style="margin:.5rem 0 1rem">The main Salesforce artefacts your team knows, and the pattern each becomes. This is the table to hand a Salesforce developer on day one.</p>
+    <div class="tscroll rv">
+      <table>
+        <thead><tr><th style="min-width:180px">You know</th><th style="min-width:260px">You now write</th><th style="min-width:250px">Watch out for</th></tr></thead>
+        <tbody>
+          <tr><td>Apex class</td><td>A TypeScript logic function, sandboxed server-side, with a generated typed client for core and metadata</td><td>Long-running or high-control workloads still belong in an external service</td></tr>
+          <tr><td>Apex trigger</td><td><code>databaseEventTriggerSettings</code> on <code>*.created</code>, <code>*.updated</code>, <code>*.deleted</code>, with a field-level filter in the definition</td><td>Guard against update loops. An agent or function writing back can re-fire its own trigger.</td></tr>
+          <tr><td>Batch Apex / Queueable / Future</td><td>Background jobs on the platform queue, and cron logic functions for scheduled sweeps</td><td>For durable orchestration with replay, use an external queue or Temporal</td></tr>
+          <tr><td>Schedulable Apex</td><td><code>cronTriggerSettings</code> with a standard cron pattern</td><td>Cron is evaluated in UTC. Model daylight-saving behavior explicitly.</td></tr>
+          <tr><td>Lightning Web Components</td><td>Front components: React inside a Web Worker with Remote DOM, as record widgets, side panels, dashboard widgets and command items</td><td>Partial DOM sandbox: no canvas, no ResizeObserver, refs are sandbox elements. Heavy editors belong in a separate app</td></tr>
+          <tr><td>Visualforce pages / Sites</td><td>A separate Next.js or Remix application against REST, GraphQL and OAuth</td><td>This is also the Experience Cloud replacement pattern; see the portal blueprint.</td></tr>
+          <tr><td>Flow Builder</td><td>Workflows with record, schedule, manual and webhook triggers; filter branches, iterators, delays, forms, email, HTTP, code and AI-agent actions</td><td>100 runs/minute soft, 5,000 runs/hour hard, and Search Records returns at most 200 rows</td></tr>
+          <tr><td>Validation rules</td><td>Custom form or API validation, plus app-defined database constraints for invariants that must block a write</td><td>There is no documented general pre-save hook equivalent to a Salesforce Validation Rule. A database event runs after the record event and cannot undo the original write.</td></tr>
+          <tr><td>Formula and roll-up summary fields</td><td>A database-event function computes and persists a value, or the analytics layer calculates it at read time</td><td>Native formula fields are not available in the current documentation. Published roadmap dates conflict or have passed, so do not plan against them.</td></tr>
+          <tr><td>SOQL / SOSL</td><td>Generated REST and GraphQL over your schema, or plain SQL against a read replica</td><td>Point analytics at a replica, never the production writer</td></tr>
+          <tr><td>Objects, fields, layouts</td><td>The settings UI, or <code>defineObject</code> / <code>definePageLayout</code> in a versioned app</td><td>Field types cannot be changed after creation. Create the replacement, migrate and deactivate.</td></tr>
+          <tr><td>Custom metadata &amp; custom settings</td><td>Application variables, server variables for secrets, and a per-app key-value store</td><td>Never inline production secrets in workflow code steps</td></tr>
+          <tr><td>Named credentials</td><td>Connections: declared OAuth 2.0 providers with automatic refresh, workspace-shared or per-user</td><td>Scope tokens per app; agents inherit the role you give them</td></tr>
+          <tr><td>Managed packages / AppExchange</td><td>Versioned Twenty apps published privately as a tarball, or publicly to npm with the <code>twenty-app</code> keyword</td><td>No comparable namespaces, subscriber isolation, ISV review or AppExchange reach.</td></tr>
+          <tr><td>Scratch orgs and sandboxes</td><td>Local Docker stacks, git branches, seeded fixtures, and separate deployments or workspaces per environment</td><td>The plan advertises local and production; multi-environment isolation is a design and licence question to settle in contract</td></tr>
+          <tr><td>Apex tests</td><td>Vitest integration tests against a live test server, type checks, API contract tests and browser flows in CI</td><td>The customer defines and enforces the coverage, security and release gate.</td></tr>
+          <tr><td>Platform Events / Change Data Capture</td><td>Signed webhooks and database-event functions, with an external broker when events need durable delivery</td><td>Twenty does not provide protocol parity with Salesforce events. Design retention, ordering, replay, fan-out and backpressure explicitly.</td></tr>
+          <tr><td>Agentforce actions</td><td>Logic functions declared as AI tools with a JSON Schema, plus skills, agents and an MCP surface</td><td>The app-level agent framework is documented as alpha; run production-critical agents externally over MCP until it passes your acceptance tests</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ATLAS ══════════ -->
+<section class="band" id="atlas">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Capability atlas</span>
+      <h2><span data-count>160</span> Salesforce and operations capabilities, each with a delivery path.</h2>
+      <p class="lede"><b>Native</b> ships in the product. <b>Configure</b> is workspace metadata and visual workflows. <b>Build</b> means a first-class TypeScript app: a credible implementation surface, not a feature that already exists. <b>Integrate</b> means a specialist system behind the same API. <b>Gap</b> means a material limitation that has to be proven or accepted. Many enterprise outcomes combine two of these.</p>
+    </div>
+
+    <div class="atlas-bar rv">
+      <input type="search" id="q" placeholder="Search Apex, CPQ, sharing rules, Experience Cloud, MRP…" aria-label="Search the capability atlas">
+      <button class="fpill" data-f="all" aria-pressed="true">All</button>
+      <button class="fpill" data-f="native" aria-pressed="false">Native</button>
+      <button class="fpill" data-f="config" aria-pressed="false">Configure</button>
+      <button class="fpill" data-f="build" aria-pressed="false">Build</button>
+      <button class="fpill" data-f="integrate" aria-pressed="false">Integrate</button>
+      <button class="fpill" data-f="gap" aria-pressed="false">Gap</button>
+      <span class="count" id="cnt"></span>
+    </div>
+
+    <div class="tscroll rv">
+      <table>
+        <thead><tr>
+          <th style="min-width:185px">Salesforce capability</th>
+          <th style="min-width:300px">Twenty path</th>
+          <th style="min-width:100px">Route</th>
+          <th style="min-width:150px">Delivery note</th>
+        </tr></thead>
+        <tbody id="atlasBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BLUEPRINTS ══════════ -->
+<section class="band soft" id="blueprints">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Replacement blueprints</span>
+      <h2>Build the product layer Salesforce bundled, with a boundary you choose on purpose.</h2>
+      <p class="lede">The objective is never to recreate every Salesforce screen. It is to reproduce the records, controls, decisions and integrations the business actually uses, and to leave everything else to systems that do it better. Each blueprint below names its own limit.</p>
+    </div>
+
+    <div class="stack g6">
+
+      <div class="bp rv">
+        <div class="bp-head">
+          <h3>CPQ and revenue operations</h3>
+          <span class="chip build">Build</span>
+          <span class="micro">Replaces Revenue Cloud · $150-$200 per user per month at list</span>
+        </div>
+        <div class="bp-body">
+          <div class="bp-col">
+            <span class="card-k mono micro">Data model</span>
+            <div class="objs">
+              <span class="obj">Product</span><span class="obj">PriceBook</span><span class="obj">PriceEntry</span><span class="obj">BundleOption</span><span class="obj">DiscountSchedule</span><span class="obj">Quote</span><span class="obj">QuoteLine</span><span class="obj">PricingRule</span><span class="obj">Approval</span><span class="obj">Contract</span><span class="obj">Subscription</span><span class="obj">Amendment</span><span class="obj">Order</span>
+            </div>
+          </div>
+          <div class="bp-col">
+            <span class="card-k mono micro">Implementation</span>
+            <ul class="small" style="margin:0;padding-left:1.05rem">
+              <li>A pricing engine in versioned TypeScript with deterministic tests, explicit timeouts, idempotency and traceable rule versions</li>
+              <li>Guided configuration in a React side panel, or a separate quoting app where the interaction is heavy</li>
+              <li>An approval state machine with immutable decision history and delegated approvers</li>
+              <li>Document generation, e-signature, tax, payment and ERP adapters as logic functions behind OAuth connections</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bp-warn"><b>Do not under-scope.</b> Constraint solving, multidimensional quoting, usage rating, co-termination, revenue schedules, tax determination and revenue recognition turn CPQ into a product in its own right. If several of those are required, integrate a mature engine and keep Twenty as the commercial record.</div>
+      </div>
+
+      <div class="bp rv">
+        <div class="bp-head">
+          <h3>Customer service</h3>
+          <span class="chip build">Build</span><span class="chip integrate">Integrate</span>
+          <span class="micro">Replaces Service Cloud · $175 per user per month at list, plus $75 add-ons</span>
+        </div>
+        <div class="bp-body">
+          <div class="bp-col">
+            <span class="card-k mono micro">Data model</span>
+            <div class="objs">
+              <span class="obj">Case</span><span class="obj">Queue</span><span class="obj">Entitlement</span><span class="obj">SLA</span><span class="obj">Milestone</span><span class="obj">Article</span><span class="obj">Asset</span><span class="obj">Incident</span><span class="obj">Problem</span><span class="obj">Change</span>
+            </div>
+          </div>
+          <div class="bp-col">
+            <span class="card-k mono micro">Implementation</span>
+            <ul class="small" style="margin:0;padding-left:1.05rem">
+              <li>Intake through forms, a forwarding mailbox channel, the API or signed webhooks, with deduplication and threading</li>
+              <li>Round-robin and least-loaded assignment are native; skills-based routing is a logic function</li>
+              <li>Escalation timers, business calendars and SLA breach state from a cron function</li>
+              <li>Chat, SMS, WhatsApp, telephony and bots through adapters; Chatwoot, Twilio, Aircall or your existing stack</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bp-warn"><b>Key boundary.</b> For a high-volume contact centre, keep channel routing and agent presence outside Twenty and synchronise the durable customer and case record. Twenty is the system of record and the workflow layer, not the switchboard.</div>
+      </div>
+
+      <div class="bp rv">
+        <div class="bp-head">
+          <h3>Customer and partner portal</h3>
+          <span class="chip build">Separate web app</span>
+          <span class="micro">Replaces Experience Cloud · per-member or per-login licensing</span>
+        </div>
+        <div class="bp-body">
+          <div class="bp-col">
+            <span class="card-k mono micro">Architecture</span>
+            <ul class="small" style="margin:0;padding-left:1.05rem">
+              <li>Next.js or Remix front end with customer identity from Auth0, Entra External ID, Clerk or Keycloak</li>
+              <li>A backend-for-frontend that validates tenancy and field access before touching Twenty over OAuth or a narrow service token</li>
+              <li>Portal-specific read models and cache for scale, search and isolation</li>
+              <li>Twenty records stay the commercial source of truth; content can live in a headless CMS</li>
+            </ul>
+          </div>
+          <div class="bp-col">
+            <span class="card-k mono micro">Why this is the better shape</span>
+            <ul class="small" style="margin:0;padding-left:1.05rem">
+              <li>External users never need CRM seats. Ten thousand customers cost what the container costs</li>
+              <li>You control UX, release cadence, caching, SEO and the security boundary</li>
+              <li>Deal registration, asset visibility and case submission are ordinary objects with row-level rules behind them</li>
+              <li>Deploys are your CI, not a Salesforce release window</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bp-warn"><b>Budget a product, not a page template.</b> Twenty has no Experience Builder, no audience targeting, no delegated portal administration and no community moderation. This is real front-end engineering, and it is the single largest build in most replacement programmes.</div>
+      </div>
+
+      <div class="bp rv">
+        <div class="bp-head">
+          <h3>Marketing and customer data</h3>
+          <span class="chip integrate">Specialist systems</span>
+          <span class="micro">Replaces Marketing Cloud · from $1,500 per organisation per month at list</span>
+        </div>
+        <div class="bp-body">
+          <div class="bp-col">
+            <span class="card-k mono micro">Model in Twenty</span>
+            <div class="objs">
+              <span class="obj">Campaign</span><span class="obj">CampaignMember</span><span class="obj">Touchpoint</span><span class="obj">Consent</span><span class="obj">Preference</span><span class="obj">LeadScore</span><span class="obj">Audience</span>
+            </div>
+            <p class="small">Nurture logic itself is a workflow: delay, branch, iterate, send, score with an agent step, write the result back to the record.</p>
+          </div>
+          <div class="bp-col">
+            <span class="card-k mono micro">Run outside Twenty</span>
+            <ul class="small" style="margin:0;padding-left:1.05rem">
+              <li>Bulk delivery, deliverability, suppression, SMS, WhatsApp and landing pages; Listmonk, Mautic, Customer.io, Resend or your incumbent</li>
+              <li>Identity stitching, event streams, long-history segmentation and activation; a warehouse or CDP</li>
+              <li>Reverse ETL or event-driven sync of scores, segments and engagement summaries back onto the record</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bp-warn"><b>Twenty's own documentation says this.</b> Workflow email is deliberately narrow and the docs point to external tools for newsletters and sequences; native email campaigns are listed as coming soon. Plan the specialist system into the architecture rather than waiting for the roadmap.</div>
+      </div>
+
+      <div class="bp rv">
+        <div class="bp-head">
+          <h3>Production planning and Dynamics F&amp;O-style operations</h3>
+          <span class="chip build">Bounded build</span><span class="chip integrate">Integrate</span>
+          <span class="micro">Salesforce has no equivalent either; Manufacturing Cloud is sales agreements, not MRP</span>
+        </div>
+        <div class="bp-body">
+          <div class="bp-col">
+            <span class="card-k mono micro">Viable app model</span>
+            <div class="objs">
+              <span class="obj">ProductVariant</span><span class="obj">BOM</span><span class="obj">BOMLine</span><span class="obj">WorkCenter</span><span class="obj">Calendar</span><span class="obj">Routing</span><span class="obj">Operation</span><span class="obj">Demand</span><span class="obj">ProductionOrder</span><span class="obj">MaterialRequirement</span><span class="obj">Reservation</span><span class="obj">Warehouse</span><span class="obj">Lot</span><span class="obj">Serial</span><span class="obj">QualityOrder</span><span class="obj">Asset</span><span class="obj">MaintenanceOrder</span><span class="obj">CapacityLoad</span>
+            </div>
+          </div>
+          <div class="bp-col">
+            <span class="card-k mono micro">Compute and interface</span>
+            <ul class="small" style="margin:0;padding-left:1.05rem">
+              <li>Requirement explosion, pegging and finite scheduling in tested TypeScript, or an external optimiser such as OR-Tools, with results persisted back. A recursive multi-level BOM explosion is trivial in Node and impossible inside Apex CPU limits at depth</li>
+              <li>Background jobs and an external durable queue for long calculations</li>
+              <li>Gantt and dispatch interfaces belong in a separate web app; front components run in a partial DOM sandbox</li>
+              <li>Sales orders, supply, inventory, cost and confirmations synchronised through an integration ledger with idempotency keys</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bp-warn"><b>Keep in the ERP.</b> Double-entry accounting, AP/AR, tax, multi-company consolidation, WIP and variance accounting, landed cost, warehouse waves, ATP/CTP, trade agreements, localisations and segregation of duties. The composable answer is Twenty for customers and commercial workflow, plus Dynamics F&amp;O, Odoo or ERPNext for financial and inventory truth. This keeps the CRM and ERP boundaries explicit.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ AGENTS ══════════ -->
+<section class="band" id="agents">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill accent"><i></i>Agent-native operating model</span>
+      <h2>Give agents tools, roles and approval boundaries; not a chat box bolted to a record page.</h2>
+      <p class="lede">Twenty exposes MCP and lets an app declare its own tools, skills, agents and permission roles. An agent runs with a role, or on behalf of a named workspace member and inherits that person's access. That single design decision turns agent governance from a security project into an access-review item.</p>
+    </div>
+
+    <div class="split">
+      <div class="codewrap rv">
+        <div class="codetab"><span>quote-assistant.agent.ts</span><span class="lang">TypeScript</span></div>
+<pre><code><span class="c-kw">import</span> { defineAgent, defineSkill } <span class="c-kw">from</span> <span class="c-str">'twenty-sdk/define'</span>;
+
+<span class="c-kw">export const</span> pricingPolicy = <span class="c-fn">defineSkill</span>({
+  name: <span class="c-str">'pricingPolicy'</span>,
+  label: <span class="c-str">'Pricing policy'</span>,
+  content: <span class="c-str">'Never propose a discount above 15% without an'</span>
+    + <span class="c-str">' approval record. Always cite the price rule applied.'</span>,
+});
+
+<span class="c-kw">export default</span> <span class="c-fn">defineAgent</span>({
+  name: <span class="c-str">'quoteAssistant'</span>,
+  skills: [pricingPolicy],
+  <span class="c-com">// tools are your own logic functions, schema-checked</span>
+  tools: [<span class="c-str">'searchPriceBook'</span>, <span class="c-str">'draftQuote'</span>, <span class="c-str">'requestApproval'</span>],
+  <span class="c-com">// runs as the person who asked, with their permissions</span>
+  runAsWorkspaceMemberId: ctx =&gt; ctx.workspaceMemberId,
+});</code></pre>
+      </div>
+      <div class="stack g4">
+        <div class="card rv"><span class="k">Guardrail 01</span><h4>Least privilege</h4><p class="small">A dedicated role per autonomous agent, with object, field and row-level scope. An agent cannot read what its role cannot read, and that is enforced by the platform rather than by a prompt.</p></div>
+        <div class="card rv"><span class="k">Guardrail 02</span><h4>Human gates</h4><p class="small">Approval before anything sends, prices, deletes, commits or pays. The gate is a workflow form action with an immutable decision record, not a convention.</p></div>
+        <div class="card rv"><span class="k">Guardrail 03</span><h4>Structured output</h4><p class="small">Agents return schema-validated JSON before any record or integration changes. Note the current limit: response schema properties must be primitives; no nested objects or arrays yet.</p></div>
+        <div class="card rv"><span class="k">Guardrail 04</span><h4>Full provenance</h4><p class="small">Prompt, model, tool call, result, actor, cost and a rollback link, written to the timeline. Which is the answer to the question your risk committee is going to ask.</p></div>
+      </div>
+    </div>
+
+    <div class="grid c4" style="margin-top:1.5rem">
+      <div class="card flat rv"><h4>Sales agent</h4><p class="small">Researches accounts, summarises activity, scores opportunities, drafts outreach, prepares meeting briefs and proposes next steps.</p></div>
+      <div class="card flat rv"><h4>Email triage agent</h4><p class="small">Classifies inbound mail, links it to the record, drafts a reply from context, opens a case or task, escalates by policy.</p></div>
+      <div class="card flat rv"><h4>Revenue agent</h4><p class="small">Assembles draft quotes, explains which price rule fired, checks approval thresholds, flags renewal and expansion candidates.</p></div>
+      <div class="card flat rv"><h4>Service agent</h4><p class="small">Summarises cases, searches approved knowledge, recommends resolution, updates structured fields after human review.</p></div>
+      <div class="card flat rv"><h4>Developer agent</h4><p class="small">Generates app definitions, logic functions, tests, migrations and release notes from versioned requirements; because the workspace is code.</p></div>
+      <div class="card flat rv"><h4>Release agent</h4><p class="small">Runs static checks, integration suites, migration rehearsals, browser flows, deploy previews and rollback verification.</p></div>
+      <div class="card flat rv"><h4>Data steward agent</h4><p class="small">Detects duplicates, normalises names, flags invalid records, traces failed integrations and queues reversible fixes.</p></div>
+      <div class="card flat rv"><h4>Planning agent</h4><p class="small">Explains shortages and schedule changes in plain language; and leaves deterministic MRP, cost and commitment to tested engines.</p></div>
+    </div>
+
+    <div class="note warn rv" style="margin-top:1.5rem"><b>The honest status.</b> Twenty's app-level skills and agents documentation states the framework is in alpha and still evolving, and parts of the end-user AI experience are still marked as coming. MCP, workflow AI steps and the chat assistant are shipped and usable today. For production-critical paths, run agents externally over MCP and the API until the native capability passes your own acceptance tests on the contracted version.</div>
+  </div>
+</section>
+
+<!-- ══════════ ECOSYSTEM ══════════ -->
+<section class="band soft" id="ecosystem">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Ecosystem reality</span>
+      <h2>Useful building blocks. Not an AppExchange substitute, and nobody should pretend otherwise.</h2>
+      <p class="lede">Twenty's public app catalogue is young; around nine apps in the official repository at the time of review, covering Slack, Linear, Discord, Fathom, Fireflies, Call Recorder, Last Contact, Exa and People Data Labs. A Zapier listing, a community n8n node, the generated API, OAuth, webhooks and plain TypeScript cover far more ground than that number suggests. None of it equals fifteen years of AppExchange depth or assurance.</p>
+    </div>
+    <div class="grid c3">
+      <div class="card rv"><span class="k">What fills part of the gap</span><h4>Libraries, APIs and owned connectors</h4><p class="small">npm provides general software libraries. OAuth connections and logic functions provide a route to custom connectors. Neither replaces an installed business application with support, upgrades, subscriber isolation and a vendor security review. A dependency on a vertical ISV such as nCino or Veeva remains a legitimate reason to retain Salesforce.</p></div>
+      <div class="card rv"><span class="k">Procurement rule</span><h4>Inspect before you adopt</h4><p class="small">Source, release cadence, licence, security posture, version compatibility, uninstall behaviour, data egress and maintainer responsiveness. Download counts and stars are not evidence of production adoption. The community n8n node is described by its own maintainer as beta and version-sensitive. Pin versions and write contract tests.</p></div>
+      <div class="card rv"><span class="k">Analytics</span><h4>The pattern, not an app</h4><p class="small">On Twenty Cloud, BI reaches the data through APIs or an ELT pipeline. A self-hosted deployment can expose a governed Postgres read replica. In either case, Metabase, Superset, Cube or the existing warehouse can cover cross-object, historical and scheduled reporting beyond native dashboards.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GAPS ══════════ -->
+<section class="band" id="gaps">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill" style="color:var(--risk);background:var(--risk-wash);border-color:transparent"><i></i>Gap register</span>
+      <h2>What Salesforce does that Twenty does not, and how to close each gap.</h2>
+      <p class="lede">Any comparison claiming parity is selling something. These are the material gaps documented on 1 September 2026, against the 2.26 release line. Several are severe enough to change the recommendation for some businesses, and this section says which.</p>
+    </div>
+
+    <div class="tscroll rv">
+      <table>
+        <thead><tr>
+          <th style="min-width:190px">Gap</th><th style="min-width:88px">Severity</th>
+          <th style="min-width:330px">Mitigation</th><th style="min-width:150px">Delivery decision</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><b>No native formula, roll-up or declarative validation rules</b><br><span class="micro">Current documentation still lacks native formula fields. Its roadmap dates for formulas, nested fields and many-to-many conflict or have passed. Custom fields cannot be marked required in the UI, and a field's type cannot be changed after creation.</span></td>
+            <td><span class="sev m">Medium</span></td>
+            <td>A database-event logic function can compute and persist derived values after a change. Many-to-many uses a junction object. Blocking validation belongs in custom forms, API logic or an app-defined database constraint. Test deletes, reparenting, backfills, concurrency and currency.</td>
+            <td class="small">Prototype the validation and recalculation pattern before committing the wider model.</td>
+          </tr>
+          <tr>
+            <td><b>No CPQ, contracts or billing</b><br><span class="micro">No product catalogue, price rules, discount schedules, quote documents, amendments or invoicing.</span></td>
+            <td><span class="sev h">High</span></td>
+            <td>The CPQ blueprint above. Bounded pricing and approval rules are a credible app; complex subscriptions, usage rating, tax and revenue recognition favour integrating a mature engine. Twenty's own docs carry a document-generator tutorial and a quote/invoice how-to as starting points.</td>
+            <td class="small">Build only after pricing, amendment and document acceptance tests are written. Integrate when the rule surface is broad.</td>
+          </tr>
+          <tr>
+            <td><b>Reporting stops short of a report builder</b><br><span class="micro">Documented today: dashboards are visible to everyone in the workspace, cannot be shared externally, cannot be exported, have no dashboard-level filters and no gauge charts.</span></td>
+            <td><span class="sev m">Medium</span></td>
+            <td>On Twenty Cloud, use the generated APIs or ELT into a warehouse. On self-hosted Twenty, use a governed read replica. Metabase, Superset, Cube or the existing BI layer can provide joins, cohort analysis, scheduled delivery and row-level filtering, with selected views embedded through the iframe widget.</td>
+            <td class="small">Choose Cloud API/ELT or self-hosted replica, then prove permissions, freshness and export behavior.</td>
+          </tr>
+          <tr>
+            <td><b>Field service</b><br><span class="micro">No scheduling optimisation engine, no dispatch board with crews and territories, no offline technician app, no service inventory.</span></td>
+            <td><span class="sev h">High</span></td>
+            <td>This is the gap where the honest answer is often <b>do not migrate this component</b>. If dispatch optimisation is core to how the business earns, keep Field Service or buy a specialist product and integrate it. If field work is secondary, such as installs, site visits or a small engineer team, a work-order object with least-loaded assignment and a mobile web view may cover it.</td>
+            <td class="small">Retain a specialist for core dispatch. Pilot a bounded app only for secondary field work.</td>
+          </tr>
+          <tr>
+            <td><b>Marketing automation</b><br><span class="micro">No journey builder, landing pages, preference centre or campaign hierarchy. Workflow email is narrow, and native email campaigns are listed as coming.</span></td>
+            <td><span class="sev m">Medium</span></td>
+            <td>The marketing blueprint: model the commercial context in Twenty, then run delivery, consent and identity in a specialist platform. Forms arrive through a webhook trigger; scoring can be an agent or deterministic function. Marketing Cloud also commonly participates in a wider data and delivery stack.</td>
+            <td class="small">Select the system of record for consent before choosing connectors or journeys.</td>
+          </tr>
+          <tr>
+            <td><b>The sharing model is simpler</b><br><span class="micro">Documented: each member holds exactly one role at a time; no composable permission sets, no role-hierarchy roll-up, no manual sharing, no account teams or criteria-based sharing sets.</span></td>
+            <td><span class="sev m">Medium</span></td>
+            <td>Row-level permissions evaluate each record against filter conditions, which can cover owner, team and region patterns by modelling the dimension explicitly. Where a true hierarchy is needed, a function can stamp a visibility key. Ad-hoc sharing can become an explicit share object with its own audit trail.</td>
+            <td class="small">Model and load-test the full sharing matrix in the pilot.</td>
+          </tr>
+          <tr>
+            <td><b>Email and calendar scope, and mobile</b><br><span class="micro">Email activity is documented on three standard objects; People, Companies and Opportunities; and is not available on custom objects. Twenty is a responsive web product with no documented Salesforce-equivalent offline mobile platform.</span></td>
+            <td><span class="sev m">Medium</span></td>
+            <td>For connected inside sales, service and management, validate the responsive web app with real users. Activity on custom objects can be modelled explicitly through the API. Where genuine offline capture matters, a dedicated client needs sync, conflict, security and device-management requirements of its own.</td>
+            <td class="small">Treat offline as a product scope, not a responsive-layout task.</td>
+          </tr>
+          <tr>
+            <td><b>Environment and release-management depth</b><br><span class="micro">The plan advertises local and production environments. A mature Salesforce estate may rely on several sandbox types, scratch orgs, release previews and data masking.</span></td>
+            <td><span class="sev m">Medium</span></td>
+            <td>Git branches, Docker stacks, seeded fixtures and separate deployments or workspaces can support dev, test, UAT, training and production. The licence, supported topology, upgrade path, masking and refresh model for multiple environments are contract and architecture questions to settle before migration.</td>
+            <td class="small">Design decision, plus a line in the contract.</td>
+          </tr>
+          <tr>
+            <td><b>Ecosystem depth and vendor scale</b><br><span class="micro">Around two dozen certified partners worldwide, a months-old marketplace, and roughly nine apps in the official repository at review.</span></td>
+            <td><span class="sev m">Medium</span></td>
+            <td>The mitigation is structural rather than technical: an AGPL-3.0 core you can inspect and fork, a documented data model, generated APIs and self-hosting as an available path. Where a vertical ISV is genuinely load-bearing, that is a reason to retain Salesforce or that component, and it belongs in discovery.</td>
+            <td class="small">Priced as risk, in the contract and the pilot.</td>
+          </tr>
+          <tr>
+            <td><b>Assurance evidence is a diligence item, not a badge</b><br><span class="micro">Twenty's public trust-centre material was internally inconsistent on the review date; one view described SOC 2 Type II compliance while the compliance view described the audit as in progress.</span></td>
+            <td><span class="sev h">High</span></td>
+            <td>Do not take a badge from a marketing page in either direction. Request the current report or bridge letter, confirm scope and period, and make the required assurance a contract gate. If the business requires an attestation Twenty cannot evidence, stop the migration at discovery.</td>
+            <td class="small">One request, in week one.</td>
+          </tr>
+          <tr>
+            <td><b>Documentation moves faster than it agrees with itself</b><br><span class="micro">The pricing page includes AI agents; the developer page labels app agents alpha; a workflow action page lists an AI action as coming. Email docs describe sending, then note that replies redirect to the mailbox.</span></td>
+            <td><span class="sev l">Low</span></td>
+            <td>This is what a fortnightly release cadence looks like from the outside, and the fix is procedural: treat every disputed capability as unproven until it passes acceptance testing on the version you actually contract. Pin the version. Test the claim. Then believe it.</td>
+            <td class="small">Part of the pilot's acceptance plan.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid c4 rv" style="margin-top:1.5rem">
+      <div class="card flat"><span class="k">Ceiling</span><h4>Automation volume</h4><p class="small">100 workflow runs per minute soft, 5,000 per hour hard, per workspace. Search Records returns at most 200 rows. High-volume processing belongs in a cron logic function, not a workflow.</p></div>
+      <div class="card flat"><span class="k">Ceiling</span><h4>Data model</h4><p class="small">1,600 fields per object including deleted ones, inherited from Postgres. Field types are immutable after creation. Plan the model once; changing it is cheap but not free.</p></div>
+      <div class="card flat"><span class="k">Ceiling</span><h4>Front components</h4><p class="small">React in a partial DOM sandbox: no canvas, no ResizeObserver, refs are sandbox elements, restricted storage and constrained cross-origin fetch. Focused CRM panels yes; visual planners no.</p></div>
+      <div class="card flat"><span class="k">Ceiling</span><h4>Imports and AI cost</h4><p class="small">10,000 records per import file. Use the API above that; the current pricing FAQ also recommends the API for migrations of 50,000 or more records. Workflow and AI usage runs on credits at one credit per dollar of usage.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ECONOMICS ══════════ -->
+<section class="band soft" id="economics">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Economics</span>
+      <h2>Two comparisons, at published list prices, with the tiers matched honestly.</h2>
+      <p class="lede">Price is the least interesting argument on this page, so it gets two sections rather than twenty. Both compare like with like: a growing commercial team against Salesforce's mid tier, and a large enterprise against the edition an enterprise actually buys. Licence cost only; implementation, integration and people are real on both sides and are excluded from both columns.</p>
+    </div>
+
+    <!-- 100 users -->
+    <div class="stack g4 rv">
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline">
+        <h3>100 users · a commercial team</h3>
+        <span class="chip config">Twenty Organization vs Salesforce Pro Suite</span>
+      </div>
+      <p class="small" style="max-width:80ch">Twenty Organization is the right plan here because it is the tier that unlocks row-level permissions, SAML and OIDC SSO, audit logs, a custom domain and priority support; the controls a hundred-person company actually needs. On the Salesforce side, Pro Suite is the fair comparable: Starter is too thin to run a real sales and service motion, and Enterprise is a tier above what this comparison should assume.</p>
+      <div class="econ">
+        <div class="econ-col tw">
+          <span class="k mono micro" style="color:var(--accent)">TWENTY ORGANIZATION</span>
+          <div class="price num">$22,800<span style="font-size:1rem;font-weight:500;color:var(--text-2)"> / year</span></div>
+          <div class="meter"><i style="width:19%"></i></div>
+          <div class="kv"><span>List price</span><b>$19 / user / month</b></div>
+          <div class="kv"><span>100 users, 12 months</span><b>$22,800</b></div>
+          <div class="kv"><span>Billing basis</span><b>$19 is the published yearly-billing rate</b></div>
+          <div class="kv"><span>Included</span><b>Row-level permissions, SSO, audit logs, custom domain</b></div>
+          <div class="kv"><span>Environments</span><b>Local + production; more are yours to run</b></div>
+          <p class="micro">Unlimited custom objects, fields, views and records. AI and automation usage runs on credits at one credit per dollar of usage, on top.</p>
+        </div>
+        <div class="econ-col">
+          <span class="k mono micro">SALESFORCE PRO SUITE</span>
+          <div class="price num"><span id="sf100Price">$120,000</span><span style="font-size:1rem;font-weight:500;color:var(--text-2)"> / year</span></div>
+          <div class="meter"><i style="width:100%"></i></div>
+          <div class="kv"><span>List price</span><b>$100 / user / month, billed annually</b></div>
+          <div class="kv"><span>100 users, 12 months</span><b>$120,000</b></div>
+          <div class="kv"><span>Web Services API add-on</span><b>+$25 / user / month → $30,000</b></div>
+          <div class="kv"><span>If you need Enterprise instead</span><b>$175 / user / month → $210,000</b></div>
+          <div class="kv"><span>Environments</span><b>Sandbox availability and pricing vary by edition and contract</b></div>
+          <p class="micro">Pro Suite adds quoting and forecasting over Starter. Deeper customisation, advanced pipeline management and the Agentforce path start at Enterprise.</p>
+          <div class="econ-controls">
+            <div class="econ-control"><label for="sf100Discount"><span>Salesforce contract discount</span><output id="sf100DiscountOut">0%</output></label><input id="sf100Discount" type="range" min="0" max="60" step="1" value="0"></div>
+            <div class="price-result">Annual licence difference after the entered discount<b id="delta100">$97,200</b><span id="sf100Adjusted">Adjusted Salesforce baseline: $120,000</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>Use the customer's contract.</b> Salesforce often negotiates pricing, but there is no universal discount. The control starts at zero and should be replaced with the written commercial terms. Pro Suite's Web Services API is currently listed as a separate $25 per user per month add-on. The comparison excludes implementation, migration, support, usage, integrations, external products and internal delivery cost.</div>
+    </div>
+
+    <!-- 1000 users -->
+    <div class="stack g4 rv" style="margin-top:3.5rem">
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline">
+        <h3>1,000 users · an enterprise</h3>
+        <span class="chip config">Twenty Enterprise vs Salesforce Enterprise or Unlimited</span>
+      </div>
+      <p class="small" style="max-width:80ch">At this size Twenty Enterprise is the relevant plan because it adds single-tenant isolation, IP allow-listing, SCIM provisioning and dedicated support with an SLA. Its published $50,000 entry point is not a 1,000-user quote. Salesforce Enterprise is the default list-price comparison below. Select Unlimited when Premier Success and the included Full Sandbox better match the buying requirement.</p>
+      <div class="econ">
+        <div class="econ-col tw">
+          <span class="k mono micro" style="color:var(--accent)">TWENTY ENTERPRISE</span>
+          <div class="price num"><span id="twenty1000Price">$50,000+</span><span style="font-size:1rem;font-weight:500;color:var(--text-2)"> / year</span></div>
+          <div class="meter"><i style="width:2.4%"></i></div>
+          <div class="kv"><span>Published entry point</span><b>$50,000 / year</b></div>
+          <div class="kv"><span>Basis</span><b>Contract, not per seat</b></div>
+          <div class="kv"><span>Adds over Organization</span><b>Single-tenant isolation, IP allow-listing, SCIM, dedicated support, SLA</b></div>
+          <div class="kv"><span>Alternative</span><b>Paid self-hosted Organization, for residency and model control</b></div>
+          <p class="micro">Treat the floor as a floor. A thousand-user business case is incomplete until both vendors put scope and price in writing.</p>
+          <div class="econ-controls">
+            <div class="econ-control"><label for="twentyEnterpriseQuote"><span>Twenty annual quote or floor</span><span>USD</span></label><input id="twentyEnterpriseQuote" type="number" min="50000" step="1000" value="50000"></div>
+          </div>
+        </div>
+        <div class="econ-col">
+          <span class="k mono micro" id="sf1000Label">SALESFORCE ENTERPRISE</span>
+          <div class="price num"><span id="sf1000Price">$2,100,000</span><span style="font-size:1rem;font-weight:500;color:var(--text-2)"> / year</span></div>
+          <div class="meter"><i style="width:100%"></i></div>
+          <div class="kv"><span>Selected list price</span><b id="sf1000Unit">$175 / user / month, billed annually</b></div>
+          <div class="kv"><span>1,000 users, 12 months</span><b id="sf1000Annual">$2,100,000 before discount</b></div>
+          <div class="kv"><span>Unlimited instead</span><b>$350 / user / month → $4,200,000</b></div>
+          <div class="kv"><span>Agentforce 1 Sales instead</span><b>$550 / user / month → $6,600,000</b></div>
+          <div class="kv"><span>Before add-ons</span><b>Revenue Cloud $150-$200/user/mo · Marketing from $1,500/org/mo · Shield, sandboxes and success plans priced as a share of spend</b></div>
+          <p class="micro">Confirm edition entitlements, support, environments, add-ons, AI and data usage, contract minimums and renewal terms in the buyer's quote.</p>
+          <div class="econ-controls">
+            <div class="econ-control"><label for="sf1000Tier"><span>Salesforce tier</span><span>List price</span></label><select id="sf1000Tier"><option value="175" selected>Enterprise · $175/user/month</option><option value="350">Unlimited · $350/user/month</option></select></div>
+            <div class="econ-control"><label for="sf1000Discount"><span>Salesforce contract discount</span><output id="sf1000DiscountOut">0%</output></label><input id="sf1000Discount" type="range" min="0" max="60" step="1" value="0"></div>
+            <div class="price-result">Annual licence difference using the entered amounts<b id="delta1000">$2,050,000</b><span id="sf1000Adjusted">Adjusted Salesforce baseline: $2,100,000</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="note warn"><b>This remains a licence baseline.</b> Replace the Twenty floor with a written quote and enter the customer's actual Salesforce discount. Neither vendor's public price proves bundle parity. Marketing, Revenue or CPQ, Experience, Field Service, Data, AI usage, environments, support and retained products require separate scope.</div>
+      <p class="micro" style="margin-top:.9rem">Both sections exclude implementation, integration, internal headcount, third-party systems, storage, usage and AI consumption. Those are real on both sides, they do not cancel out, and a serious business case models them from your own contract and your own team.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MIGRATION ══════════ -->
+<section class="band" id="migration">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Migration</span>
+      <h2>Earn the replacement decision in five gates, not one big bang.</h2>
+      <p class="lede">Timings depend on scope and data quality. Treat each phase as an acceptance gate rather than a calendar promise; and note that the most valuable deliverable arrives in phase one.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step"><span class="n">GATE 01</span><h4>Inventory</h4><p>Profiles, permissions, objects, fields, Flows, Apex, LWCs, packages, reports, interfaces, data volumes, jobs, licences; and real adoption for every one of them.</p></div>
+      <div class="step"><span class="n">GATE 02</span><h4>Target design</h4><p>Classify every capability as retire, native, configure, build, integrate or retain. Name the system of record for each, and the non-functional requirements that go with it.</p></div>
+      <div class="step"><span class="n">GATE 03</span><h4>Vertical pilot</h4><p>One end-to-end business slice with migration, permissions, UI, automation, an integration, a dashboard, an agent action with approval, and support procedures.</p></div>
+      <div class="step"><span class="n">GATE 04</span><h4>Parallel proof</h4><p>Representative teams on both systems. Reconcile records, forecasts, quotes, cases, events, emails, audit evidence and performance until the numbers agree.</p></div>
+      <div class="step"><span class="n">GATE 05</span><h4>Wave cutover</h4><p>Freeze, delta migrate, validate, switch integrations, train by role, monitor; with a time-boxed rollback and an archive path that someone has actually tested.</p></div>
+    </div>
+    <div class="note rv" style="margin-top:1.5rem"><b>The most important discovery deliverable is a usage-backed inventory.</b> Do not rebuild dormant fields, abandoned reports, duplicate Flows, package artefacts or controls nobody can explain. Replacement programmes create value when they remove accidental complexity, not when they translate it line by line. In most estates the honest inventory is the first time anyone has seen what is actually used.</div>
+
+    <div class="split rv" style="margin-top:2rem">
+      <div class="card">
+        <span class="k" style="color:var(--ok)">Shortlist Twenty when</span>
+        <ul>
+          <li>The organisation wants to own its CRM as a product and has real engineering capability</li>
+          <li>Sales CRM is central, while CPQ, service, marketing and portals are bounded or integrable</li>
+          <li>Per-seat cost, data control, open source, TypeScript, API depth and agent access matter</li>
+          <li>Processes are distinctive enough that Salesforce configuration already behaves like custom software</li>
+          <li>The licence gap will actually fund QA, security, observability, support and change management</li>
+          <li>Vendor lock-in and proprietary developer skills are treated as strategic risks</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="k" style="color:var(--risk)">Keep Salesforce, or narrow the scope, when</span>
+        <ul>
+          <li>The business needs packaged CPQ, Field Service, Marketing Cloud, Data Cloud or an industry cloud on day one</li>
+          <li>Offline mobile is a hard operational requirement</li>
+          <li>AppExchange or vertical ISV packages are deeply embedded with no viable replacement</li>
+          <li>A large external community must launch without a dedicated portal product team</li>
+          <li>Regulators or contracts demand controls the chosen deployment cannot evidence today</li>
+          <li>No named team will own the custom platform after the first developer moves on</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="band soft" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Objection handling</span>
+      <h2>Answers for the buying room.</h2>
+    </div>
+    <div class="faq rv">
+      <details open><summary>Can Twenty do everything Salesforce does?</summary><div class="a">
+        <p>Not as a native suite today, and no honest brief will claim otherwise. Twenty provides enough platform surface to reproduce a great many business outcomes through configuration, TypeScript apps and integration. Some outcomes remain materially harder: offline mobile, large-scale contact centre, turnkey revenue lifecycle, Marketing Cloud and CDP, Experience Cloud, advanced field service, industry packages and the AppExchange ecosystem.</p>
+        <p>The real question is not parity. It is whether the company's actual requirements fit the native core, whether the named gaps have credible owners, and whether that operating model is better than the suite contract it would replace.</p>
+      </div></details>
+      <details><summary>Why not just keep customising Salesforce?</summary><div class="a">
+        <p>That stays a valid answer when the package ecosystem and enterprise controls outweigh the licence and platform costs. Twenty becomes compelling when the organisation already maintains extensive custom code and integrations, wants mainstream engineering tools instead of a proprietary runtime, needs deeper agent access than a vendor will grant, and can redirect a material licence gap into an owned product.</p>
+        <p>If the Salesforce estate already contains substantial Apex, Flow, LWC and integration code, the company is already operating custom software. The decision is whether Salesforce's managed services and ecosystem still justify the platform constraints and recurring licence cost.</p>
+      </div></details>
+      <details><summary>Is open source itself the business case?</summary><div class="a">
+        <p>No, and anyone who leads with it is skipping the work. Open source reduces exit risk, enables self-hosting and inspection, and widens the talent pool. The business case still rests on process fit, delivery cost, support, security evidence, operational capability and whether people will actually use the thing.</p>
+        <p>AGPL-3.0 changes the exit options because the core can be inspected and forked. It does not remove migration work: data, apps, infrastructure, integrations, identity and operating procedures still need a tested exit plan.</p>
+      </div></details>
+      <details><summary>Open source means no one is accountable when it breaks.</summary><div class="a">
+        <p>Twenty sells a cloud product, an Organization plan with priority support and an Enterprise tier from $50,000 a year with single-tenant isolation, SCIM and a support SLA. Accountability still depends on the signed contract: support hours, severity definitions, service levels, recovery objectives, sub-processors and remedies.</p>
+        <p>The open core adds a fallback, but it is not automatic continuity. A viable fallback needs a maintained fork or upgrade plan, exported configuration and data, recoverable storage, deployment automation, documented dependencies and people capable of operating the stack.</p>
+      </div></details>
+      <details><summary>Will reporting be a downgrade?</summary><div class="a">
+        <p>For the report builder specifically, yes, and the gap register says so: no matrix or joined reports, no dashboard-level filters, no export, no external sharing, no gauges.</p>
+        <p>For reporting as a discipline, the ceiling can be higher when the company uses a proper BI layer. Twenty Cloud needs an API or ELT path into that layer. A self-hosted deployment can use a governed read replica. Either path can support cross-object joins, historical models and scheduled delivery, but permissions, freshness and failure handling still need engineering.</p>
+      </div></details>
+      <details><summary>Should we rebuild Dynamics F&amp;O inside Twenty?</summary><div class="a">
+        <p>Usually not. Build bounded planning and operational workflow when it is differentiating and the financial consequences are controlled. Keep core accounting, tax, inventory valuation, WIP, procurement controls and global manufacturing depth in a real ERP.</p>
+        <p>Then make Twenty the customer and commercial control plane while the ERP remains responsible for financial and inventory truth. That is a familiar architecture for manufacturers; the value case comes from process fit and total ownership, not from pretending CRM is an ERP.</p>
+      </div></details>
+      <details><summary>Which plan fits 100 or 1,000 users?</summary><div class="a">
+        <p>At 100 users, Organization is the practical baseline whenever the business needs SSO, row-level permissions, audit logs or a custom domain. Pro is appropriate only when workspace-wide data visibility and simpler controls are genuinely acceptable.</p>
+        <p>At 1,000 users, compare Enterprise Cloud against paid self-hosting on isolation, SCIM, IP restrictions, SLA, data residency, your own operational capability and the quoted economics. Self-hosting buys control, not automatic reliability; your team owns upgrades, Postgres, Redis, storage, backups, restore tests, monitoring and incident response.</p>
+      </div></details>
+      <details><summary>What should the first pilot prove?</summary><div class="a">
+        <p>Choose a difficult vertical slice, never a contact import. Include permissions, one custom app, one workflow with real failure handling, one external integration, one dashboard, one agent action behind an approval, representative data volume, migration reconciliation, support procedures and a real group of users.</p>
+        <p>A pilot that only proves feature fit has not done its job. It should also reveal the cost of ownership, and it should be allowed to fail.</p>
+      </div></details>
+      <details><summary>What does it cost to leave Twenty later?</summary><div class="a">
+        <p>It depends on the deployment. At minimum, preserve verified data exports, app source, workspace metadata, file references, identity mappings, integration configuration and a documented target schema. Self-hosted customers can also design and test database and object-storage backups under their own control.</p>
+        <p>The right sales claim is not that exit is free. It is that the open codebase, generated APIs and self-host option give the company more exit paths, provided those paths are exercised in the recovery and continuity plan.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CLOSE ══════════ -->
+<section class="band tight">
+  <div class="wrap" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.2rem">
+    <span class="pill accent"><i></i>The short version</span>
+    <h2 style="max-width:20ch">Buy less suite. Own more product.</h2>
+    <p class="lede" style="text-align:center">Twenty will not hand you Salesforce's breadth on day one. It provides a working CRM, an open core, mainstream development tooling, generated APIs and a path for agents to work inside defined roles. For an organisation whose CRM is already custom software, that can be the better trade. The gap register above identifies where it is not.</p>
+    <div class="hero-cta"><a class="btn primary" href="#atlas">Back to the capability atlas</a><a class="btn" href="#gaps">Back to the gap register</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap stack g6">
+    <div class="stack g3">
+      <span class="pill">Sources &amp; method</span>
+      <p class="small" style="max-width:88ch">Prepared by <a href="https://schockaertks.com/">Kristof Schockaert</a> (<a href="https://fetchmint.com/">Fetchmint</a>), reviewed 1 September 2026. Priority was given to current official pricing pages, product documentation, release notes and repository evidence. Twenty capabilities were verified against documentation and release notes through the 2.26 line; Salesforce figures are published United States list prices at the review date and exclude negotiated discounts. Community sources are used only as ecosystem or maturity signals. Product behaviour must still be verified against the version you contract.</p>
+      <p class="micro" style="max-width:88ch"><b>Method.</b> Native means documented core functionality. Configure means workspace metadata and visual workflows. Build means a first-class app or external service: a credible implementation surface, not an existing feature. Integrate means a specialist product. Gap means a material limitation that must be proven or accepted. None of the figures on this page is a quote. This is an independent analysis and is not affiliated with, endorsed by or published by Twenty or Salesforce.</p>
+    </div>
+    <div class="srcgrid">
+      <div><b>S1 · Twenty pricing</b>; plans, limits, security tiers, environments, Enterprise entry point. <a href="https://twenty.com/pricing">twenty.com/pricing</a></div>
+      <div><b>S2 · Documentation index</b>; full map of user and developer docs. <a href="https://docs.twenty.com/llms.txt">docs.twenty.com/llms.txt</a></div>
+      <div><b>S3 · Apps &amp; data model as code</b>; objects, fields, relations, universal identifiers. <a href="https://docs.twenty.com/developers/extend/apps/data/objects">Objects</a></div>
+      <div><b>S4 · Logic functions</b>; HTTP routes, cron, database events, AI tools, workflow actions, jobs. <a href="https://docs.twenty.com/developers/extend/apps/logic/logic-functions">Logic functions</a></div>
+      <div><b>S5 · Front components</b>; sandboxed React surfaces and documented browser limits. <a href="https://docs.twenty.com/developers/extend/apps/layout/front-components">Front components</a></div>
+      <div><b>S6 · APIs, webhooks, OAuth</b>; generated REST/GraphQL, HMAC signatures, connections. <a href="https://docs.twenty.com/developers/extend/api">APIs</a> · <a href="https://docs.twenty.com/developers/extend/webhooks">Webhooks</a></div>
+      <div><b>S7 · Workflows</b>; triggers, actions, branches, runs, credits, and the documented limits. <a href="https://docs.twenty.com/user-guide/workflows/how-tos/need-more-help/workflows-faq">Workflows FAQ</a></div>
+      <div><b>S8 · Data model FAQ</b>; unavailable formula and nested fields, the documented junction-object pattern for many-to-many, immutable field types, required fields and the 1,600-field ceiling. Roadmap wording was treated as non-binding where dates conflicted or had passed. <a href="https://docs.twenty.com/user-guide/data-model/how-tos/data-model-faq">Data model FAQ</a></div>
+      <div><b>S9 · Dashboards FAQ</b>; workspace-wide visibility, no external share, no export, no dashboard filters, no gauges. <a href="https://docs.twenty.com/user-guide/dashboards/how-tos/dashboards-faq">Dashboards FAQ</a></div>
+      <div><b>S10 · Email &amp; calendar</b>; sync scope, and email activity limited to People, Companies and Opportunities. <a href="https://docs.twenty.com/user-guide/calendar-emails/how-tos/can-i-track-email-activity-on-all-objects">Email activity scope</a></div>
+      <div><b>S11 · Skills &amp; agents</b>; alpha status, structured output limits, member impersonation, AI permission flag. <a href="https://docs.twenty.com/developers/extend/apps/logic/skills-and-agents">Skills &amp; agents</a></div>
+      <div><b>S12 · Permissions FAQ</b>; one role per member, object and field cascade, row-level rules. <a href="https://docs.twenty.com/user-guide/permissions-access/how-tos/permissions-faq">Permissions FAQ</a></div>
+      <div><b>S13 · Self-hosting</b>; containers, Postgres, Redis, storage, code-execution sandboxing, backup and restore. <a href="https://docs.twenty.com/developers/self-host/capabilities/setup">Self-host setup</a></div>
+      <div><b>S14 · Data migration</b>; supported formats, the 10,000-record file limit, and the API path above it. <a href="https://docs.twenty.com/user-guide/data-migration/capabilities/file-formats">File formats</a></div>
+      <div><b>S15 · Release notes</b>; permissions v2, dashboards, apps and marketplace, AI agents and MCP, git-backed versioning, Slack and Fireflies. <a href="https://twenty.com/releases">twenty.com/releases</a></div>
+      <div><b>S16 · Repository &amp; licence</b>; AGPL-3.0 core with commercial files, source, releases and activity. <a href="https://github.com/twentyhq/twenty">github.com/twentyhq/twenty</a></div>
+      <div><b>S17 · Trust centre</b>; request the current report or bridge letter; public metadata was inconsistent at review. <a href="https://trust.twenty.com/">trust.twenty.com</a></div>
+      <div><b>S18 · Salesforce Sales pricing</b>; Starter $25, Pro Suite $100, Enterprise $175, Unlimited $350, Agentforce 1 Sales $550 per user per month. <a href="https://www.salesforce.com/sales/pricing/">Sales pricing</a></div>
+      <div><b>S19 · Salesforce Service pricing</b>; matching editions plus $75 add-ons and the $25 Web Services API add-on on Pro Suite. <a href="https://www.salesforce.com/service/pricing/">Service pricing</a></div>
+      <div><b>S20 · Revenue Cloud pricing</b>; Growth $150 and Advanced $200 per user per month. <a href="https://www.salesforce.com/sales/revenue-lifecycle-management/pricing/">Revenue Cloud pricing</a></div>
+      <div><b>S21 · Marketing Cloud pricing</b>; Next Growth $1,500 and Advanced $3,250 per organisation per month. <a href="https://www.salesforce.com/marketing/pricing/">Marketing pricing</a></div>
+      <div><b>S22 · Agentforce pricing</b>; Flex Credits at $500 per 100,000, one action at 20 credits, $2 per conversation. <a href="https://help.salesforce.com/s/articleView?id=004811240&amp;language=en_US&amp;type=1">Agentforce pricing</a></div>
+      <div><b>S23 · Apex governor limits</b>; per-transaction SOQL, DML, CPU, heap and callout ceilings. <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm">Salesforce developer docs</a></div>
+      <div><b>S24 · Twenty product &amp; positioning</b>; product language and feature naming from Twenty's own site. <a href="https://twenty.com/">twenty.com</a> · <a href="https://twenty.com/product">product</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $ = function(s){ return document.querySelector(s); };
+
+/* theme */
+var themeBtn = $('#themeBtn');
+var storedTheme = null;
+try { storedTheme = localStorage.getItem('twenty-report-theme'); } catch (ignore) {}
+if (storedTheme === 'light' || storedTheme === 'dark') {
+  document.documentElement.setAttribute('data-theme', storedTheme);
+}
+function syncThemeButton(){
+  var active = document.documentElement.getAttribute('data-theme');
+  var dark = active ? active === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  themeBtn.setAttribute('aria-pressed', String(dark));
+  themeBtn.setAttribute('aria-label', dark ? 'Use light theme' : 'Use dark theme');
+}
+themeBtn.addEventListener('click', function(){
+  var cur = document.documentElement.getAttribute('data-theme');
+  var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('twenty-report-theme', next); } catch (ignore) {}
+  syncThemeButton();
+});
+syncThemeButton();
+
+/* mobile navigation */
+var menuBtn = $('#menuBtn');
+var nav = document.querySelector('nav');
+menuBtn.addEventListener('click', function(){
+  var open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', String(open));
+});
+document.querySelectorAll('#navLinks a').forEach(function(link){
+  link.addEventListener('click', function(){
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* reveal on scroll */
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+  document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('motion-ready'); io.observe(el); });
+} else {
+  document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+}
+
+/* licence baselines */
+var usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+function annual(users, monthly, discount){ return users * monthly * 12 * (1 - discount / 100); }
+function update100(){
+  var discount = Number($('#sf100Discount').value) || 0;
+  var salesforce = annual(100, 100, discount);
+  var twenty = 22800;
+  $('#sf100DiscountOut').textContent = discount + '%';
+  $('#sf100Price').textContent = usd.format(salesforce);
+  $('#sf100Adjusted').textContent = 'Adjusted Salesforce baseline: ' + usd.format(salesforce);
+  $('#delta100').textContent = usd.format(salesforce - twenty);
+}
+function update1000(){
+  var monthly = Number($('#sf1000Tier').value) || 175;
+  var discount = Number($('#sf1000Discount').value) || 0;
+  var twenty = Math.max(50000, Number($('#twentyEnterpriseQuote').value) || 50000);
+  var salesforce = annual(1000, monthly, discount);
+  var unlimited = monthly === 350;
+  $('#sf1000DiscountOut').textContent = discount + '%';
+  $('#twenty1000Price').textContent = usd.format(twenty) + (twenty === 50000 ? '+' : '');
+  $('#sf1000Label').textContent = unlimited ? 'SALESFORCE UNLIMITED' : 'SALESFORCE ENTERPRISE';
+  $('#sf1000Unit').textContent = usd.format(monthly) + ' / user / month, billed annually';
+  $('#sf1000Annual').textContent = usd.format(annual(1000, monthly, 0)) + ' before discount';
+  $('#sf1000Price').textContent = usd.format(salesforce);
+  $('#sf1000Adjusted').textContent = 'Adjusted Salesforce baseline: ' + usd.format(salesforce);
+  $('#delta1000').textContent = usd.format(salesforce - twenty);
+}
+$('#sf100Discount').addEventListener('input', update100);
+$('#sf1000Tier').addEventListener('change', update1000);
+$('#sf1000Discount').addEventListener('input', update1000);
+$('#twentyEnterpriseQuote').addEventListener('input', update1000);
+update100();
+update1000();
+
+/* ═══════════ CAPABILITY ATLAS ═══════════ */
+var A = [
+['Platform &amp; data model','Standard objects: Account, Contact, Opportunity','Companies, People and Opportunities ship as standard, each with notes, tasks, files and an activity timeline','native','No custom build'],
+['Platform &amp; data model','Leads and lead conversion','A Person with a lifecycle field, or a dedicated Lead object plus a conversion logic function. The two-step model becomes a choice','config','Configuration discovery'],
+['Platform &amp; data model','Custom objects, capped by Salesforce edition','Unlimited custom objects are listed on Twenty plans, without a published per-edition object ceiling','native','Verify practical schema limits'],
+['Platform &amp; data model','Custom field types','Documented field types include Address, Currency, Emails, Phones, Links, Rating, Array, raw JSON, Select and Multi-select','native','Confirm types used by the source org'],
+['Platform &amp; data model','Lookup and master-detail relationships','Relation fields support one-to-many, self-reference, several relations between the same pair and morph relations to multiple object types','native','Model ownership and deletion semantics'],
+['Platform &amp; data model','Junction objects for many-to-many','Use an intermediate object with two one-to-many relations. Treat any roadmap promise for a native field as non-binding until released','config','Configuration pattern'],
+['Platform &amp; data model','Formula fields','Use a database-event function to compute and persist a value after a change, or calculate it in the analytics layer. Native formula fields were not documented as available at review','build','Reusable derived-field pattern'],
+['Platform &amp; data model','Cross-object formula / nested fields','Read related values in a function or workflow and persist the result when it must be searchable or sortable. Native nested fields were not documented as available at review','build','Reusable derived-field pattern'],
+['Platform &amp; data model','Roll-up summary fields','Use dashboard aggregates for reporting or a function that recomputes the parent value after relevant child changes','build','Design for deletes and reparenting'],
+['Platform &amp; data model','Validation rules','Use custom form or API validation, plus app-defined database constraints for invariants that must block a write. Database-event functions are post-event and cannot undo the original write','gap','Prove every blocking rule'],
+['Platform &amp; data model','Required fields','Standard fields enforce required values. The current UI does not expose required custom fields; app-defined fields can enforce non-null when a valid default exists','build','Model and migration decision'],
+['Platform &amp; data model','Changing a field type','Not supported after creation. Create the replacement field, migrate the data and deactivate the old field','gap','Migration required'],
+['Platform &amp; data model','Record types with a layout per type','Use a select field and app-defined page-layout tabs; verify how much conditional behavior the current layout API supports','config','Prototype conditional layouts'],
+['Platform &amp; data model','Field history tracking','Timelines and Organization-plan audit logs cover activity and administrative events, but do not establish parity with configurable field-history tracking','gap','Define auditable fields and retention'],
+['Platform &amp; data model','Duplicate and matching rules','Field uniqueness constraints and duplicate detection at import; a match-and-merge function for fuzzy cases','build','Estimate after discovery'],
+['Platform &amp; data model','Multi-currency with dated rates','Currency fields carry a currency code; a rate table plus conversion inside pricing and reporting functions covers dated rates','build','Estimate after discovery'],
+['Platform &amp; data model','Schema Builder and Object Manager','A settings UI for the data model, metadata APIs and objects declared as code with stable identifiers','native','No custom build'],
+['Platform &amp; data model','Object and field limits','1,600 fields per object including deleted ones, inherited from Postgres','config','design constraint'],
+['Platform &amp; data model','Data storage allowance and overage','Twenty Cloud storage and retention follow the plan and contract. Self-hosted storage is an infrastructure and operations decision','config','Price data and file growth'],
+['Platform &amp; data model','Custom indexes','Index management is available from settings in the documented product line','native','Govern index changes'],
+
+['Business logic','Apex classes','Build TypeScript logic functions with the generated Core and Metadata API clients','build','App code and tests'],
+['Business logic','Apex triggers','Build database-event logic functions for created, updated and deleted events, with optional field filters','build','Post-event behavior; prevent loops'],
+['Business logic','Governor limits','Twenty publishes different boundaries rather than an Apex-equivalent quota table: function timeout, workflow throughput, API rate, payload size and database capacity still apply','gap','Benchmark contracted capacity'],
+['Business logic','Batch Apex','Build paginated cron functions or background jobs. Use an external durable workflow or queue for higher-control orchestration','build','Idempotency, retry and load tests'],
+['Business logic','Queueable, Future and Schedulable Apex','Use background jobs and cron-triggered functions; verify retry, ordering and observability against each workload','build','Workload-specific design'],
+['Business logic','Flow; record-triggered','Workflows on record created, updated, deleted or created-or-updated, scoped to fields','native','No custom build'],
+['Business logic','Flow; scheduled','Time-based triggers with intervals or a cron expression, evaluated in UTC','native','No custom build'],
+['Business logic','Flow; screen flow','The Form action collects text, number, date, record and select input mid-run','native','No custom build'],
+['Business logic','Flow; autolaunched and invocable','Manual triggers in global, single-record or bulk mode, in the command menu or as a button','native','No custom build'],
+['Business logic','Flow elements; decision, loop, assignment','Filter branches, the Iterator, Delay, and variables carried from any previous step','native','No custom build'],
+['Business logic','Approval processes','A Form action plus manual trigger can cover a simple approval. Multi-step matrices need an approval app with escalation and a decision history','build','Acceptance-led app scope'],
+['Business logic','Platform Events and Change Data Capture','Use HMAC-signed webhooks and database-event functions. Add a broker where retention, ordering, replay, fan-out or backpressure matter','integrate','No protocol parity'],
+['Business logic','Outbound messages','The HTTP Request workflow action, or fetch inside a logic function','native','No custom build'],
+['Business logic','Custom metadata and custom settings','Use application variables, server variables for secrets and a per-app key-value store','config','Configuration pattern'],
+['Business logic','Named credentials','Declare OAuth 2.0 connections with automatic refresh, workspace-shared or per-user','config','Connection configuration'],
+['Business logic','Assignment rules, queues, round robin','Native workflow assignment by random, round-robin or least-loaded, since the 2.16 line','native','No custom build'],
+['Business logic','Email alerts','The Send Email action from a synced mailbox, with variables from any prior step','native','No custom build'],
+['Business logic','Escalation rules','A cron logic function evaluating age and SLA state across the queue','build','Estimate after discovery'],
+['Business logic','Debug logs and flow error emails','Step-by-step workflow run logs, full run history, and manual retry of failed runs','native','No custom build'],
+['Business logic','Automation throughput','100 runs per minute soft and 5,000 per hour hard, per workspace; Search Records returns at most 200 rows','gap','move volume to cron functions'],
+
+['Interface','Lightning Web Components','Build React front components in a Web Worker with Remote DOM as record widgets, side panels, dashboard widgets or command items','build','Respect sandbox limits'],
+['Interface','Aura and Visualforce','Rebuild required user journeys as front components or a separate web application; there is no runtime-compatible equivalent','build','Migration, not conversion'],
+['Interface','Lightning App Builder and Dynamic Forms','Configure page layouts as code with tabs, grid or canvas modes, field widgets and relation lists','config','Layout configuration'],
+['Interface','Adding a tab to a standard record page','definePageLayoutTab extends a standard layout without replacing it','build','Estimate after discovery'],
+['Interface','Quick actions','Manual workflow triggers on the record, plus command menu items contributed by an app','config','Configuration'],
+['Interface','Utility bar','Command menu items and side-panel front components','build','Estimate after discovery'],
+['Interface','List views','Table views with AND/OR filters, multi-field sort, grouping, and filtering through related-object fields','native','No custom build'],
+['Interface','Kanban boards','Kanban views with reorderable, resizable columns and drag-to-transition','native','No custom build'],
+['Interface','Calendar view','Calendar views on any date field, including inside dashboard widgets','native','No custom build'],
+['Interface','Global search','Full-text search plus a command palette with record preview','native','No custom build'],
+['Interface','Translation Workbench','App translations and a multi-language interface across a dozen languages','native','No custom build'],
+['Interface','Chatter feed','Notes, tasks, mentions, files and a unified timeline per record. There is no separate social feed','config','Configuration'],
+['Interface','Complex visual editors and planners','The front-component sandbox has no canvas and no ResizeObserver. Build Gantt charts, dispatch boards and heavy editors as a separate web app','gap','Separate application'],
+['Interface','Mobile application','Use the responsive web app for connected work. A Salesforce-equivalent offline mobile platform was not documented at review','gap','Dedicated offline product if required'],
+
+['Reporting','Report builder: tabular and summary','Configure dashboard widgets for bar, line, pie, aggregate KPI, table, kanban, calendar, rich text and iframe views, with widget-level filters and grouping','config','Dashboard configuration'],
+['Reporting','Matrix and joined reports','Not available natively. Use API or ELT on Twenty Cloud, or a governed read replica when self-hosted, then embed selected BI views','integrate','BI architecture'],
+['Reporting','Dashboard-level filters','Not available; filters are applied per widget in the reviewed documentation','gap','Use the BI layer'],
+['Reporting','Report subscriptions and scheduled delivery','Use scheduled delivery from the BI layer, or build a cron function that composes and sends a digest','build','Delivery and permission tests'],
+['Reporting','Dashboard sharing and export','Dashboards are visible to everyone in the workspace; external sharing and export are not available','gap','BI layer'],
+['Reporting','CRM Analytics and Tableau','Use the existing BI platform through API or ELT on Twenty Cloud, or a governed Postgres replica when self-hosted','integrate','Cloud and self-host paths differ'],
+['Reporting','Historical trend reporting','Build periodic snapshots in the analytics layer or write a snapshot object from a scheduled function','build','Retention and backfill design'],
+['Reporting','Gauge charts','Documented as on the roadmap','gap','use a KPI widget'],
+
+['Sales','Opportunity pipeline and stages','Opportunities with custom stages, kanban pipeline, weighted amounts and time-in-stage tracking','native','No custom build'],
+['Sales','Products and price books','Product and PriceBook objects, shared with the quoting app rather than duplicated into it','build','see CPQ'],
+['Sales','Forecasting and quota management','Forecast and Quota objects, rollups from a scheduled function, variance on dashboard widgets','build','Estimate after discovery'],
+['Sales','Territory management','A Territory object plus row-level permission filters and an assignment function','build','Estimate after discovery'],
+['Sales','Opportunity splits and sales teams','Junction objects with percentage fields and a rollup function','build','Estimate after discovery'],
+['Sales','Sales Engagement and cadences','Workflow sequences with delay, branch and send-email steps; or an external sequencer behind webhooks','build','Estimate after discovery'],
+['Sales','Einstein Conversation Insights','Install and validate the available Fireflies or Fathom apps for meeting transcripts and call context','integrate','App review required'],
+['Sales','Einstein lead and opportunity scoring','Build a deterministic model or an agent action that writes a score and evidence; the app-level agent framework is documented as alpha','build','Model governance and evaluation'],
+['Sales','Email templates and tracking','Mailbox sync with threads on records, templated workflow email, several mailboxes per user, forwarding channels','native','No custom build'],
+['Sales','Activity tracking on custom objects','Email activity is documented on People, Companies and Opportunities only. Model activity explicitly through the API elsewhere','gap','Build the activity link'],
+['Sales','Meeting booking','Two-way calendar sync with Meet and Teams links; Cal.com or similar for public booking pages','integrate','Integration discovery'],
+['Sales','Partner relationship management','Partner objects plus a portal; Twenty also ships a Partners app and directory','build','see portal'],
+
+['CPQ &amp; revenue','Product configuration and bundles','Product, Option and ConfigurationRule objects, with the configurator as a logic function','build','Estimate after discovery'],
+['CPQ &amp; revenue','Price rules, discount schedules, volume tiers','Build a versioned pricing service or function with rule tests, effective dates and explainable outputs. Function timeout and platform capacity still apply','build','Rule inventory and benchmark'],
+['CPQ &amp; revenue','Quote documents','Template-driven PDF generation from a logic function; Twenty documents the pattern in its own app tutorial','build','Estimate after discovery'],
+['CPQ &amp; revenue','Discount approval thresholds','The approval app plus workflow filters on computed margin','build','with approvals'],
+['CPQ &amp; revenue','Amendments, renewals and co-terming','Contract and Subscription objects with an amendment function that clones, diffs and prices the delta','build','Estimate after discovery'],
+['CPQ &amp; revenue','Usage rating and consumption billing','Integrate a billing platform. Rating engines are products, not features','integrate','Integration discovery'],
+['CPQ &amp; revenue','Invoicing, tax and revenue recognition','The billing platform or ERP stays the system of record, projected into Twenty for visibility','integrate','Integration discovery'],
+['CPQ &amp; revenue','Contract lifecycle management','A Contract object, a clause library, and version history through timeline activities','build','Estimate after discovery'],
+['CPQ &amp; revenue','E-signature','Documenso, DocuSeal or your incumbent behind a workflow step','integrate','Integration discovery'],
+['CPQ &amp; revenue','Constraint-solved multidimensional quoting','No native path. If several hard requirements land together, integrate a mature CPQ engine','gap','integrate'],
+
+['Service','Cases','Configure a Case object with status, priority, timeline, files and tasks using the same record primitives and permission model','config','Service data model'],
+['Service','Web-to-case and email-to-case','Configure webhook-triggered forms and shared-inbox forwarding channels, with deduplication and failure handling','config','Channel acceptance tests'],
+['Service','Omni-channel routing','Round-robin and least-loaded assignment natively; skills-based routing as a logic function','build','Estimate after discovery'],
+['Service','Agent presence and real-time queue routing','Keep a contact-centre platform outside Twenty and synchronise the durable record','integrate','Integration discovery'],
+['Service','Entitlements and milestones (SLA)','SLA fields on the case plus a cron function computing breach state and escalating','build','Estimate after discovery'],
+['Service','Knowledge base','An Article object with rich text and version history, published to the portal','build','Estimate after discovery'],
+['Service','Einstein Bots','An AI agent answering from the article corpus, on your model, inside your permission model','build','Estimate after discovery'],
+['Service','Live chat and messaging','Chatwoot or a similar open-source inbox, synced by webhook','integrate','Integration discovery'],
+['Service','CTI and telephony','Twilio, Aircall or your existing PBX through webhooks and a side-panel front component','integrate','Integration discovery'],
+['Service','Case swarming and collaboration','Install and validate the Slack app, then build the channel and record-context workflow required by the service process','integrate','Connector plus workflow'],
+['Service','CSAT and surveys','A Form action, or an external survey tool writing back through a webhook','build','Estimate after discovery'],
+
+['Marketing','Journey Builder and Engagement Studio','Use workflows for bounded internal sequences. Use a specialist marketing platform for consent, scale, channel policy, experimentation and deliverability','integrate','Journey ownership decision'],
+['Marketing','Bulk sending and deliverability','A specialist platform behind workflow steps. Twenty documentation points to external tools and lists native campaigns as coming','integrate','Integration discovery'],
+['Marketing','Landing pages and forms','Any form tool posting to a webhook trigger; Twenty documents the Typeform pattern','integrate','Integration discovery'],
+['Marketing','Lead scoring and grading','Build a governed scoring function or agent action that persists the score, version and evidence','build','Evaluation and drift monitoring'],
+['Marketing','Campaign and campaign member objects','Campaign and CampaignMember objects with attribution rollups','build','Estimate after discovery'],
+['Marketing','Consent and preference management','Consent and Preference objects, enforced in the sending adapter','build','Estimate after discovery'],
+['Marketing','Multi-touch attribution','Model attribution in the BI layer using API or ELT on Cloud, or a governed replica when self-hosted','integrate','Part of BI scope'],
+['Marketing','Data Cloud / CDP identity resolution','A warehouse with dbt and pgvector, or your existing CDP. Twenty holds the commercial context','integrate','Integration discovery'],
+
+['Portals &amp; external users','Experience Cloud customer community','Build a separate front end on the REST and GraphQL APIs with its own identity provider. External-user economics follow your portal stack and Twenty contract, not an Experience Cloud SKU','build','Portal product scope'],
+['Portals &amp; external users','Partner community with deal registration','The same portal pattern plus a DealRegistration object and an approval workflow','build','Estimate after discovery'],
+['Portals &amp; external users','External identity for customers','Keycloak, Auth0, Entra External ID or Clerk in front of the portal','integrate','Integration discovery'],
+['Portals &amp; external users','Guest user access','Build public HTTP routes on logic functions with explicit authentication settings, abuse controls and a deliberately narrow data surface','build','Security review required'],
+['Portals &amp; external users','Portal file sharing','Files on records, served through authorised routes from S3-compatible storage','build','Estimate after discovery'],
+['Portals &amp; external users','Branded portal domains','Organization includes a custom workspace domain; a separate portal uses the domain and certificate model of its hosting platform','build','Portal hosting configuration'],
+['Portals &amp; external users','Experience Builder, audience targeting, moderation','No native equivalent. Budget a real front-end product rather than a page template','gap','build'],
+
+['Field service &amp; operations','Work orders and service appointments','WorkOrder and Appointment objects with a kanban dispatch board per technician or territory','build','Estimate after discovery'],
+['Field service &amp; operations','Scheduling optimisation engine','No equivalent and no honest short build. Keep Field Service or a specialist product where dispatch is core','gap','do not migrate'],
+['Field service &amp; operations','Technician mobile with offline capture','A PWA for connected work; a thin React Native client where genuine offline is required','build','Estimate after discovery'],
+['Field service &amp; operations','Service inventory and van stock','The ERP stays the system of record; a projection lands in Twenty for promising and visibility','integrate','Integration discovery'],
+['Field service &amp; operations','Preventive maintenance schedules','An Asset object plus a cron function that raises work orders on schedule or on meter','build','Estimate after discovery'],
+['Field service &amp; operations','Bills of material and routings','BOM, BOMLine, Routing and WorkCenter objects; recursive explosion in a logic function','build','Estimate after discovery'],
+['Field service &amp; operations','MRP and master planning','Build only bounded planning where financial and inventory consequences stay in the ERP. Full master planning remains an ERP or specialist planning responsibility','build','Do not duplicate ERP truth'],
+['Field service &amp; operations','Finite capacity scheduling','Integrate a tested optimizer or specialist planning system and persist the approved schedule and explanation back into Twenty','integrate','Optimizer and planner workflow'],
+['Field service &amp; operations','Available-to-promise at quote time','A logic function querying the ERP with a cached projection, budgeted in timeoutSeconds','build','Estimate after discovery'],
+['Field service &amp; operations','Financial truth: GL, AP/AR, tax, valuation','Keep it in the ERP. This is not a CRM job in any product','integrate','Architecture boundary'],
+
+['Integration &amp; data','REST and SOAP APIs','REST and GraphQL are generated per workspace from the schema. There is no documented SOAP protocol equivalent, so legacy SOAP consumers need an adapter','integrate','Native REST/GraphQL; adapt SOAP'],
+['Integration &amp; data','Bulk API','Use documented batch operations and paginated API jobs. Direct SQL is a self-hosted migration option, not a Twenty Cloud API','build','Throughput and reconciliation tests'],
+['Integration &amp; data','Metadata API','Use Metadata REST and GraphQL for objects, fields and relations; app definitions provide the versioned path','native','No custom build'],
+['Integration &amp; data','Streaming API','HMAC-signed webhooks and database-event functions. Event filtering on webhooks is not yet available','config','broker for ordering'],
+['Integration &amp; data','MuleSoft and integration middleware','Use n8n, Windmill, Temporal or the incumbent integration platform. Logic functions with OAuth connections cover bounded point integrations','integrate','Choose by durability and governance'],
+['Integration &amp; data','Data Loader','Import with field mapping, relation matching and error reporting, up to 10,000 records per file; the API above that','native','No custom build'],
+['Integration &amp; data','Salesforce Connect and external objects','Build an API-backed projection or logic function in front of the external system. A foreign-data wrapper is a self-hosted database architecture, not a Cloud feature','build','Freshness and write semantics'],
+['Integration &amp; data','Slack integration','Install and validate the available Slack app, then configure or build the required workflows','integrate','App review required'],
+['Integration &amp; data','Zapier, Make and n8n','A Zapier listing with record triggers and actions, plus a community n8n node its maintainer describes as beta','integrate','pin versions'],
+['Integration &amp; data','Warehouse and ELT','A governed read replica or an API/ELT pipeline into your warehouse','integrate','architecture'],
+
+['AI','Agentforce agents','Build agents in an app with a system prompt, model, structured output and role. The app-level framework is documented as alpha','build','Alpha; evaluate before production'],
+['AI','Prompt Builder','Build reusable skills as versioned instruction sets in the app','build','Prompt tests and change control'],
+['AI','Agent actions on records','Build logic functions as tools with JSON Schema, then expose only the operations the agent should perform','build','Authorization and approval design'],
+['AI','Model Context Protocol surface','MCP is built in with tool annotations, exposing permission-checked CRM tools to compatible agents','native','Prove client and policy behavior'],
+['AI','Agent permissions','Configure a role for the agent, or run on behalf of a member and inherit that member\'s permissions','config','Least-privilege role design'],
+['AI','Structured agent output','Schema-validated JSON, with the current limit that properties must be primitives','config','no nested schemas yet'],
+['AI','Cost model for AI','Twenty documents credits at one credit per dollar of usage. Compare measured workflow and model consumption with Salesforce Flex Credits and conversation pricing','config','Use pilot telemetry'],
+['AI','Bring your own model','Twenty-hosted models apply on Cloud; self-hosting with an Organization licence provides the documented path to customer-selected models, including in-network endpoints','config','Deployment choice'],
+
+['Security &amp; operations','Profiles and permission sets','Roles with create, read, edit, delete and destroy per object, plus settings and action permissions','native','No custom build'],
+['Security &amp; operations','Composable permission sets','Each member holds exactly one role at a time. Create a combined custom role instead','gap','Model roles carefully'],
+['Security &amp; operations','Field-level security','Field-level permissions per role: see, edit, or hidden entirely','native','No custom build'],
+['Security &amp; operations','Org-wide defaults and sharing rules','Row-level permissions evaluating each record against filter conditions, on the Organization plan and above','native','No custom build'],
+['Security &amp; operations','Role hierarchy roll-up','No hierarchy inheritance. Model the dimension on the record, or stamp a visibility key nightly','build','Estimate after discovery'],
+['Security &amp; operations','Manual sharing and account teams','Build an explicit share or team object and apply it through the supported row-level permission model','build','Permission and revocation tests'],
+['Security &amp; operations','SSO: SAML, Google, Microsoft Entra','SAML 2.0, Google Workspace and Microsoft Entra ID with just-in-time provisioning; signing-key rotation on Enterprise','native','Organization or Enterprise'],
+['Security &amp; operations','SCIM provisioning','Available on the Enterprise plan','native','Enterprise'],
+['Security &amp; operations','Shield Platform Encryption','Infrastructure encryption, secret storage and self-hosted key control do not establish parity with Shield field-level encryption and key-management features','gap','Security architecture and contract gate'],
+['Security &amp; operations','Field Audit Trail','Timelines and workspace audit logs do not establish parity with configurable field history, long retention and audit reporting across selected fields','gap','Build or integrate immutable history'],
+['Security &amp; operations','Event Monitoring','Integrate the available audit and application events with the monitoring stack. Self-hosted deployments can add infrastructure, queue and database telemetry','integrate','Cloud and self-host scope differ'],
+['Security &amp; operations','Login IP ranges','IP allow-listing on Enterprise; network policy when self-hosted','native','Enterprise'],
+['Security &amp; operations','Multi-factor authentication','Two-factor authentication in-product, and enforcement at your identity provider','native','No custom build'],
+['Security &amp; operations','Data residency','Choose the region when self-hosted; single-tenant isolation on the Enterprise plan','native','Enterprise or self-host'],
+['Security &amp; operations','Compliance attestations','Request the current report or bridge letter and confirm scope and period. Public trust-centre metadata was inconsistent at review','gap','contract gate'],
+['Security &amp; operations','Developer, Partial and Full Copy sandboxes','Git branches, per-branch Docker stacks and separate deployments. Cheaper and more flexible, but the plan advertises local and production','config','settle in contract'],
+['Security &amp; operations','Change sets, SFDX, DevOps Center','Use apps declared as code with stable identifiers, CLI publishing, semantic versions, install hooks and customer-defined CI','build','Release engineering required'],
+['Security &amp; operations','Version control of configuration','Version app definitions in git. Confirm which workspace changes are captured and how non-code configuration is promoted','config','Define promotion boundaries'],
+['Security &amp; operations','Managed packages and AppExchange','npm with the twenty-app keyword, or a private tarball. No namespaces, no subscriber isolation, and nothing near AppExchange reach','gap','inspect before adopting'],
+['Security &amp; operations','ISV security review','No comparable Twenty ISV security-review program was identified. The customer must review each app and dependency','gap','Customer security review'],
+['Security &amp; operations','Vendor support tiers','Standard, priority on Organization, and dedicated support with an SLA on Enterprise','native','No custom build'],
+['Security &amp; operations','Exit strategy','Maintain verified exports, app source, metadata, files, identity mappings and integration configuration. Self-hosted deployments can also control database and object-storage backups','config','Test exit and restore procedures']
+];
+
+var ROUTE = {native:'Native', config:'Configure', build:'Build', integrate:'Integrate', gap:'Gap'};
+var f = 'all', q = '';
+
+function render(){
+  var out = '', shown = 0, last = '';
+  A.forEach(function(r){
+    if (f !== 'all' && r[3] !== f) return;
+    if (q && (r[0]+' '+r[1]+' '+r[2]+' '+r[4]).toLowerCase().indexOf(q) === -1) return;
+    if (r[0] !== last){ out += '<tr class="grp"><td colspan="4">'+r[0]+'</td></tr>'; last = r[0]; }
+    out += '<tr><td><b>'+r[1]+'</b></td><td>'+r[2]+'</td><td><span class="chip '+r[3]+'">'+ROUTE[r[3]]+'</span></td><td class="micro">'+r[4]+'</td></tr>';
+    shown++;
+  });
+  document.getElementById('atlasBody').innerHTML = out || '<tr><td colspan="4" class="micro">Nothing matches that filter.</td></tr>';
+  document.getElementById('cnt').textContent = shown + ' of ' + A.length + ' mappings';
+  document.querySelectorAll('[data-count]').forEach(function(e){ e.textContent = A.length; });
+}
+document.getElementById('q').addEventListener('input', function(e){ q = e.target.value.toLowerCase().trim(); render(); });
+document.querySelectorAll('.fpill').forEach(function(p){
+  p.addEventListener('click', function(){
+    f = p.dataset.f;
+    document.querySelectorAll('.fpill').forEach(function(x){ x.setAttribute('aria-pressed', String(x === p)); });
+    render();
+  });
+});
+
+/* print: expand collapsibles */
+var opened = [];
+window.addEventListener('beforeprint', function(){
+  opened = [];
+  document.querySelectorAll('details:not([open])').forEach(function(d){ d.open = true; opened.push(d); });
+});
+window.addEventListener('afterprint', function(){ opened.forEach(function(d){ d.open = false; }); opened = []; });
+
+render();
+})();
+</script>
+</body>
+</html>
