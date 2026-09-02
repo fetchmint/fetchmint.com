@@ -1,0 +1,1663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salesforce vs Microsoft | Independent enterprise platform analysis</title>
+<meta name="description" content="An independent comparison of Salesforce and Microsoft Dynamics 365 with Power Platform, covering architecture, developers, capabilities, gaps, economics, coexistence and selection guidance.">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* ═══════════════ TOKENS ═══════════════ */
+:root{
+  color-scheme: light;
+  --bg:#FFFFFF;
+  --surface:#FAFAFB;
+  --sunken:#F3F4F6;
+  --raised:#FFFFFF;
+  --border:#E7E8EC;
+  --border-strong:#D7D9E0;
+  --text:#0B0C0E;
+  --text-2:#5A5E68;
+  --text-3:#8A8E98;
+  --accent:#1961ED;
+  --accent-hover:#0F4CC4;
+  --accent-wash:rgba(25,97,237,.07);
+  --accent-line:rgba(25,97,237,.28);
+  --ok:#127A3E;
+  --ok-wash:rgba(18,122,62,.09);
+  --warn:#9A5B00;
+  --warn-wash:rgba(200,120,0,.11);
+  --risk:#B42318;
+  --risk-wash:rgba(180,35,24,.09);
+  --sf:#C1500F;
+  --sf-mark:#eb6834;
+  --sf-wash:rgba(235,104,52,.10);
+  --ms:#4a3aa7;
+  --ms-mark:#4a3aa7;
+  --ms-wash:rgba(74,58,167,.10);
+  --shadow-sm:0 1px 2px rgba(11,12,14,.04);
+  --shadow:0 1px 2px rgba(11,12,14,.04), 0 12px 32px -22px rgba(11,12,14,.35);
+  --r:14px; --r-sm:8px; --r-xs:5px;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:1140px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#08090A;
+    --surface:#0F1113;
+    --sunken:#15171A;
+    --raised:#111315;
+    --border:#22252A;
+    --border-strong:#31353C;
+    --text:#F3F4F6;
+    --text-2:#A0A4AD;
+    --text-3:#72767F;
+    --accent:#5B96FF;
+    --accent-hover:#7FADFF;
+    --accent-wash:rgba(91,150,255,.10);
+    --accent-line:rgba(91,150,255,.32);
+    --ok:#4ADE80;
+    --ok-wash:rgba(74,222,128,.11);
+    --warn:#FBBF4E;
+    --warn-wash:rgba(251,191,78,.11);
+    --risk:#F87171;
+    --risk-wash:rgba(248,113,113,.11);
+    --sf:#F08A5E;
+    --sf-mark:#d95926;
+    --sf-wash:rgba(217,89,38,.16);
+    --ms:#A79CF0;
+    --ms-mark:#9085e9;
+    --ms-wash:rgba(144,133,233,.16);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 32px -22px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#08090A; --surface:#0F1113; --sunken:#15171A; --raised:#111315;
+  --border:#22252A; --border-strong:#31353C;
+  --text:#F3F4F6; --text-2:#A0A4AD; --text-3:#72767F;
+  --accent:#5B96FF; --accent-hover:#7FADFF; --accent-wash:rgba(91,150,255,.10); --accent-line:rgba(91,150,255,.32);
+  --ok:#4ADE80; --ok-wash:rgba(74,222,128,.11);
+  --warn:#FBBF4E; --warn-wash:rgba(251,191,78,.11);
+  --risk:#F87171; --risk-wash:rgba(248,113,113,.11);
+    --sf:#F08A5E;
+    --sf-mark:#d95926;
+    --sf-wash:rgba(217,89,38,.16);
+    --ms:#A79CF0;
+    --ms-mark:#9085e9;
+    --ms-wash:rgba(144,133,233,.16);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 32px -22px rgba(0,0,0,.9);
+}
+
+/* ═══════════════ BASE ═══════════════ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+section[id]{scroll-margin-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--f); font-size:16px; line-height:1.62;
+  -webkit-font-smoothing:antialiased; letter-spacing:-0.006em;
+}
+img{max-width:100%}
+a{color:var(--accent); text-decoration:none}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+h1,h2,h3,h4{margin:0; font-weight:600; letter-spacing:-0.032em; line-height:1.1; text-wrap:balance; color:var(--text)}
+h1{font-size:clamp(2.35rem,4.6vw,3.9rem); font-weight:700; letter-spacing:-0.042em; line-height:1.04}
+h2{font-size:clamp(1.75rem,3vw,2.6rem); letter-spacing:-0.036em}
+h3{font-size:clamp(1.1rem,1.5vw,1.32rem); letter-spacing:-0.024em}
+h4{font-size:1rem; letter-spacing:-0.018em; line-height:1.35}
+p{margin:0}
+strong,b{font-weight:600; color:var(--text)}
+
+.wrap{max-width:var(--maxw); margin-inline:auto; padding-inline:clamp(1.1rem,4vw,2rem)}
+.band{padding-block:clamp(3.5rem,7vw,6.5rem)}
+.band.soft{background:var(--surface); border-block:1px solid var(--border)}
+.band.tight{padding-block:clamp(2.4rem,4vw,3.6rem)}
+.stack{display:flex; flex-direction:column}
+.g2{gap:.5rem}.g3{gap:.75rem}.g4{gap:1rem}.g6{gap:1.5rem}.g8{gap:2rem}
+
+.pill{
+  display:inline-flex; align-items:center; gap:.45rem; align-self:flex-start;
+  font-family:var(--fm); font-size:.72rem; font-weight:500; letter-spacing:.02em;
+  color:var(--text-2); background:var(--sunken); border:1px solid var(--border);
+  padding:.3rem .68rem; border-radius:999px;
+}
+.pill.accent{color:var(--accent); background:var(--accent-wash); border-color:var(--accent-line)}
+.pill i{width:6px; height:6px; border-radius:50%; background:currentColor; flex:none}
+
+.lede{font-size:clamp(1.02rem,1.35vw,1.16rem); color:var(--text-2); line-height:1.58; max-width:66ch; letter-spacing:-.008em}
+.small{font-size:.885rem; color:var(--text-2); line-height:1.6}
+.micro{font-size:.775rem; color:var(--text-3); line-height:1.55}
+.mono{font-family:var(--fm)}
+.num{font-variant-numeric:tabular-nums}
+
+.sec-head{display:flex; flex-direction:column; gap:.95rem; margin-bottom:2.6rem; max-width:74ch}
+
+/* ═══════════════ NAV ═══════════════ */
+.nav{position:sticky; top:0; z-index:80; background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--border)}
+.nav-in{display:flex; align-items:center; gap:1rem; height:60px}
+.mark{display:flex; align-items:center; gap:.6rem; font-weight:600; letter-spacing:-.02em; font-size:.95rem; color:var(--accent); white-space:nowrap; flex:none}
+.mark:hover{color:var(--accent-hover)}
+.mark .sq{width:24px; height:24px; border-radius:6px; background:var(--sunken); border:1px solid var(--border-strong);
+  flex:none; display:grid; place-items:center; color:var(--text-2); font-family:var(--fm); font-size:.58rem;
+  font-weight:600; letter-spacing:.02em}
+.mark em{font-style:normal; color:var(--text-3); font-weight:400}
+.nav ul{display:none; list-style:none; margin:0 0 0 auto; padding:0; gap:1.15rem; font-size:.82rem}
+.mark em{display:none}
+@media(min-width:1420px){.mark em{display:inline}}
+.nav ul a{color:var(--text-2); white-space:nowrap}
+.nav ul a:hover{color:var(--text)}
+@media(min-width:1040px){.nav ul{display:flex}}
+.nav-act{margin-left:auto; display:flex; gap:.5rem; align-items:center; flex:none}
+.nav-act .btn.primary{display:none}
+@media(min-width:560px){.nav-act .btn.primary{display:inline-flex}}
+@media(min-width:1040px){.nav-act{margin-left:1.4rem}}
+.btn{display:inline-flex; align-items:center; gap:.45rem; font-family:var(--f); font-size:.855rem; font-weight:500;
+  padding:.5rem .9rem; border-radius:var(--r-sm); border:1px solid var(--border-strong); background:var(--raised);
+  color:var(--text); cursor:pointer; white-space:nowrap; transition:background .15s, border-color .15s}
+.btn:hover{background:var(--sunken); color:var(--text)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn.primary:hover{background:var(--accent-hover); border-color:var(--accent-hover); color:#fff}
+.btn.icon{padding:.5rem .62rem; font-family:var(--fm); font-size:.72rem; color:var(--text-2)}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero{padding-block:clamp(3rem,7vw,5.5rem) clamp(2rem,4vw,3rem); text-align:center}
+.hero .inner{display:flex; flex-direction:column; align-items:center; gap:1.5rem}
+.hero .pill{align-self:center}
+.hero h1{max-width:17ch}
+.hero .lede{text-align:center; max-width:64ch}
+.hero-cta{display:flex; gap:.65rem; flex-wrap:wrap; justify-content:center}
+.trustline{display:flex; gap:.5rem; align-items:center; justify-content:center; flex-wrap:wrap;
+  font-size:.79rem; color:var(--text-3); margin-top:.4rem}
+
+/* mock product panel */
+.mock{border:1px solid var(--border); border-radius:var(--r); background:var(--raised); box-shadow:var(--shadow);
+  overflow:hidden; text-align:left}
+.mock-bar{display:flex; align-items:center; gap:.5rem; padding:.6rem .85rem; border-bottom:1px solid var(--border);
+  background:var(--surface)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--border-strong)}
+.mock-bar .t{margin-left:.4rem; font-family:var(--fm); font-size:.7rem; color:var(--text-3)}
+.mock-body{padding:0}
+.mrow{display:grid; grid-template-columns:1.5fr 1fr 1fr .8fr; gap:.5rem; padding:.62rem .9rem;
+  border-bottom:1px solid var(--border); font-size:.83rem; align-items:center}
+.mrow:last-child{border-bottom:0}
+.mrow.head{background:var(--surface); font-family:var(--fm); font-size:.68rem; color:var(--text-3);
+  text-transform:uppercase; letter-spacing:.06em}
+.mrow .av{display:inline-flex; align-items:center; gap:.5rem}
+.mrow .av span.a{width:20px;height:20px;border-radius:5px;background:var(--accent-wash);color:var(--accent);
+  display:grid;place-items:center;font-size:.62rem;font-weight:600;flex:none}
+.tag{display:inline-flex; align-items:center; font-size:.72rem; padding:.1rem .45rem; border-radius:var(--r-xs);
+  background:var(--sunken); color:var(--text-2); border:1px solid var(--border)}
+.tag.b{background:var(--accent-wash); color:var(--accent); border-color:var(--accent-line)}
+.tag.g{background:var(--ok-wash); color:var(--ok); border-color:transparent}
+@media(max-width:640px){.mrow{grid-template-columns:1.4fr 1fr}.mrow > :nth-child(n+3){display:none}}
+
+/* ═══════════════ CARDS ═══════════════ */
+.grid{display:grid; gap:1rem}
+@media(min-width:700px){.grid.c2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grid.c3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){.grid.c4{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--raised); border:1px solid var(--border); border-radius:var(--r); padding:1.45rem 1.5rem 1.6rem;
+  display:flex; flex-direction:column; gap:.7rem; box-shadow:var(--shadow-sm)}
+.card.flat{box-shadow:none; background:var(--surface)}
+.card .k,.card-k{font-family:var(--fm); font-size:.7rem; letter-spacing:.05em; text-transform:uppercase; color:var(--text-3)}
+.card ul{margin:0; padding-left:1.05rem; color:var(--text-2); font-size:.875rem; line-height:1.6}
+.card li{margin-bottom:.3rem}
+.card li::marker{color:var(--text-3)}
+
+.feat{display:flex; gap:.9rem; align-items:flex-start}
+.feat .ic{width:30px;height:30px;border-radius:var(--r-sm);background:var(--accent-wash); color:var(--accent);
+  display:grid;place-items:center;flex:none}
+.feat .ic svg{width:16px;height:16px}
+
+/* ═══════════════ TABLES ═══════════════ */
+.tscroll{overflow-x:auto; border:1px solid var(--border); border-radius:var(--r); background:var(--raised)}
+table{border-collapse:collapse; width:100%; font-size:.86rem}
+thead th{background:var(--surface); text-align:left;
+  font-family:var(--fm); font-size:.68rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--text-3); padding:.72rem .95rem; border-bottom:1px solid var(--border); white-space:nowrap}
+tbody td{padding:.72rem .95rem; border-bottom:1px solid var(--border); vertical-align:top; line-height:1.5; color:var(--text-2)}
+tbody td:first-child{color:var(--text)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--surface)}
+td.n,th.n{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+tr.grp td{background:var(--sunken); font-family:var(--fm); font-size:.68rem; letter-spacing:.07em;
+  text-transform:uppercase; color:var(--text-3); font-weight:500}
+caption{caption-side:bottom; text-align:left; padding:.75rem .95rem; font-size:.75rem; color:var(--text-3)}
+@media(max-width:720px){
+  table.mstack, table.mstack tbody, table.mstack tr, table.mstack td{display:block; width:100%}
+  table.mstack thead{display:none}
+  table.mstack tr{border-bottom:1px solid var(--border); padding:.85rem .95rem}
+  table.mstack tr.grp{padding:.55rem .95rem; background:var(--sunken)}
+  table.mstack tbody td{border:0; padding:.14rem 0}
+  table.mstack tbody td[data-label]::before{content:attr(data-label) " · "; font-family:var(--fm);
+    font-size:.66rem; letter-spacing:.05em; text-transform:uppercase; color:var(--text-3)}
+  table.mstack tbody tr:hover td{background:transparent}
+}
+
+.chip{display:inline-flex; align-items:center; gap:.34rem; font-family:var(--fm); font-size:.67rem; font-weight:500;
+  padding:.16rem .46rem; border-radius:999px; border:1px solid var(--border); background:var(--sunken);
+  color:var(--text-2); white-space:nowrap}
+.chip::before{content:""; width:6px;height:6px;border-radius:50%; background:var(--text-3); flex:none}
+.chip.native{color:var(--ok); background:var(--ok-wash); border-color:transparent}
+.chip.native::before{background:var(--ok)}
+.chip.config{color:var(--accent); background:var(--accent-wash); border-color:transparent}
+.chip.config::before{background:var(--accent)}
+.chip.build{color:var(--warn); background:var(--warn-wash); border-color:transparent}
+.chip.build::before{background:var(--warn)}
+.chip.integrate::before{background:var(--text-2)}
+.chip.gap{color:var(--risk); background:var(--risk-wash); border-color:transparent}
+.chip.gap::before{background:var(--risk)}
+.chip.retain{color:var(--text); background:var(--sunken)}
+.chip.retain::before{background:var(--text)}
+.chip.sf{color:var(--sf); background:var(--sf-wash); border-color:transparent}
+.chip.sf::before{background:var(--sf-mark)}
+.chip.ms{color:var(--ms); background:var(--ms-wash); border-color:transparent}
+.chip.ms::before{background:var(--ms-mark)}
+.chip.even{color:var(--text-2); background:var(--sunken)}
+.chip.even::before{background:var(--text-3)}
+.chip.diff{color:var(--text-2); background:transparent; border-color:var(--border-strong); border-style:dashed}
+.chip.diff::before{background:transparent; box-shadow:inset 0 0 0 2px var(--text-3)}
+.chip.depends{color:var(--warn); background:var(--warn-wash); border-color:transparent}
+.chip.depends::before{background:var(--warn)}
+
+.econ-col.sfcol{background:var(--sf-wash)}
+.econ-col.sfcol .price{color:var(--sf)}
+.econ-col.sfcol .meter i{background:var(--sf-mark)}
+.econ-col.mscol{background:var(--ms-wash)}
+.econ-col.mscol .price{color:var(--ms)}
+.econ-col.mscol .meter i{background:var(--ms-mark)}
+
+.vcard{border-top:3px solid var(--border-strong)}
+.vcard.sfv{border-top-color:var(--sf-mark)}
+.vcard.msv{border-top-color:var(--ms-mark)}
+
+.skip{position:absolute; left:-9999px; top:0; z-index:200; background:var(--accent); color:#fff;
+  padding:.6rem 1rem; border-radius:0 0 var(--r-sm) 0; font-size:.85rem}
+.skip:focus{left:0; color:#fff}
+
+.navtoggle{display:inline-flex}
+@media(min-width:1040px){.navtoggle{display:none}}
+.nav ul.open{display:flex; position:absolute; top:60px; left:0; right:0; flex-direction:column; gap:0;
+  background:var(--bg); border-bottom:1px solid var(--border); padding:.5rem 0; margin:0}
+.nav ul.open li{padding:.6rem clamp(1.1rem,4vw,2rem)}
+.nav ul.open a{font-size:.95rem}
+
+.sev{font-family:var(--fm); font-size:.69rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+.sev.h{color:var(--risk)} .sev.m{color:var(--warn)} .sev.l{color:var(--ok)}
+
+/* ═══════════════ CODE ═══════════════ */
+.codewrap{border:1px solid var(--border); border-radius:var(--r); overflow:hidden; background:var(--raised)}
+.codetab{display:flex; align-items:center; gap:.55rem; padding:.55rem .9rem; background:var(--surface);
+  border-bottom:1px solid var(--border); font-family:var(--fm); font-size:.72rem; color:var(--text-3)}
+.codetab .lang{margin-left:auto; font-size:.66rem; padding:.1rem .4rem; border-radius:var(--r-xs);
+  background:var(--sunken); border:1px solid var(--border)}
+pre{margin:0; padding:1rem 1.05rem; overflow-x:auto; font-family:var(--fm); font-size:.755rem; line-height:1.68;
+  color:var(--text); background:var(--raised)}
+code{font-family:var(--fm); font-size:.88em; background:var(--sunken); padding:.1em .32em; border-radius:4px; color:var(--text)}
+pre code{background:none; padding:0; font-size:1em}
+.c-com{color:var(--text-3)} .c-kw{color:var(--accent)} .c-str{color:var(--ok)} .c-fn{color:var(--warn)}
+
+.split{display:grid; gap:1rem}
+@media(min-width:920px){.split{grid-template-columns:1fr 1fr}}
+
+/* ═══════════════ ATLAS ═══════════════ */
+.atlas-bar{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:1.1rem}
+.atlas-bar input{flex:1 1 250px; font-family:var(--f); font-size:.885rem; padding:.55rem .8rem;
+  background:var(--raised); border:1px solid var(--border-strong); border-radius:var(--r-sm); color:var(--text)}
+.atlas-bar input::placeholder{color:var(--text-3)}
+.fpill{font-family:var(--f); font-size:.8rem; padding:.42rem .75rem; border:1px solid var(--border-strong);
+  background:var(--raised); color:var(--text-2); border-radius:999px; cursor:pointer; transition:all .14s}
+.fpill:hover{color:var(--text); border-color:var(--text-3)}
+.fpill[aria-pressed=true]{background:var(--text); color:var(--bg); border-color:var(--text)}
+.count{font-family:var(--fm); font-size:.73rem; color:var(--text-3); margin-left:auto}
+
+/* ═══════════════ BLUEPRINTS ═══════════════ */
+.bp{border:1px solid var(--border); border-radius:var(--r); background:var(--raised); overflow:hidden; box-shadow:var(--shadow-sm)}
+.bp-head{display:flex; flex-wrap:wrap; gap:.7rem 1rem; align-items:baseline; padding:1.2rem 1.4rem;
+  border-bottom:1px solid var(--border); background:var(--surface)}
+.bp-head h3{flex:1 1 auto}
+.bp-body{display:grid; gap:1px; background:var(--border)}
+@media(min-width:880px){.bp-body{grid-template-columns:.9fr 1.1fr}}
+.bp-col{background:var(--raised); padding:1.2rem 1.4rem; display:flex; flex-direction:column; gap:.7rem}
+.objs{display:flex; flex-wrap:wrap; gap:.32rem}
+.obj{font-family:var(--fm); font-size:.72rem; padding:.18rem .48rem; border-radius:var(--r-xs);
+  background:var(--sunken); border:1px solid var(--border); color:var(--text-2)}
+.bp-warn{padding:.95rem 1.4rem; background:var(--warn-wash); border-top:1px solid var(--border); font-size:.845rem; color:var(--text)}
+.bp-warn b{color:var(--warn)}
+
+/* ═══════════════ ECON ═══════════════ */
+.econ{display:grid; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--r); overflow:hidden}
+@media(min-width:880px){.econ{grid-template-columns:1fr 1fr}}
+.econ-col{background:var(--raised); padding:1.5rem 1.5rem 1.7rem; display:flex; flex-direction:column; gap:.85rem}
+.econ-col.tw{background:var(--accent-wash)}
+.econ-col .price{font-size:clamp(2rem,3.4vw,2.7rem); font-weight:700; letter-spacing:-.04em; line-height:1}
+.econ-col.tw .price{color:var(--accent)}
+.meter{height:9px; border-radius:999px; background:var(--sunken); overflow:hidden; border:1px solid var(--border)}
+.meter i{display:block; height:100%; background:var(--text-3)}
+.econ-col.tw .meter i{background:var(--accent)}
+.kv{display:flex; justify-content:space-between; gap:1rem; font-size:.85rem; color:var(--text-2);
+  padding:.42rem 0; border-bottom:1px dashed var(--border)}
+.kv:last-of-type{border-bottom:0}
+.kv b{color:var(--text); font-variant-numeric:tabular-nums; font-weight:500}
+
+.ctlbar{display:flex; flex-wrap:wrap; gap:.9rem 1.2rem; align-items:flex-end; padding:1rem 1.2rem;
+  border:1px solid var(--border); border-radius:var(--r); background:var(--surface); margin-bottom:1rem}
+.ctlbar label{display:flex; flex-direction:column; gap:.28rem; font-size:.76rem; color:var(--text-2);
+  font-family:var(--fm); letter-spacing:.03em; text-transform:uppercase; min-width:0; max-width:100%}
+.ctlbar input,.ctlbar select{font-family:var(--f); font-size:.88rem; color:var(--text); background:var(--raised);
+  border:1px solid var(--border-strong); border-radius:var(--r-sm); padding:.44rem .6rem; text-transform:none;
+  letter-spacing:0; min-width:150px; max-width:100%}
+.ctlbar input[type=number]{font-variant-numeric:tabular-nums; text-align:right; min-width:110px}
+
+.note{border-left:2px solid var(--accent); background:var(--accent-wash); padding:.95rem 1.15rem;
+  border-radius:0 var(--r-sm) var(--r-sm) 0; font-size:.875rem; color:var(--text)}
+.note.warn{border-left-color:var(--warn); background:var(--warn-wash)}
+.note.risk{border-left-color:var(--risk); background:var(--risk-wash)}
+
+/* ═══════════════ STEPS ═══════════════ */
+.steps{display:grid; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--r); overflow:hidden}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.steps{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:1080px){.steps.six{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--raised); padding:1.25rem 1.3rem; display:flex; flex-direction:column; gap:.55rem}
+.step .n{font-family:var(--fm); font-size:.7rem; color:var(--accent); letter-spacing:.06em}
+.step p{font-size:.845rem; color:var(--text-2); line-height:1.55}
+
+/* ═══════════════ FAQ ═══════════════ */
+.faq{border:1px solid var(--border); border-radius:var(--r); background:var(--raised); overflow:hidden}
+.faq details{border-bottom:1px solid var(--border)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer; padding:1.05rem 1.3rem; font-weight:500; font-size:.98rem; letter-spacing:-.015em;
+  list-style:none; display:flex; gap:1rem; align-items:center; color:var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; margin-left:auto; color:var(--text-3); font-family:var(--fm); font-weight:400; flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details[open] summary{color:var(--accent)}
+.faq .a{padding:0 1.3rem 1.3rem; font-size:.895rem; color:var(--text-2); line-height:1.65; max-width:82ch}
+.faq .a p+p{margin-top:.7rem}
+
+/* ═══════════════ FOOTER ═══════════════ */
+footer{border-top:1px solid var(--border); background:var(--surface); padding-block:2.6rem 3.4rem}
+.srcgrid{display:grid; gap:.55rem 1.6rem; font-size:.78rem; line-height:1.5}
+@media(min-width:760px){.srcgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1080px){.srcgrid{grid-template-columns:repeat(3,1fr)}}
+.srcgrid div{color:var(--text-3)}
+.srcgrid b{font-family:var(--fm); font-size:.7rem; color:var(--text-2); font-weight:500}
+
+/* reveal */
+.js .rv{opacity:0; transform:translateY(14px); transition:opacity .6s cubic-bezier(.2,.7,.3,1), transform .6s cubic-bezier(.2,.7,.3,1)}
+.js .rv.in{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1; transform:none}}
+
+@media print{
+  .nav,.atlas-bar,.btn,.hero-cta{display:none!important}
+  body{background:#fff;color:#000;font-size:10pt}
+  .band{padding-block:1.1rem}
+  .card,.bp,.econ,.tscroll,.codewrap{break-inside:avoid}
+  thead th{position:static}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Section navigation">
+  <div class="wrap nav-in">
+    <a class="mark" href="#main">Salesforce vs Microsoft</a>
+    <ul id="navlist">
+      <li><a href="#shape">Decision</a></li>
+      <li><a href="#developers">Developers</a></li>
+      <li><a href="#atlas">Atlas</a></li>
+      <li><a href="#gaps">Gaps</a></li>
+      <li><a href="#economics">Economics</a></li>
+      <li><a href="#proof">Proof</a></li>
+    </ul>
+    <div class="nav-act">
+      <button class="btn icon navtoggle" id="navBtn" type="button" aria-expanded="false" aria-controls="navlist">Menu</button>
+      <button class="btn icon" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
+      <a class="btn primary" href="#atlas">See the atlas</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ══════════ HERO ══════════ -->
+<section class="wrap hero">
+  <div class="inner">
+    <h1>Salesforce vs Microsoft. Choose the operating model, not the logo.</h1>
+    <p class="lede">Salesforce combines mature CRM applications with a tightly integrated platform. Microsoft combines packaged Dynamics 365 applications with Dataverse, Power Platform, Microsoft 365 and Azure. Both can run a large commercial operation. They differ in how teams build, govern, integrate and pay for change. This brief compares those differences capability by capability and shows where the answer depends on your estate.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#atlas">Inspect <span data-count>129</span> head-to-head verdicts</a>
+      <a class="btn" href="#choose">Skip to the decision guide</a>
+    </div>
+    <p class="trustline">Published list prices · engineering judgements, not benchmark results</p>
+    <p class="trustline">Prepared by <a href="https://schockaertks.com/" target="_blank" rel="noreferrer">Kristof Schockaert</a> (<a href="https://fetchmint.com/" target="_blank" rel="noreferrer">Fetchmint</a>)</p>
+    <p class="trustline">Independent analysis. Not affiliated with Salesforce or Microsoft.</p>
+  </div>
+
+  <div class="mock" style="margin-top:2.6rem" aria-hidden="true">
+    <div class="mock-bar">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <span class="t">The same CRM job, approached from opposite ends</span>
+    </div>
+    <div class="mock-body">
+      <div class="mrow head"><span>Layer</span><span>Salesforce</span><span>Microsoft</span><span>Consequence</span></div>
+      <div class="mrow"><span class="av"><span class="a">1</span>Data</span><span>Objects on a multitenant metadata engine</span><span>Dataverse-managed storage on Azure</span><span><span class="tag">Both proprietary</span></span></div>
+      <div class="mrow"><span class="av"><span class="a">2</span>Logic</span><span>Apex, one language, one vendor</span><span>C#, Power Fx, JavaScript</span><span><span class="tag">Hiring differs</span></span></div>
+      <div class="mrow"><span class="av"><span class="a">3</span>Apps</span><span>Bundled into the edition</span><span>Licensed per app, per flow, per site</span><span><span class="tag">Bill shape differs</span></span></div>
+      <div class="mrow"><span class="av"><span class="a">4</span>Estate</span><span>Its own centre of gravity</span><span>Entra, Microsoft 365, Azure, Fabric</span><span><span class="tag">Fit differs</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOW TO READ ══════════ -->
+<section class="band tight">
+  <div class="wrap">
+    <div class="note rv"><b>This is not one product against one product.</b> Power Apps on its own is not a Sales Cloud replacement, and Sales Cloud on its own is not a Microsoft replacement. What is actually being compared is two estates: Salesforce plus its clouds, add-ons and AppExchange against Dataverse plus Dynamics 365, the Power Platform, Microsoft 365 and Azure. Every comparison that skips this step ends up measuring a licence against a portfolio.</div>
+    <div class="note rv" style="margin-top:.8rem"><b>How to read this brief.</b> Every verdict is a judgement about the published capability, not a benchmark result or a claim about your implementation. A platform that loses a row can still be the right choice. Most estates are decided by four or five rows that matter, not by a total. Where the platforms constrain different resources, the verdict is <b>Different model</b>, not a win. An unpublished or differently measured limit is not unlimited capacity. Prices are United States list, paid yearly, and exclude the discounts both vendors routinely give.</div>
+  </div>
+</section>
+
+<!-- ══════════ THE SHAPE OF THE DECISION ══════════ -->
+<section class="band soft" id="shape">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">The shape of the decision</span>
+      <h2>"Which CRM is better" is the wrong question. There are three real ones.</h2>
+      <p class="lede">Both products will run your pipeline. Both have a capable platform, a large partner channel and an AI story. The evaluations that go well are the ones that stop comparing feature lists and answer these three instead.</p>
+    </div>
+    <div class="grid c3">
+      <div class="card rv">
+        <span class="k">Question one</span>
+        <h3>Where does your estate already live?</h3>
+        <p class="small">This decides more outcomes than any feature. If identity is Entra, the workforce lives in Outlook and Teams, and finance runs on Business Central or F&amp;O, Microsoft starts with an advantage that a feature comparison will not overturn. If the estate is Google or AWS, the integration is Slack and the data warehouse is Snowflake, that advantage largely evaporates.</p>
+        <p class="micro">Ask it first. It changes the weight of every row below.</p>
+      </div>
+      <div class="card rv">
+        <span class="k">Question two</span>
+        <h3>Who is going to change the system?</h3>
+        <p class="small">Salesforce assumes an administrator with declarative tools and a developer who writes Apex. Microsoft assumes a maker with low-code designers and a developer who writes C# and TypeScript. If your change requests come from the business and land on an internal team, the maker model fits. If they come from product and land on engineers, the code model fits.</p>
+        <p class="micro">Get this wrong and you buy a platform your people will not use.</p>
+      </div>
+      <div class="card rv">
+        <span class="k">Question three</span>
+        <h3>What shape of bill can you defend?</h3>
+        <p class="small">Salesforce concentrates cost in a high seat price and then meters percentages of that spend. Microsoft starts lower per seat and meters components, apps, flows, portals, capacity, credits. One is easier to forecast; the other is easier to start. Both end up expensive at scale, in different ways and on different lines.</p>
+        <p class="micro">Model both against your own bill of materials before anyone quotes a saving.</p>
+      </div>
+    </div>
+
+    <div class="grid c2 rv" style="margin-top:1.5rem">
+      <div class="card vcard sfv">
+        <span class="k" style="color:var(--sf)">Salesforce in one paragraph</span>
+        <h4>A finished application with a platform attached</h4>
+        <p class="small">You buy Sales Cloud and get a working CRM on day one, with an opinionated data model, a mature declarative layer and an AppExchange ecosystem that has grown since 2005. The platform underneath, including Apex, LWC, Flow and sharing rules, is deep, coherent and entirely Salesforce&#39;s. The cost model combines a high per-seat price with add-ons that may be priced as a percentage of licence spend.</p>
+      </div>
+      <div class="card vcard msv">
+        <span class="k" style="color:var(--ms)">Microsoft in one paragraph</span>
+        <h4>A platform with applications assembled on it</h4>
+        <p class="small">Dynamics 365 provides first-party business applications on Dataverse and the Power Platform. The same platform supports custom model-driven and canvas apps. Dataverse has a detailed security model and a staged plug-in pipeline. Power BI has lower public per-user pricing than Salesforce&#39;s separate analytics products, but it still requires the right user licence or Fabric capacity. The Microsoft bill often has more components, and the tenant needs active governance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PLATFORM ══════════ -->
+<section class="band" id="platform">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">The platform</span>
+      <h2>Same primitives, opposite defaults.</h2>
+      <p class="lede">Both are multitenant platforms with a metadata-driven data model, a declarative automation layer, a code extension point and a component model for UI. What differs is which layer the vendor treats as the product, and therefore which layer is polished and which is sold separately.</p>
+    </div>
+
+    <div class="tscroll rv">
+      <table class="mstack">
+        <thead><tr>
+          <th style="min-width:150px">Layer</th>
+          <th style="min-width:270px">Salesforce</th>
+          <th style="min-width:270px">Microsoft</th>
+          <th style="min-width:210px">What it means in practice</th>
+        </tr></thead>
+        <tbody>
+          <tr><td data-label="Layer"><b>Data store</b></td><td data-label="Salesforce">Objects and fields on a multitenant metadata engine. No direct database access; SOQL and the APIs are the only doors.</td><td data-label="Microsoft">Dataverse-managed storage on Azure, relational, file and elastic tiers behind one API, with the Web API, OData and Synapse Link or Fabric for analytics. Also no direct connection.</td><td data-label="Practice">Neither gives you the database. Microsoft gives better analytical egress; Salesforce charges more for storage.</td></tr>
+          <tr><td data-label="Layer"><b>Data model depth</b></td><td data-label="Salesforce">Roughly 25 field types, formula and roll-up summary fields, record types, validation rules, duplicate rules.</td><td data-label="Microsoft">Calculated, roll-up, virtual and elastic tables, business rules, alternate keys, and column types including file and image.</td><td data-label="Practice">Microsoft has more modelling patterns; Salesforce&#39;s are more uniformly polished and better documented for administrators.</td></tr>
+          <tr><td data-label="Layer"><b>Declarative automation</b></td><td data-label="Salesforce">Flow Builder, record-triggered, scheduled, screen and autolaunched, now the single supported automation surface.</td><td data-label="Microsoft">Power Automate cloud flows plus classic workflows, with a connector catalogue over a thousand strong and desktop RPA.</td><td data-label="Practice">Flow is more consolidated and easier to reason about. Power Automate reaches further and costs more lines.</td></tr>
+          <tr><td data-label="Layer"><b>Code extension</b></td><td data-label="Salesforce">Apex, running inside per-transaction governor limits, with a mandatory 75% test coverage gate to deploy.</td><td data-label="Microsoft">C# plug-ins in a sandboxed pipeline that can run synchronously and cancel the operation, plus Azure Functions alongside.</td><td data-label="Practice">Dataverse uses mainstream languages and a staged event pipeline. Apex is more uniform and has clearer published transaction limits.</td></tr>
+          <tr><td data-label="Layer"><b>UI components</b></td><td data-label="Salesforce">Lightning Web Components on web standards, with Lightning App Builder and Dynamic Forms for assembly.</td><td data-label="Microsoft">Model-driven forms and views, canvas apps for freeform layouts, and PCF code components in TypeScript.</td><td data-label="Practice">Salesforce has no direct low-code equivalent to the freeform canvas-app model. LWC and PCF both support coded components, with different host and packaging models.</td></tr>
+          <tr><td data-label="Layer"><b>Security model</b></td><td data-label="Salesforce">Profiles, permission sets, org-wide defaults, role hierarchy, sharing rules, manual sharing, teams, territories.</td><td data-label="Microsoft">Business units in hierarchical and matrix modes, cumulative security roles, owning and access teams, hierarchy security, column security profiles.</td><td data-label="Practice">Both are deep. Microsoft&#39;s is more expressive for multi-entity groups; Salesforce&#39;s is better understood by the wider talent pool.</td></tr>
+          <tr><td data-label="Layer"><b>Analytics</b></td><td data-label="Salesforce">Reports and dashboards in-platform; CRM Analytics and Tableau licensed separately.</td><td data-label="Microsoft">Charts and dashboards in-platform; Power BI at $14 per user per month, embedded in model-driven apps, and Fabric for the warehouse.</td><td data-label="Practice">Microsoft has the stronger default fit when Power BI and Fabric are already standards. Public Power BI per-user pricing is lower than Salesforce&#39;s separate analytics path.</td></tr>
+          <tr><td data-label="Layer"><b>Identity and productivity</b></td><td data-label="Salesforce">SSO into anything, Slack owned in-house, Outlook and Gmail integrations as add-ins.</td><td data-label="Microsoft">Entra ID, native Outlook and Teams surfaces, SharePoint document management, Purview and Viva participation.</td><td data-label="Practice">If your workforce lives in Microsoft 365 this is not a close comparison, and it is felt daily rather than in an evaluation.</td></tr>
+          <tr><td data-label="Layer"><b>ERP adjacency</b></td><td data-label="Salesforce">None of its own. Integrates with SAP, NetSuite, Dynamics or whatever you run, usually through MuleSoft or a partner.</td><td data-label="Microsoft">Finance, Supply Chain Management and Business Central on the same tenant, with dual-write to Customer Engagement.</td><td data-label="Practice">For a manufacturer or distributor already on Microsoft ERP, this is the second-strongest argument after identity.</td></tr>
+          <tr><td data-label="Layer"><b>Ecosystem</b></td><td data-label="Salesforce">AppExchange, operating since 2005, with third-party vertical ISVs such as nCino, plus Salesforce&#39;s own Industry Clouds and OmniStudio as first-party products.</td><td data-label="Microsoft">AppSource, a large partner channel, and a broad connector catalogue used across Power Platform.</td><td data-label="Practice">Salesforce has deeper packaged CRM verticals. Microsoft has broader integration reach across its business and cloud products.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEVELOPERS ══════════ -->
+<section class="band soft" id="developers">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">The developer platform</span>
+      <h2>One proprietary language against three mainstream ones, and two different ideas of where logic belongs.</h2>
+      <p class="lede">A Salesforce developer writes Apex and Lightning Web Components. A Dataverse developer writes C#, Power Fx, JavaScript and TypeScript. Salesforce offers a cohesive runtime with hard published ceilings that force bulk-safe design. Microsoft uses mainstream languages, a staged event pipeline and Azure services for work that should run outside Dataverse. <b>Both platforms can enforce invariants inside the transaction.</b> The two panels below show how each one does it.</p>
+    </div>
+
+    <div class="split">
+      <div class="codewrap rv">
+        <div class="codetab"><span>AccountTrigger.trigger</span><span class="lang">Apex</span></div>
+<pre><code><span class="c-com">// before update: runs inside the transaction, before the</span>
+<span class="c-com">// save. addError here aborts the DML and rolls the</span>
+<span class="c-com">// transaction back. An after trigger is also inside the</span>
+<span class="c-com">// same transaction and can equally roll it back.</span>
+<span class="c-kw">trigger</span> AccountTrigger <span class="c-kw">on</span> Account (before update) {
+  <span class="c-kw">for</span> (Account a : Trigger.new) {
+    <span class="c-kw">if</span> (a.AnnualRevenue &lt; 0) {
+      <span class="c-com">// Apex can block, in a before-trigger</span>
+      a.addError(<span class="c-str">'Revenue cannot be negative.'</span>);
+    }
+  }
+}
+<span class="c-com">// plus a handler class, plus a test class at 75% coverage,</span>
+<span class="c-com">// deployed by change set, SFDX or DevOps Center</span></code></pre>
+        <p class="micro" style="padding:.7rem 1.05rem 1rem">Salesforce has a fully transactional blocking path: declarative validation rules that need no code, <code>before</code> triggers with <code>addError</code>, and unhandled exceptions anywhere in the call stack. Everything in an Apex execution context, before triggers, after triggers, the DML itself, runs in one transaction that either commits or rolls back. On this specific point the two platforms are equivalent, whatever either account team says.</p>
+      </div>
+      <div class="codewrap rv">
+        <div class="codetab"><span>AccountValidationPlugin.cs</span><span class="lang">C# · Dataverse</span></div>
+<pre><code><span class="c-com">// registered on Update of account, PreValidation stage ,</span>
+<span class="c-com">// runs before the main operation and before security checks</span>
+<span class="c-kw">public class</span> <span class="c-fn">AccountValidationPlugin</span> : IPlugin
+{
+  <span class="c-kw">public void</span> <span class="c-fn">Execute</span>(IServiceProvider provider)
+  {
+    <span class="c-kw">var</span> ctx = (IPluginExecutionContext)provider
+      .<span class="c-fn">GetService</span>(<span class="c-kw">typeof</span>(IPluginExecutionContext));
+    <span class="c-kw">var</span> target = (Entity)ctx.InputParameters[<span class="c-str">"Target"</span>];
+
+    <span class="c-kw">if</span> (!target.Contains(<span class="c-str">"revenue"</span>)) <span class="c-kw">return</span>;
+    <span class="c-kw">if</span> (target.<span class="c-fn">GetAttributeValue</span>&lt;Money&gt;(<span class="c-str">"revenue"</span>).Value &lt; 0)
+      <span class="c-kw">throw new</span> <span class="c-fn">InvalidPluginExecutionException</span>(
+        <span class="c-str">"Revenue cannot be negative."</span>);
+  }
+}</code></pre>
+        <p class="micro" style="padding:.7rem 1.05rem 1rem">Signed, packed into a solution and imported per environment. The event pipeline documents four stages. PreValidation, PreOperation and PostOperation are generally available for ordinary plug-in steps. MainOperation is reserved for specialized platform scenarios. PreValidation can run before the main database transaction. A synchronous plug-in can roll back the operation; a cloud flow cannot.</p>
+      </div>
+    </div>
+
+    <h3 class="rv" style="margin-top:3rem">Runtime boundaries, head to head</h3>
+    <p class="micro rv" style="margin:.5rem 0 1rem">These are published limits, not performance measurements. The interesting thing is not who has the bigger number, it is that the two platforms constrain completely different resources, which is why the same integration is easy on one and awkward on the other. Where Salesforce publishes a per-transaction quota and Microsoft does not, the verdict is <b>Different model</b>: Dataverse still has plug-in time ceilings, service protection limits, connector throttling, request allocations and environment capacity. Absence of a published number is a reason to load-test, not a reason to assume headroom.</p>
+    <div class="tscroll rv">
+      <table class="mstack">
+        <thead><tr><th style="min-width:150px">Boundary</th><th style="min-width:250px">Salesforce</th><th style="min-width:250px">Microsoft</th><th style="min-width:100px">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Boundary"><b>Blocking validation</b></td><td data-label="Salesforce">Validation rules declaratively, and <code>before</code> triggers with <code>addError</code> in Apex.</td><td data-label="Microsoft">Plug-ins on PreValidation or PreOperation, cancelling with <code>InvalidPluginExecutionException</code>. PreValidation runs before security checks.</td><td data-label="Verdict"><span class="chip even">Even</span></td></tr>
+          <tr><td data-label="Boundary"><b>Queries per transaction</b></td><td data-label="Salesforce">100 SOQL synchronous, 200 asynchronous; 50,000 rows returned.</td><td data-label="Microsoft">No comparable per-transaction quota published. The two-minute message ceiling, service protection and the underlying store bind instead.</td><td data-label="Verdict"><span class="chip diff">Different model</span></td></tr>
+          <tr><td data-label="Boundary"><b>DML per transaction</b></td><td data-label="Salesforce">150 statements, 10,000 rows.</td><td data-label="Microsoft">No comparable published quota; bulk operation messages exist for volume work, and the time ceiling still applies.</td><td data-label="Verdict"><span class="chip diff">Different model</span></td></tr>
+          <tr><td data-label="Boundary"><b>Execution time</b></td><td data-label="Salesforce">10,000 ms CPU synchronous, 60,000 ms asynchronous.</td><td data-label="Microsoft">A hard two-minute limit for a Dataverse message operation including all synchronous and asynchronous plug-ins, with a documented recommendation to stay under two seconds.</td><td data-label="Verdict"><span class="chip even">Even</span></td></tr>
+          <tr><td data-label="Boundary"><b>Memory</b></td><td data-label="Salesforce">6 MB heap synchronous, 12 MB asynchronous.</td><td data-label="Microsoft">No fixed public heap figure identified for the plug-in sandbox. Sandbox worker capacity is real but not published as a number you can design against.</td><td data-label="Verdict"><span class="chip diff">Different model</span></td></tr>
+          <tr><td data-label="Boundary"><b>Outbound calls</b></td><td data-label="Salesforce">100 callouts per transaction, 120 s aggregate.</td><td data-label="Microsoft">No published per-run callout count; the two-minute ceiling, connector throttling and provider limits bind instead.</td><td data-label="Verdict"><span class="chip diff">Different model</span></td></tr>
+          <tr><td data-label="Boundary"><b>API allocation</b></td><td data-label="Salesforce">Org-pooled: 100,000 base plus 1,000 per Salesforce licence per 24 hours on Enterprise, or 5,000 per licence on Unlimited and Performance. At 100 Enterprise seats that is roughly 200,000 calls a day for the whole org.</td><td data-label="Microsoft">Per user: 40,000 requests per 24 hours for a paid Power Platform or Dynamics 365 user; 6,000 for per-app, Team Member and Microsoft 365 with Power Platform access; 200 per paid portals login.</td><td data-label="Verdict"><span class="chip ms">Microsoft</span></td></tr>
+          <tr><td data-label="Boundary"><b>Burst protection</b></td><td data-label="Salesforce">25 concurrent long-running requests in production orgs and sandboxes.</td><td data-label="Microsoft">Service protection per user per web server: 6,000 requests, 1,200 seconds of execution and 52 concurrent requests within a five-minute sliding window.</td><td data-label="Verdict"><span class="chip diff">Different model</span></td></tr>
+          <tr><td data-label="Boundary"><b>Deploy gate</b></td><td data-label="Salesforce">75% Apex code coverage required, with additional test rules.</td><td data-label="Microsoft">No platform-imposed coverage gate; you set your own CI standard.</td><td data-label="Verdict"><span class="chip depends">Depends</span></td></tr>
+          <tr><td data-label="Boundary"><b>Language and hiring</b></td><td data-label="Salesforce">Apex and Lightning Web Components. One language, one employer, a certification-shaped market.</td><td data-label="Microsoft">C#, TypeScript, JavaScript and Power Fx. Mainstream skills, but four surfaces to keep straight.</td><td data-label="Verdict"><span class="chip ms">Microsoft</span></td></tr>
+          <tr><td data-label="Boundary"><b>Coherence of the model</b></td><td data-label="Salesforce">One automation surface, one language, one deployment story. Easier to hold in your head and to govern.</td><td data-label="Microsoft">Plug-ins, flows, Power Fx, web resources, PCF, canvas apps and solution layering. Powerful and genuinely sprawling.</td><td data-label="Verdict"><span class="chip sf">Salesforce</span></td></tr>
+        </tbody>
+        <caption>Salesforce figures from Apex governor limit and API request limit documentation. Microsoft figures from Power Apps plug-in performance guidance, Dataverse service protection API limits and Power Platform request allocations. "No comparable published quota" means exactly that, not that no limit exists.</caption>
+      </table>
+    </div>
+
+    <h3 class="rv" style="margin-top:3rem">Application lifecycle, head to head</h3>
+    <div class="tscroll rv">
+      <table class="mstack">
+        <thead><tr><th style="min-width:150px">Concern</th><th style="min-width:250px">Salesforce</th><th style="min-width:250px">Microsoft</th><th style="min-width:100px">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Concern"><b>Packaging</b></td><td data-label="Salesforce">Unlocked and managed packages, change sets, and metadata retrieved as source with the CLI.</td><td data-label="Microsoft">Solutions with managed and unmanaged layers, publisher prefixes, dependency tracking and managed properties.</td><td data-label="Verdict"><span class="chip ms">Microsoft</span></td></tr>
+          <tr><td data-label="Concern"><b>Environments</b></td><td data-label="Salesforce">Developer, Developer Pro, Partial Copy and Full Copy sandboxes plus scratch orgs, with Full Copy priced as a share of contract.</td><td data-label="Microsoft">Environment types with capacity assigned per environment, managed environments and DLP policies.</td><td data-label="Verdict"><span class="chip depends">Depends</span></td></tr>
+          <tr><td data-label="Concern"><b>Pipelines</b></td><td data-label="Salesforce">DevOps Center, the Salesforce CLI and a mature third-party market, Gearset, Copado, Flosum.</td><td data-label="Microsoft">Power Platform pipelines, the Power Platform CLI and Azure DevOps or GitHub Actions.</td><td data-label="Verdict"><span class="chip even">Even</span></td></tr>
+          <tr><td data-label="Concern"><b>Configuration drift</b></td><td data-label="Salesforce">Metadata API retrieval into source control; drift is detectable but not prevented.</td><td data-label="Microsoft">Managed solution layering makes the layer stack explicit and unmanaged customisation visible.</td><td data-label="Verdict"><span class="chip ms">Microsoft</span></td></tr>
+          <tr><td data-label="Concern"><b>Governance controls</b></td><td data-label="Salesforce">Permission and org controls, Shield for encryption and event monitoring, priced as a share of net spend.</td><td data-label="Microsoft">A tenant-level connector data-loss-prevention model, managed environments, centre-of-excellence tooling and Purview integration. Salesforce governs at the org and permission layer instead; the tenant-wide connector policy engine is the distinctive piece.</td><td data-label="Verdict"><span class="chip ms">Microsoft</span></td></tr>
+          <tr><td data-label="Concern"><b>Learning curve for a new hire</b></td><td data-label="Salesforce">Trailhead, a certification ladder and an enormous body of shared practice.</td><td data-label="Microsoft">Microsoft Learn and a certification ladder, but the surface is wider and the practice more fragmented.</td><td data-label="Verdict"><span class="chip sf">Salesforce</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ATLAS ══════════ -->
+<section class="band" id="atlas">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Capability atlas</span>
+      <h2>Capability by capability, with a verdict on each.</h2>
+      <p class="lede"><b>Salesforce</b> and <b>Microsoft</b> mean one side is meaningfully ahead on that capability as published. <b>Even</b> means both solve it well enough that the row should not move your decision. <b>Different model</b> means the two platforms constrain or express the thing differently and neither is ahead, you resolve it by testing, not by reading. <b>Depends</b> means the answer is determined by your estate, your team or your regulator. Filter to Depends first: those rows are where your evaluation actually lives.</p>
+    </div>
+
+    <div class="atlas-bar rv">
+      <input type="search" id="q" placeholder="Search Apex, Dataverse, portals, forecasting, MRP…" aria-label="Search the capability atlas">
+      <button class="fpill" data-f="all" aria-pressed="true">All</button>
+      <button class="fpill" data-f="sf" aria-pressed="false">Salesforce ahead</button>
+      <button class="fpill" data-f="ms" aria-pressed="false">Microsoft ahead</button>
+      <button class="fpill" data-f="even" aria-pressed="false">Even</button>
+      <button class="fpill" data-f="diff" aria-pressed="false">Different model</button>
+      <button class="fpill" data-f="depends" aria-pressed="false">Depends</button>
+      <button class="fpill" id="tsvBtn" type="button">Copy as TSV</button>
+      <span class="count" id="cnt"></span>
+    </div>
+
+    <div class="tscroll rv">
+      <table class="mstack">
+        <thead><tr>
+          <th style="min-width:165px">Capability</th>
+          <th style="min-width:240px">Salesforce</th>
+          <th style="min-width:240px">Microsoft</th>
+          <th style="min-width:110px">Verdict</th>
+          <th style="min-width:180px">Why</th>
+        </tr></thead>
+        <tbody id="atlasBody"></tbody>
+      </table>
+    </div>
+    <div class="note rv" style="margin-top:1rem"><b>Read the distribution, not the total.</b> Just under half of all rows are Even or Different model, which is the first finding: on most capabilities these platforms are not far apart, and several of the gaps people argue about turn out to be different limit models rather than more headroom. Of the rows where one side is ahead, Microsoft wins more than Salesforce, and almost all of those wins sit in platform and infrastructure categories, security granularity, extension headroom, API allocation, analytics, ERP adjacency, tenant governance. Salesforce&#39;s wins concentrate somewhere narrower and arguably more valuable: packaged application depth, declarative coherence, sales execution and the vertical ISV ecosystem. That shape <i>is</i> the finding. A company buying a finished CRM and a company buying a platform to build on will read the same table and reach opposite conclusions, which is exactly why the total is meaningless and the decision guide below is not.</div>
+    <p class="micro rv" style="margin-top:.7rem">A verdict is a judgement about published capability at the review date. It is not a benchmark, and it says nothing about which platform will suit your implementation.</p>
+  </div>
+</section>
+
+<!-- ══════════ SCORECARD ══════════ -->
+<section class="band soft" id="scorecard">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Scorecard</span>
+      <h2>What each one is genuinely good at, and where each one will hurt you.</h2>
+      <p class="lede">Written the way an architect would brief a colleague rather than the way either vendor would brief a buyer. Both lists are meant to be uncomfortable reading for the side they describe.</p>
+    </div>
+
+    <div class="grid c2">
+      <div class="card vcard sfv rv">
+        <span class="k" style="color:var(--sf)">Salesforce · strengths</span>
+        <ul>
+          <li><b>Coherence.</b> One automation surface, one language, one deployment story. A new administrator is productive in weeks and a new developer knows exactly where logic lives.</li>
+          <li><b>The declarative layer is the best in the category.</b> Validation rules, formula and roll-up fields, record types and Flow cover an enormous amount of real requirement without code.</li>
+          <li><b>Vertical depth, first-party and third-party.</b> nCino in banking is an AppExchange ISV that became an industry standard. OmniStudio and the Industry Clouds are Salesforce&#39;s own products, now integrated into core rather than shipped as managed packages. Both routes exist and they carry very different dependency risk.</li>
+          <li><b>Talent liquidity.</b> The certification ladder and Trailhead created a labour market you can actually hire from, at every level, in every geography.</li>
+          <li><b>Product decisiveness.</b> Salesforce retires things, Workflow Rules, Process Builder, and consolidates. Painful in the moment; a cleaner platform afterwards.</li>
+          <li><b>Sales execution features.</b> Forecasting, territory management, opportunity splits and quota management are mature, packaged and used at scale.</li>
+        </ul>
+      </div>
+      <div class="card vcard sfv rv">
+        <span class="k" style="color:var(--sf)">Salesforce · weaknesses</span>
+        <ul>
+          <li><b>Percentage-of-spend pricing.</b> Shield, Full Copy sandboxes and success plans are charged on your licence spend, so they grow every time you add a seat, with no new capability.</li>
+          <li><b>Governor limits shape architecture.</b> 100 SOQL queries, 150 DML statements, 10,000 ms CPU and 6 MB of heap are design constraints, not edge cases, and they cost real engineering time.</li>
+          <li><b>Apex is a proprietary language.</b> The market exists, but it is smaller, more expensive per head and does not transfer anywhere else.</li>
+          <li><b>Org-pooled API limits.</b> Salesforce allocates API requests to the org. Microsoft accrues request allocations from qualifying licences. Microsoft often provides a larger nominal daily allocation, but application users, flow ownership, service protection and burst limits still need separate modelling.</li>
+          <li><b>Analytics is a separate purchase.</b> Reports and dashboards run out, and CRM Analytics or Tableau is a licence conversation, not a $14 one.</li>
+          <li><b>Storage is expensive.</b> Data storage is metered and priced far above what the same volume costs anywhere else in the estate.</li>
+        </ul>
+      </div>
+      <div class="card vcard msv rv">
+        <span class="k" style="color:var(--ms)">Microsoft · strengths</span>
+        <ul>
+          <li><b>Estate gravity.</b> Entra identity, Outlook and Teams surfaces, SharePoint documents, Purview governance. If your workforce lives here, adoption is a different conversation.</li>
+          <li><b>The security model.</b> Business units in two modes, cumulative roles, owning and access teams, hierarchy security and column security profiles. It suits complex multi-entity ownership patterns.</li>
+          <li><b>Power BI.</b> In a Microsoft-heavy estate it is the stronger default fit and the cheaper one, $14 per user per month against a CRM Analytics or Tableau licence conversation. Tableau is a serious product; the difference is what you already own and what the semantic model already connects to.</li>
+          <li><b>A real ERP on the same tenant.</b> Finance, Supply Chain Management and Business Central, with dual-write to Customer Engagement. Salesforce has no answer to this.</li>
+          <li><b>Extension headroom, differently shaped.</b> No published per-transaction query, DML or heap quota, but a hard two-minute message ceiling, service protection limits and connector throttling in their place. The real advantage is the exit: Azure Functions, Service Bus and Event Grid are one hop away when work does not belong in the platform.</li>
+          <li><b>Connectors and RPA.</b> Over a thousand certified connectors plus attended and unattended desktop automation and process mining.</li>
+        </ul>
+      </div>
+      <div class="card vcard msv rv">
+        <span class="k" style="color:var(--ms)">Microsoft · weaknesses</span>
+        <ul>
+          <li><b>The licence file.</b> Apps, flows, bots, sites, Dataverse capacity and Copilot credits are separate lines. Forecasting the third-year bill is a specialist skill.</li>
+          <li><b>Dataverse capacity at $40 per GB per month.</b> Against a 250 MB per-seat accrual, this is the line that surprises estates three years in.</li>
+          <li><b>Surface sprawl.</b> Plug-ins, flows, Power Fx, web resources, PCF, canvas apps and solution layering. Powerful, and genuinely harder to govern and to hand over.</li>
+          <li><b>Low-code sprawl is real.</b> Most Power Platform tenants of any age contain abandoned apps, personal flows and duplicate solutions that nobody owns.</li>
+          <li><b>Weaker packaged sales execution.</b> Forecasting, territories and quota management are thinner than Salesforce&#39;s and more often end up as a build.</li>
+          <li><b>Fragmented documentation and naming.</b> Product boundaries move, names change, and a capability can be documented three ways across three properties.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="rv" style="margin-top:2.8rem">Five ecosystems, routinely counted as one</h3>
+    <p class="micro rv" style="margin:.5rem 0 1.1rem">"Salesforce has a bigger ecosystem" and "Microsoft has more partners" are both true and both useless, because each side is quietly totalling five different things. They carry different dependency risk, different upgrade obligations and different exit costs.</p>
+    <div class="grid c3">
+      <div class="card rv vcard sfv"><span class="k" style="color:var(--sf)">First-party Salesforce</span><h4>Industry Clouds, OmniStudio, Revenue Cloud, Tableau, Slack</h4><p class="small">Salesforce&#39;s own products, sold by Salesforce, increasingly integrated into core rather than shipped as managed packages. Roadmap risk is Salesforce&#39;s; commercial risk is that each one is a separate line on the quote.</p></div>
+      <div class="card rv vcard sfv"><span class="k" style="color:var(--sf)">AppExchange ISVs</span><h4>nCino, Conga, Gearset, thousands more</h4><p class="small">Third-party products built on the Salesforce platform. The distribution model, managed packages, security review, upgrade paths, is the most mature in the category. The dependency is on a company that is not Salesforce, and whose platform commitment can change.</p></div>
+      <div class="card rv vcard msv"><span class="k" style="color:var(--ms)">First-party Microsoft</span><h4>Dynamics 365 apps, Power BI, Power Pages, Copilot Studio</h4><p class="small">Microsoft&#39;s own applications on the same Dataverse you build on, which is the genuine structural difference: there is no privileged layer you cannot reach. Naming and product boundaries move more often than Salesforce&#39;s.</p></div>
+      <div class="card rv vcard msv"><span class="k" style="color:var(--ms)">AppSource ISVs</span><h4>Broad catalogue, thinner in packaged CRM verticals</h4><p class="small">Large by count and strong in ERP-adjacent and industry-operations software. For packaged CRM verticals it is thinner than AppExchange, and several Salesforce vertical standards have no direct equivalent. Budget a build where that gap is strategic.</p></div>
+      <div class="card rv msv" style="grid-column:auto"><span class="k" style="color:var(--ms)">Azure and general developer</span><h4>Functions, Service Bus, Fabric, App Insights, the whole npm and NuGet world</h4><p class="small">Not a CRM ecosystem at all, which is exactly why it counts. Anything that does not belong inside the platform has somewhere to go, in languages your existing engineers already write. Salesforce&#39;s equivalent is Heroku plus whatever you host yourself.</p></div>
+      <div class="card rv" style="grid-column:auto"><span class="k">The question to ask</span><h4>Which of these five are you actually depending on?</h4><p class="small">A dependency on a first-party product is a roadmap risk. A dependency on an ISV is a counterparty risk, as life sciences discovered when Veeva announced its own platform. A dependency on the general developer ecosystem is barely a dependency at all. Count them separately or the ecosystem comparison means nothing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GAPS ══════════ -->
+<section class="band" id="gaps">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill" style="color:var(--risk);background:var(--risk-wash);border-color:transparent"><i></i>Blind spots and traps</span>
+      <h2>Where each one will cost you more than the quote says.</h2>
+      <p class="lede">Neither platform is weak in the abstract. Each becomes expensive when a team forces it to behave like the other one&#39;s centre of gravity, Salesforce made to act as an employee-app and document platform, Microsoft made to act as a packaged, opinionated CRM. These are the costs that are real, predictable and absent from the proposal, sorted by which vendor they belong to, plus the ones neither of them solves.</p>
+    </div>
+
+    <div class="tscroll rv">
+      <table class="mstack">
+        <thead><tr>
+          <th style="min-width:170px">Trap</th><th style="min-width:90px">Whose</th>
+          <th style="min-width:320px">What actually happens</th><th style="min-width:150px">How to defuse it</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td data-label="Trap"><b>Percentage-of-spend add-ons</b></td>
+            <td data-label="Whose"><span class="chip sf">Salesforce</span></td>
+            <td data-label="What happens">Shield, Full Copy sandboxes and success plans are commonly priced as a share of net licence spend. Every seat you add raises them automatically, with no purchase order and no new capability. On a large estate these lines together can approach the size of the licence itself.</td>
+            <td data-label="Defuse">Price them as absolute figures in the contract, or negotiate caps. Model them at your year-three seat count, not today&#39;s.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>Dataverse capacity</b></td>
+            <td data-label="Whose"><span class="chip ms">Microsoft</span></td>
+            <td data-label="What happens">A Power Apps Premium seat accrues 250 MB of database capacity; the default environment includes 3 GB. Attachments, audit history and integration logs consume it quickly, and overage is $40 per GB per month. Estates discover this when someone finally opens the capacity dashboard.</td>
+            <td data-label="Defuse">Move files to SharePoint or Azure storage, set audit retention deliberately, and forecast capacity in the business case.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>Org-pooled API budget</b></td>
+            <td data-label="Whose"><span class="chip sf">Salesforce</span></td>
+            <td data-label="What happens">100,000 calls plus 1,000 per Enterprise licence per 24 hours is shared across every integration, every middleware job and every API user in the org. Growth in integration traffic is not matched by growth in the allowance unless you add seats.</td>
+            <td data-label="Defuse">Instrument API consumption from day one, batch aggressively, and price the uplift before an integration programme starts.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>Premium connector licensing</b></td>
+            <td data-label="Whose"><span class="chip ms">Microsoft</span></td>
+            <td data-label="What happens">Standard and premium connectors are licensed differently. A flow that quietly reaches a premium connector changes what every user touching it must be licensed for, which is the most common source of surprise in a Power Platform renewal.</td>
+            <td data-label="Defuse">Inventory connectors by tier before any renewal or comparison, and enforce the boundary with data policies.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>Governor limits as an architecture tax</b></td>
+            <td data-label="Whose"><span class="chip sf">Salesforce</span></td>
+            <td data-label="What happens">100 SOQL queries, 150 DML statements, 10,000 ms CPU and 6 MB of heap per transaction mean bulk work has to be designed around the platform rather than the problem. That is real engineering time, repeated on every non-trivial build.</td>
+            <td data-label="Defuse">Budget for it explicitly. Push heavy processing to an external service where the economics justify it.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>Low-code sprawl</b></td>
+            <td data-label="Whose"><span class="chip ms">Microsoft</span></td>
+            <td data-label="What happens">The maker model that gets you moving fast also produces abandoned apps, personal flows, duplicate solutions and unmanaged layers that nobody owns. Managed environments and a centre of excellence exist precisely because this happens by default.</td>
+            <td data-label="Defuse">Stand up governance before adoption, not after. Inventory quarterly and retire aggressively.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>External user licensing</b></td>
+            <td data-label="Whose"><span class="chip even">Both</span></td>
+            <td data-label="What happens">Salesforce meters external access by member or login and now publishes both rates, $10 per member per month or $4 per 24-hour login. Microsoft meters Power Pages in packs of 100 authenticated users per site per month, and caps a paid portals login at 200 API requests per 24 hours. Either way, a large customer community is a licence line that scales with your success.</td>
+            <td data-label="Defuse">Model the portal at the community size you actually want, not the pilot size. Compare against building on the API.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>Storage economics</b></td>
+            <td data-label="Whose"><span class="chip even">Both</span></td>
+            <td data-label="What happens">Both platforms price stored data far above what the same volume costs anywhere else in your estate. Archiving is therefore an architecture decision with a direct cost consequence, and neither vendor will raise it during the sale.</td>
+            <td data-label="Defuse">Design retention and archival in the initial build, and keep large binaries out of the CRM entirely.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>AI priced by consumption</b></td>
+            <td data-label="Whose"><span class="chip even">Both</span></td>
+            <td data-label="What happens">Salesforce meters Agentforce in Flex Credits at $500 per 100,000, with an action costing 20 credits, ten cents, and a conversation at $2. Microsoft meters Copilot Credits, pre-purchased or pay-as-you-go, with Premium tiers bundling an allowance. Neither is expensive per action, and both are unbounded in aggregate.</td>
+            <td data-label="Defuse">Instrument agent usage before rollout and set consumption alerts. Treat the credit line as variable cost, not licence cost.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>The integration between CRM and ERP</b></td>
+            <td data-label="Whose"><span class="chip even">Both</span></td>
+            <td data-label="What happens">Neither Salesforce nor Dynamics Customer Engagement is an ERP. In a manufacturer or distributor, the coupling between the customer system and the financial system is frequently a larger programme than the CRM build itself, and it is routinely under-estimated in both directions.</td>
+            <td data-label="Defuse">Map the integration surface before choosing. Microsoft&#39;s dual-write advantage only counts if your ERP is Microsoft.</td>
+          </tr>
+          <tr>
+            <td data-label="Trap"><b>The migration you will do anyway</b></td>
+            <td data-label="Whose"><span class="chip even">Both</span></td>
+            <td data-label="What happens">Neither platform makes leaving easy. Metadata is proprietary, the automation layer does not port, and the data model carries assumptions the other side does not share. A CRM decision is effectively a decade-long commitment in both directions.</td>
+            <td data-label="Defuse">Rehearse an export in the pilot. Keep integration contracts explicit and documented, whichever way you go.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ECONOMICS ══════════ -->
+<section class="band soft" id="economics">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Economics</span>
+      <h2>Two bills with completely different shapes.</h2>
+      <p class="lede">Salesforce concentrates cost in the seat and then meters percentages of it. Microsoft starts lower per seat and meters components. Three scenarios below: a mid-tier commercial team, an internal application platform, and an enterprise with a customer community modelled by role rather than by a single seat count. All use published United States list prices, paid yearly, and all start at zero discount. Licence cost only, implementation, integration and people are real on both sides and excluded from every column.</p>
+      <p class="micro rv" style="max-width:82ch;margin-top:-.4rem">One caution on the discount fields: a single percentage is a planning aid, not a licensing architecture. Real agreements discount the CRM seat, the portal, the analytics and the capacity at different rates, and Microsoft frequently reduces the effective figure through attach rights, Team Member licences and entitlements you already own rather than through a headline percentage at all.</p>
+    </div>
+
+    <!-- 100 users -->
+    <div class="stack g4 rv">
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline">
+        <h3>A commercial team</h3>
+        <span class="chip config">Mid-tier against mid-tier</span>
+      </div>
+      <p class="small" style="max-width:82ch">The fair mid-tier comparison is Salesforce Pro Suite against Dynamics 365 Sales Professional. Both are the "real CRM, not the starter" tier for a company of this size. Change any input; every figure recomputes.</p>
+
+      <div class="ctlbar">
+        <label>Users<input type="number" id="a_users" value="100" min="1" step="10"></label>
+        <label>Salesforce edition<select id="a_sf">
+          <option value="100" selected>Pro Suite · $100</option>
+          <option value="25">Starter Suite · $25</option>
+          <option value="175">Enterprise · $175</option>
+          <option value="350">Unlimited · $350</option>
+        </select></label>
+        <label>SF % of spend add-ons<input type="number" id="a_sfpct" value="0" min="0" max="100" step="5"></label>
+        <label>Salesforce discount %<input type="number" id="a_sfdisc" value="0" min="0" max="90" step="1"></label>
+        <label>Microsoft base app<select id="a_ms">
+          <option value="65" selected>D365 Sales Professional · $65</option>
+          <option value="22">Power Apps Premium · $22</option>
+          <option value="50">D365 Customer Service Professional · $50</option>
+          <option value="105">D365 Sales Enterprise · $105</option>
+        </select></label>
+        <label>Power BI<select id="a_bi"><option value="0">Not included</option><option value="14" selected>Pro · $14</option><option value="24">Premium Per User · $24</option></select></label>
+        <label>Dataverse overage GB/mo<input type="number" id="a_gb" value="0" min="0" step="5"></label>
+        <label>Microsoft discount %<input type="number" id="a_msdisc" value="0" min="0" max="90" step="1"></label>
+      </div>
+
+      <div class="econ">
+        <div class="econ-col sfcol">
+          <span class="k mono micro" style="color:var(--sf)">SALESFORCE</span>
+          <div class="price num" id="a_sfPrice">,</div>
+          <div class="meter"><i id="a_sfMeter" style="width:100%"></i></div>
+          <div class="kv"><span>Licence</span><b id="a_sfBase">,</b></div>
+          <div class="kv"><span>Percentage-of-spend add-ons</span><b id="a_sfAdd">,</b></div>
+          <div class="kv"><span>Analytics</span><b>CRM Analytics or Tableau, quoted separately</b></div>
+          <div class="kv"><span>API allocation</span><b id="a_sfApi">,</b></div>
+          <p class="micro">Salesforce publishes several of these as percentages: <b>Premier Success 30% of net licence fees</b>, <b>Partial Copy sandbox 20% of net spend</b>, <b>Full Copy sandbox 30% of net spend</b>. Shield and Signature Success are quoted. The field above starts at zero so nothing is assumed, add the ones you are actually buying.</p>
+        </div>
+        <div class="econ-col mscol">
+          <span class="k mono micro" style="color:var(--ms)">MICROSOFT</span>
+          <div class="price num" id="a_msPrice">,</div>
+          <div class="meter"><i id="a_msMeter" style="width:60%"></i></div>
+          <div class="kv"><span>Base app</span><b id="a_msBase">,</b></div>
+          <div class="kv"><span>Power BI</span><b id="a_biYear">,</b></div>
+          <div class="kv"><span>Dataverse database overage</span><b id="a_gbYear">,</b></div>
+          <div class="kv"><span>API allocation</span><b id="a_msApi">,</b></div>
+          <p class="micro">Not counted here: Power Pages, Copilot Credits, Process bots and Customer Insights. Power Apps includes flows and premium connectors when they run within the licensed app context. Standalone automation can require separate Power Automate licensing.</p>
+        </div>
+      </div>
+      <div class="note" id="a_note">,</div>
+    </div>
+
+    <!-- internal application platform -->
+    <div class="stack g4 rv" style="margin-top:3.5rem">
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline">
+        <h3>An internal application platform</h3>
+        <span class="chip config">Neither line is a CRM</span>
+      </div>
+      <p class="small" style="max-width:82ch">This comparison is for internal applications rather than packaged CRM. Salesforce lists Platform Starter at $25 with a ten custom-object ceiling, or Platform Plus at $100 with 110. Microsoft lists Power Apps Premium at $22, or $14 with a minimum purchase of 2,000 seats.</p>
+
+      <div class="ctlbar">
+        <label>Users<input type="number" id="c_users" value="250" min="1" step="25"></label>
+        <label>Salesforce platform licence<select id="c_sf">
+          <option value="25" selected>Platform Starter · $25</option>
+          <option value="100">Platform Plus · $100</option>
+        </select></label>
+        <label>Salesforce discount %<input type="number" id="c_sfdisc" value="0" min="0" max="90" step="1"></label>
+        <label>Microsoft platform licence<select id="c_ms">
+          <option value="22" selected>Power Apps Premium · $22</option>
+          <option value="14">Power Apps Premium · $14 · 2,000-seat minimum</option>
+        </select></label>
+        <label>Dataverse overage GB/mo<input type="number" id="c_gb" value="0" min="0" step="5"></label>
+        <label>Microsoft discount %<input type="number" id="c_msdisc" value="0" min="0" max="90" step="1"></label>
+      </div>
+
+      <div class="econ">
+        <div class="econ-col sfcol">
+          <span class="k mono micro" style="color:var(--sf)">SALESFORCE</span>
+          <div class="price num" id="c_sfPrice">,</div>
+          <div class="meter"><i id="c_sfMeter" style="width:100%"></i></div>
+          <div class="kv"><span>Platform licence</span><b id="c_sfBase">,</b></div>
+          <div class="kv"><span>Custom object ceiling</span><b id="c_sfObj">,</b></div>
+          <div class="kv"><span>What you do not get</span><b>Leads, opportunities, forecasting, cases, campaigns</b></div>
+          <p class="micro"><b>Check this before you model it.</b> Platform Starter and Platform Plus are commonly sold as licence types alongside an Enterprise or Unlimited org rather than as a standalone edition for a company with no other Salesforce. The list price is real; whether you can buy it on its own for this population is a question for your account executive, and the answer changes the comparison entirely.</p>
+        </div>
+        <div class="econ-col mscol">
+          <span class="k mono micro" style="color:var(--ms)">MICROSOFT</span>
+          <div class="price num" id="c_msPrice">,</div>
+          <div class="meter"><i id="c_msMeter" style="width:60%"></i></div>
+          <div class="kv"><span>Power Apps Premium</span><b id="c_msBase">,</b></div>
+          <div class="kv"><span>Dataverse database overage</span><b id="c_gbYear">,</b></div>
+          <div class="kv"><span>What you do not get</span><b>Any Dynamics 365 first-party app</b></div>
+          <p class="micro">The $14 rate requires a 2,000-seat minimum. Power Apps includes flows and premium connectors within the licensed app context. Automation outside that context may require standalone Power Automate licensing.</p>
+        </div>
+      </div>
+      <div class="note" id="c_note">,</div>
+    </div>
+
+    <!-- 1000 users -->
+    <div class="stack g4 rv" style="margin-top:3.5rem">
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline">
+        <h3>An enterprise, modelled by role</h3>
+        <span class="chip config">Role mix, not a single seat count</span>
+      </div>
+      <p class="small" style="max-width:82ch">Every enterprise comparison that gives all thousand people the same licence produces a number neither vendor would ever quote. Real estates are a mix: heads-down CRM users, light users who read and update records, internal app users who never touch the sales process, report authors against report readers, and an external community priced on a completely different meter. Set the mix below and both columns follow it.</p>
+
+      <div class="ctlbar">
+        <label>Full CRM users<input type="number" id="b_users" value="600" min="0" step="50"></label>
+        <label>Salesforce edition<select id="b_sf">
+          <option value="175" selected>Enterprise · $175</option>
+          <option value="350">Unlimited · $350</option>
+          <option value="550">Agentforce 1 Sales · $550</option>
+        </select></label>
+        <label>Internal app-only users<input type="number" id="b_plat" value="400" min="0" step="50"></label>
+        <label>SF platform licence<select id="b_platrate">
+          <option value="25">Platform Starter · $25</option>
+          <option value="100" selected>Platform Plus · $100</option>
+        </select></label>
+        <label>SF % of spend add-ons<input type="number" id="b_sfpct" value="0" min="0" max="100" step="5"></label>
+        <label>Salesforce discount %<input type="number" id="b_sfdisc" value="0" min="0" max="90" step="1"></label>
+        <label>Microsoft base app<select id="b_ms">
+          <option value="105" selected>D365 Sales Enterprise · $105</option>
+          <option value="150">D365 Sales Premium · $150</option>
+          <option value="195">D365 Customer Service Premium · $195</option>
+        </select></label>
+        <label>Team Member users<input type="number" id="b_team" value="200" min="0" step="25"></label>
+        <label>Team Member $/user/mo <span class="micro">confirm</span><input type="number" id="b_teamrate" value="8" min="0" step="1"></label>
+        <label>Power Apps-only users<input type="number" id="b_apps" value="200" min="0" step="25"></label>
+        <label>Power BI authors<input type="number" id="b_biusers" value="150" min="0" step="25"></label>
+        <label>Power BI tier<select id="b_bi"><option value="0">Not included</option><option value="14" selected>Pro · $14</option><option value="24">Premium Per User · $24</option></select></label>
+        <label>Microsoft discount %<input type="number" id="b_msdisc" value="0" min="0" max="90" step="1"></label>
+        <label>External community users<input type="number" id="b_ext" value="2000" min="0" step="100"></label>
+        <label>Salesforce external model<select id="b_extmodel">
+          <option value="member" selected>Member · $10/mo</option>
+          <option value="login">Login · $4 per 24h session</option>
+        </select></label>
+        <label>Logins per external user/mo<input type="number" id="b_logins" value="2" min="0" step="1"></label>
+        <label>Salesforce portal discount %<input type="number" id="b_extdisc" value="0" min="0" max="90" step="1"></label>
+        <label>Power Pages discount %<input type="number" id="b_portaldisc" value="0" min="0" max="90" step="1"></label>
+      </div>
+
+      <div class="econ">
+        <div class="econ-col sfcol">
+          <span class="k mono micro" style="color:var(--sf)">SALESFORCE</span>
+          <div class="price num" id="b_sfPrice">,</div>
+          <div class="meter"><i id="b_sfMeter" style="width:100%"></i></div>
+          <div class="kv"><span>Full CRM licences</span><b id="b_sfBase">,</b></div>
+          <div class="kv"><span>Platform licences</span><b id="b_sfPlat">,</b></div>
+          <div class="kv"><span>Percentage-of-spend add-ons</span><b id="b_sfAdd">,</b></div>
+          <div class="kv"><span>External community</span><b id="b_sfExt">,</b></div>
+          <div class="kv"><span>Internal users modelled</span><b id="b_sfPop">,</b></div>
+          <div class="kv"><span>Also quoted separately</span><b>Revenue Cloud $150–$200/user/mo · Marketing Cloud from $1,500/org/mo</b></div>
+          <p class="micro">External access is now published rather than assumed: Salesforce lists the Agentforce Service Portal at $4 per login for a 24-hour session or $10 per member per month, billed annually. Regional pages, edition, entitlements and negotiated terms still change the figure, this is a list rate, not your rate.</p>
+        </div>
+        <div class="econ-col mscol">
+          <span class="k mono micro" style="color:var(--ms)">MICROSOFT</span>
+          <div class="price num" id="b_msPrice">,</div>
+          <div class="meter"><i id="b_msMeter" style="width:60%"></i></div>
+          <div class="kv"><span>Full D365 licences</span><b id="b_msBase">,</b></div>
+          <div class="kv"><span>Team Member licences</span><b id="b_msTeam">,</b></div>
+          <div class="kv"><span>Power Apps-only licences</span><b id="b_msApps">,</b></div>
+          <div class="kv"><span>Power BI authors</span><b id="b_biYear">,</b></div>
+          <div class="kv"><span>Power Pages authenticated packs</span><b id="b_extYear">,</b></div>
+          <div class="kv"><span>Internal users modelled</span><b id="b_msPop">,</b></div>
+          <div class="kv"><span>Also quoted separately</span><b>Field Service $105/user/mo · Customer Insights $1,700/tenant/mo · Copilot Credits</b></div>
+          <p class="micro">Two further reductions are not modelled because they are contract-specific: attach pricing for a user&#39;s second and subsequent qualifying Dynamics 365 app, and Power BI report <i>readers</i>, who need no Pro licence when content sits on Premium or Fabric capacity. Both push this column down. The Team Member rate above is not on Microsoft&#39;s public Sales pricing page, confirm it before you quote it.</p>
+        </div>
+      </div>
+      <div class="note" id="b_note">,</div>
+      <div class="note warn" style="margin-top:.8rem"><b>Both vendors discount, and they discount differently.</b> Salesforce negotiates hardest at renewal and around quarter end, typically on the seat price. Microsoft moves through Enterprise Agreement terms, attach licensing, Team Member licences for light users and existing Microsoft 365 entitlements, which reduce the effective figure without touching the list price. A list-price comparison tells you the shape of each bill, not what either will cost you.</div>
+    </div>
+
+    <h3 class="rv" style="margin-top:2.6rem">The lines that get left out of both proposals</h3>
+    <div class="tscroll rv" style="margin-top:.9rem">
+      <table class="mstack">
+        <thead><tr><th style="min-width:140px">Line</th><th style="min-width:260px">Salesforce</th><th style="min-width:260px">Microsoft</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Line"><b>Analytics</b></td><td data-label="Salesforce">Reports and dashboards included; CRM Analytics or Tableau quoted separately.</td><td data-label="Microsoft">Power BI Pro at $14 per user per month, or Premium Per User at $24. Fabric capacity for the warehouse.</td></tr>
+          <tr><td data-label="Line"><b>Automation</b></td><td data-label="Salesforce">Flow is included in the edition.</td><td data-label="Microsoft">Power Automate Premium at $15 per user per month, Process at $150 per bot, Hosted Process at $215 per bot, Process Mining at $5,000 per tenant.</td></tr>
+          <tr><td data-label="Line"><b>External portal</b></td><td data-label="Salesforce">Agentforce Service Portal, published at $4 per 24-hour login or $10 per member per month, billed annually.</td><td data-label="Microsoft">Power Pages at $200 per site per month per 100 authenticated users, or $75 per 500 anonymous users.</td></tr>
+          <tr><td data-label="Line"><b>Storage growth</b></td><td data-label="Salesforce">Data and file storage are metered per org and need an archival plan at scale.</td><td data-label="Microsoft">Dataverse database at $40 per GB per month beyond a 250 MB per-seat accrual.</td></tr>
+          <tr><td data-label="Line"><b>Environments</b></td><td data-label="Salesforce">Developer and Developer Pro sandboxes by edition; Partial Copy published at 20% of net spend and Full Copy at 30%.</td><td data-label="Microsoft">Environments draw on tenant capacity; managed environments require qualifying licences.</td></tr>
+          <tr><td data-label="Line"><b>AI</b></td><td data-label="Salesforce">Agentforce add-on at $125 per user per month, or Flex Credits at $500 per 100,000, an action is 20 credits, a conversation $2.</td><td data-label="Microsoft">Copilot Credits, pre-purchased or pay-as-you-go, with 1,000 per user per month bundled in Premium tiers.</td></tr>
+          <tr><td data-label="Line"><b>Revenue and quoting</b></td><td data-label="Salesforce">Revenue Cloud Growth at $150 or Advanced at $200 per user per month.</td><td data-label="Microsoft">No first-party CPQ of equivalent scope; a build, a partner solution, or the quoting in F&amp;O.</td></tr>
+          <tr><td data-label="Line"><b>Marketing</b></td><td data-label="Salesforce">Marketing Cloud Next Growth at $1,500 or Advanced at $3,250 per organisation per month.</td><td data-label="Microsoft">Customer Insights at $1,700 per tenant per month, or $1,000 attached, plus capacity packs.</td></tr>
+          <tr><td data-label="Line"><b>Contact centre</b></td><td data-label="Salesforce">Service Cloud plus add-ons, Knowledge and Einstein Bots at $75 per user per month each.</td><td data-label="Microsoft">Dynamics 365 Contact Center at $110 per user per month, discounted when attached to Customer Service Enterprise.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHICH ONE ══════════ -->
+<section class="band" id="choose">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill accent"><i></i>The decision guide</span>
+      <h2>Which one, for whom.</h2>
+      <p class="lede">Most evaluations are decided by four or five factors, not by a feature count. These are the ones that actually move the answer, in rough order of how much weight they deserve.</p>
+      <div class="note rv" style="margin-top:1.2rem;max-width:74ch"><b>The rule that resolves most of this table.</b> Pick the platform whose native strengths already cover the hardest seventy per cent of your operating model, and plan to build, buy or integrate the rest. Every estate that instead picked the platform that scored highest overall spent the following three years forcing it to behave like the other one.</div>
+    </div>
+
+    <div class="tscroll rv">
+      <table class="mstack">
+        <thead><tr><th style="min-width:180px">Deciding factor</th><th style="min-width:300px">Choose Salesforce when</th><th style="min-width:300px">Choose Microsoft when</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Factor"><b>Existing estate</b><br><span class="micro">The heaviest factor by some distance.</span></td><td data-label="Salesforce">Identity is Okta or Google, the workplace is Slack and Google Workspace, the warehouse is Snowflake or BigQuery, and there is no Microsoft ERP.</td><td data-label="Microsoft">Identity is Entra, the workforce lives in Outlook and Teams, documents are in SharePoint, and finance runs on Business Central or F&amp;O.</td></tr>
+          <tr><td data-label="Factor"><b>Who changes the system</b></td><td data-label="Salesforce">A CRM administrator owns change, works declaratively, and escalates to a developer for the hard parts. This is the model Salesforce is built around.</td><td data-label="Microsoft">A maker community owns departmental apps and engineering owns the core, with governance to keep the two apart.</td></tr>
+          <tr><td data-label="Factor"><b>Vertical ISV dependency</b></td><td data-label="Salesforce">Your regulated process is built around an AppExchange standard such as nCino, or around Salesforce&#39;s own Industry Clouds. This alone can end the evaluation, but confirm the ISV is still committed to the Salesforce platform before you let it.</td><td data-label="Microsoft">Your industry solutions are Microsoft-aligned, or you are building the vertical logic yourself.</td></tr>
+          <tr><td data-label="Factor"><b>Security model shape</b></td><td data-label="Salesforce">Access is role hierarchy, territory and sharing rules, well understood, widely staffed, and sufficient for most single-entity businesses.</td><td data-label="Microsoft">You are a multi-entity group needing business units, delegated administration per unit, cumulative roles and column security profiles.</td></tr>
+          <tr><td data-label="Factor"><b>Analytics ambition</b></td><td data-label="Salesforce">Reporting needs are served in-platform and you already own Tableau, or analytics lives in a warehouse either way.</td><td data-label="Microsoft">Analytics is central, budgets are tight, and Power BI at $14 per user per month against a semantic model is the deciding line.</td></tr>
+          <tr><td data-label="Factor"><b>Integration intensity</b></td><td data-label="Salesforce">Integration volume fits the org-pooled API budget, or the organization is prepared to add integration tooling and capacity.</td><td data-label="Microsoft">You need a large connector catalogue, desktop RPA, or a higher nominal named-user request allocation. Load-test service identities and burst patterns.</td></tr>
+          <tr><td data-label="Factor"><b>Sales execution depth</b></td><td data-label="Salesforce">Forecasting, territory management, opportunity splits and quota management need to work out of the box at scale.</td><td data-label="Microsoft">Sales process is simpler, or you are content to build the forecasting and territory layer yourself.</td></tr>
+          <tr><td data-label="Factor"><b>Field service</b></td><td data-label="Salesforce">You want the packaged Field Service product and its scheduling engine inside the same platform.</td><td data-label="Microsoft">You want Field Service with Resource Scheduling Optimization and tight ERP inventory coupling. Both are credible; the tiebreaker is the ERP.</td></tr>
+          <tr><td data-label="Factor"><b>Contact centre</b></td><td data-label="Salesforce">Service Cloud with Omni-Channel and a CTI partner, on an estate already committed to Salesforce.</td><td data-label="Microsoft">Dynamics 365 Contact Center at $110 per user per month, with Teams voice already in place.</td></tr>
+          <tr><td data-label="Factor"><b>Talent availability</b></td><td data-label="Salesforce">You need to hire quickly from a deep, certification-shaped market with an established practice.</td><td data-label="Microsoft">You already employ .NET and TypeScript engineers who will absorb Dataverse faster than they would learn Apex.</td></tr>
+          <tr><td data-label="Factor"><b>Cost predictability</b></td><td data-label="Salesforce">You would rather negotiate one large seat price than forecast six meters, accepting that percentage-of-spend add-ons grow with headcount.</td><td data-label="Microsoft">You have the discipline to manage a component licence file, and want to pay only for the pieces you use.</td></tr>
+          <tr><td data-label="Factor"><b>Transactional guarantees</b></td><td data-label="Salesforce">Declarative validation rules and <code>before</code> triggers cover your invariants, which for most businesses they do.</td><td data-label="Microsoft">You need extension code inside the transaction with fewer resource ceilings around it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="rv" style="margin-top:2.8rem">Eight archetypes, and the call I would make</h3>
+    <p class="micro rv" style="margin:.5rem 0 1rem">Opinionated on purpose. Each of these can be argued the other way with a good reason, the point is to make the reasoning visible rather than to be right in every case.</p>
+    <div class="grid c2">
+      <div class="card rv vcard sfv"><span class="k" style="color:var(--sf)">Salesforce</span><h4>B2B SaaS scale-up, 100–500 seats</h4><p class="small">Google or Okta identity, Slack, product-led motion, a warehouse in Snowflake and no Microsoft ERP. Sales execution depth and the AppExchange revenue stack matter more than estate gravity, which is absent.</p></div>
+      <div class="card rv vcard msv"><span class="k" style="color:var(--ms)">Microsoft</span><h4>Manufacturer or distributor on F&amp;O</h4><p class="small">Dual-write to Finance and Supply Chain, shared party data and one tenant. The CRM decision is downstream of the ERP decision, and the integration you avoid building is worth more than any CRM feature on the list.</p></div>
+      <div class="card rv vcard sfv"><span class="k" style="color:var(--sf)">Salesforce</span><h4>Regulated financial services on nCino</h4><p class="small">The vertical ISV is the product. Whatever the platform comparison says, replacing an industry-standard managed package is a separate multi-year programme nobody has budgeted. Test the dependency honestly first: an ISV you merely licence is a switching cost, while an ISV your regulated process is built around is the decision itself.</p></div>
+      <div class="card rv vcard msv"><span class="k" style="color:var(--ms)">Microsoft</span><h4>Multi-entity group with delegated administration</h4><p class="small">Business units in matrix mode, cumulative roles and column security profiles do work that Salesforce&#39;s sharing model can only approximate. If your access requirements need a diagram, this is the platform that draws it.</p></div>
+      <div class="card rv" style="border-color:var(--warn)"><span class="k" style="color:var(--warn)">Re-open this one</span><h4>Life sciences: no longer an automatic Salesforce answer</h4><p class="small">Commercial pharma running Veeva CRM used to settle the platform question by itself, because Veeva CRM was built on Salesforce. That premise has expired. Veeva&#39;s go-forward product is Vault CRM on Veeva&#39;s own platform, existing Veeva-on-Salesforce customers are in a bounded transition, and Salesforce has launched Life Sciences Cloud to compete for the same estates directly. A life-sciences decision in 2026 is a genuine three-way evaluation, Vault CRM, Salesforce Life Sciences Cloud, or a Dataverse build against the installed estate, and the migration is happening whether or not the platform changes. Treat the Veeva dependency as a programme to plan, not a reason to stop evaluating.</p></div>
+      <div class="card rv vcard msv"><span class="k" style="color:var(--ms)">Microsoft</span><h4>Public sector or utility already on Microsoft</h4><p class="small">Entra, Microsoft 365, sovereign cloud options and existing framework agreements. Procurement usually settles this before architecture gets a vote, and here procurement is not wrong.</p></div>
+      <div class="card rv vcard sfv"><span class="k" style="color:var(--sf)">Salesforce</span><h4>High-growth sales org with complex quoting</h4><p class="small">Revenue Cloud is expensive but real; the Microsoft equivalent is a build or a partner solution. If configure-price-quote is the constraint on revenue, buy the packaged one.</p></div>
+      <div class="card rv" style="grid-column:1/-1"><span class="k">Genuinely close</span><h4>Professional services firm, 200–1,000 seats, Microsoft 365 estate, no ERP dependency</h4><p class="small">This is the archetype where both answers are defensible and the decision should be made on the two questions a feature matrix cannot answer: who will own change in three years, and which vendor&#39;s account team you would rather be negotiating with at renewal. Run a real pilot on both, on the same hard requirement, and let the implementation teams tell you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROOF ══════════ -->
+<section class="band" id="proof">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill accent"><i></i>How to actually decide</span>
+      <h2>Run a proof, not a beauty contest.</h2>
+      <p class="lede">Both vendors demo well. A scripted demonstration tells you what the presales engineer has rehearsed, and nothing about what your team will experience in month nine. Build the same three journeys on both platforms, with your own people, against your own data, and measure the same six things. It costs a few weeks and it settles arguments that otherwise run for a year.</p>
+    </div>
+
+    <div class="grid c3">
+      <div class="card rv">
+        <span class="k">Journey 01</span>
+        <h4>A cross-object commercial process</h4>
+        <p class="small">Your real one, with the awkward parts left in: the approval that depends on three records, the field nobody can agree the definition of, the roll-up that has to be right for the board pack. Not lead-to-opportunity on demo data.</p>
+      </div>
+      <div class="card rv">
+        <span class="k">Journey 02</span>
+        <h4>A service escalation that leaves the building</h4>
+        <p class="small">A case that reaches an external party through a portal or a community, collects a response, and comes back with an audit trail a regulator would accept. This is where external-user licensing, portal capability and security model all become visible at once.</p>
+      </div>
+      <div class="card rv">
+        <span class="k">Journey 03</span>
+        <h4>A change, from a branch to production</h4>
+        <p class="small">One developer and one administrator make a schema change, a logic change and a UI change, put them through development, test and production, break something deliberately, and roll it back. The platform that makes this boring is the one you want.</p>
+      </div>
+    </div>
+
+    <h3 class="rv" style="margin-top:2.6rem">The six measures</h3>
+    <p class="micro rv" style="margin:.5rem 0 1.1rem">Recorded by the people who did the work, not by the vendor. Agree them before the proof starts, so neither account team gets to redefine success afterwards.</p>
+    <div class="steps six rv">
+      <div class="step"><span class="n">01</span><h4>User steps</h4><p>Clicks, screens and context switches to complete each journey. The number people will pay every day for a decade.</p></div>
+      <div class="step"><span class="n">02</span><h4>Delivery effort</h4><p>Hours to build each journey, split between configuration and code, recorded honestly including the time lost to documentation.</p></div>
+      <div class="step"><span class="n">03</span><h4>Test coverage</h4><p>What it took to get the logic under automated test, and whether the platform helped or merely required it.</p></div>
+      <div class="step"><span class="n">04</span><h4>Release time</h4><p>Elapsed time from a finished change to that change running in production, including approvals.</p></div>
+      <div class="step"><span class="n">05</span><h4>Failure recovery</h4><p>How long to detect the deliberate break, diagnose it from the platform&#39;s own telemetry, and reverse it.</p></div>
+      <div class="step"><span class="n">06</span><h4>The complete bill</h4><p>Every licence, capacity unit, credit and add-on the three journeys actually consumed, priced by role, at list.</p></div>
+    </div>
+    <div class="note rv" style="margin-top:1.4rem"><b>One rule that keeps a proof honest.</b> The same people build both sides. A proof run by a Salesforce partner against a Microsoft build done by an intern measures the partner, not the platform, and everyone in the room already knows which way it will come out.</div>
+  </div>
+</section>
+
+<!-- ══════════ COEXISTENCE ══════════ -->
+<section class="band soft" id="coexist">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Coexistence and migration</span>
+      <h2>Plenty of estates run both. Fewer do it deliberately.</h2>
+      <p class="lede">A merger, a divisional deployment or a departmental Power App habit will put both platforms in the same organisation whether it was decided or not. That is survivable when the boundary is designed and expensive when it is not.</p>
+    </div>
+    <div class="grid c3">
+      <div class="card rv">
+        <span class="k">Pattern that works</span>
+        <h4>Split by business unit, not by capability</h4>
+        <p class="small">One division on Salesforce, another on Dynamics, with a shared customer master and an agreed integration contract. Ugly on a diagram, stable in practice, because each side owns a complete process rather than half of one.</p>
+      </div>
+      <div class="card rv">
+        <span class="k">Pattern that works</span>
+        <h4>CRM on one, analytics on the other</h4>
+        <p class="small">Salesforce for the customer system and Power BI for reporting is an extremely common and entirely rational combination. Fabric or a warehouse in between, and nobody has to defend a platform allegiance to the finance team.</p>
+      </div>
+      <div class="card rv">
+        <span class="k">Pattern that fails</span>
+        <h4>Splitting one process across both</h4>
+        <p class="small">Opportunities in one and quotes in the other, cases in one and work orders in the other. Every state transition becomes an integration, every reconciliation becomes a meeting, and the ownership question never gets answered.</p>
+      </div>
+    </div>
+
+    <h3 class="rv" style="margin-top:2.6rem">If you are actually migrating between them</h3>
+    <div class="steps rv" style="margin-top:.9rem">
+      <div class="step"><span class="n">GATE 01</span><h4>Inventory with usage</h4><p>Objects and tables, automation, code, packages and solutions, reports, integrations, portals, licences, and real adoption for each. Most estates carry a third they will not rebuild.</p></div>
+      <div class="step"><span class="n">GATE 02</span><h4>Classify honestly</h4><p>Retire, reconfigure, rebuild, integrate or retain. The ISV dependencies and the ERP coupling decide more of this list than the CRM features do.</p></div>
+      <div class="step"><span class="n">GATE 03</span><h4>Pilot the hard case</h4><p>The worst permission model, the highest-volume integration, the transaction that must not fail and the report the board reads. Never a happy-path demo.</p></div>
+      <div class="step"><span class="n">GATE 04</span><h4>Parallel and reconcile</h4><p>Both systems live for representative teams. Reconcile records, forecasts, cases, activities and audit evidence until the numbers agree without a spreadsheet.</p></div>
+      <div class="step"><span class="n">GATE 05</span><h4>Cut over and remove cost</h4><p>Nothing is migrated until the old licences, integrations and support obligations can actually be cancelled. A synchronised duplicate is coexistence, not a saving.</p></div>
+    </div>
+    <div class="note rv" style="margin-top:1.4rem"><b>The number nobody puts in the business case.</b> A CRM migration between these two platforms is typically a multi-year programme whose cost is dominated by process re-design, integration rebuild and change management, not by licences. If the entire case rests on a licence delta, it is not a case. The defensible reasons to move are estate alignment, an ISV dependency, a security model that no longer fits, or a vendor relationship that has genuinely broken down.</div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="pill">Objection handling</span>
+      <h2>The questions both account teams will answer differently.</h2>
+    </div>
+    <div class="faq rv">
+      <details open><summary>Which one is actually better?</summary><div class="a">
+        <p>Neither, as a general statement. Salesforce has the more cohesive CRM application and deeper packaged CRM verticals. Microsoft has a broader application platform, close integration with Microsoft 365 and Azure, and first-party ERP applications on the same tenant. Power BI may already be partly entitled in some Microsoft estates, but it is not universally included.</p>
+        <p>The honest formulation is that Salesforce is better at being a CRM and Microsoft is better at being a platform that a CRM sits on. Which of those you are buying depends on whether the CRM is the point or the starting point.</p>
+      </div></details>
+      <details><summary>Is Microsoft cheaper?</summary><div class="a">
+        <p>On the seat, usually yes, Sales Professional at $65 and Sales Enterprise at $105 sit below Salesforce&#39;s Pro Suite at $100 and Enterprise at $175. On the bill, it depends entirely on how many components you light up.</p>
+        <p>The pattern worth knowing: Salesforce&#39;s cost grows with headcount because its add-ons are percentages of licence spend, while Microsoft&#39;s grows with the number of things you do, flows, portals, capacity, credits, bots. A large simple estate often favours Microsoft; a large complex one can go either way.</p>
+      </div></details>
+      <details><summary>We are a Microsoft shop. Is the decision already made?</summary><div class="a">
+        <p>Close to it, and legitimately so. Entra identity, Outlook and Teams surfaces, SharePoint documents and an ERP on the same tenant are advantages that no CRM feature list overturns, and they are felt daily rather than in an evaluation.</p>
+        <p>The exception is a vertical ISV dependency. If your industry runs on an AppExchange standard, that dependency outweighs estate alignment, and it is the first thing to check, not the last.</p>
+      </div></details>
+      <details><summary>Is Dataverse security really better?</summary><div class="a">
+        <p>More expressive, yes. Business units in hierarchical and matrix modes, cumulative security roles, owning and access teams, hierarchy security and column security profiles with separate create, update and read permissions.</p>
+        <p>Whether that is better for you depends on whether you need the expressiveness. Salesforce&#39;s profiles, org-wide defaults, role hierarchy and sharing rules are sufficient for most single-entity businesses and are understood by a far larger talent pool. Complexity you do not need is a cost, not a feature.</p>
+      </div></details>
+      <details><summary>Are governor limits really a problem?</summary><div class="a">
+        <p>They are a design constraint rather than a defect. 100 SOQL queries, 150 DML statements, 10,000 ms of CPU and 6 MB of heap per transaction mean bulk processing has to be shaped around the platform, and every experienced Salesforce developer has spent time on that shaping.</p>
+        <p>Microsoft&#39;s equivalent constraint is different rather than absent: a hard two-minute ceiling on a Dataverse message operation, a documented recommendation to keep synchronous plug-ins under two seconds, and service protection limits of 6,000 requests, 1,200 seconds of execution and 52 concurrent requests per user per web server in a five-minute window. Neither platform is unbounded.</p>
+      </div></details>
+      <details><summary>What about AI, Agentforce or Copilot?</summary><div class="a">
+        <p>Both are credible, both are consumption-priced, and both are moving too fast for a feature comparison to survive a quarter. Salesforce meters Flex Credits at $500 per 100,000, with an action costing 20 credits and a conversation $2, or an Agentforce add-on at $125 per user per month. Microsoft meters Copilot Credits, pre-purchased or pay-as-you-go, with Premium tiers bundling 1,000 per user per month.</p>
+        <p>The durable difference is not model quality, it is where the agent sits relative to the rest of your estate. Copilot Studio agents reach Microsoft 365, Teams and the connector catalogue natively. Agentforce reaches the Salesforce data model and Slack. Buy the one whose reach matches where your work happens.</p>
+      </div></details>
+      <details><summary>Can we avoid the ERP question?</summary><div class="a">
+        <p>Only if you do not have one. Neither Salesforce nor Dynamics 365 Customer Engagement is an ERP, so the coupling between the customer system and the financial system exists either way.</p>
+        <p>What differs is who builds it. On Microsoft with Microsoft ERP, dual-write and shared tables do a meaningful part of the work. In every other combination, Salesforce with SAP, Salesforce with Dynamics, Microsoft with NetSuite, it is an integration programme, and it is frequently larger than the CRM build.</p>
+      </div></details>
+      <details><summary>How much should we trust the list prices on this page?</summary><div class="a">
+        <p>As a description of the shape of each bill, a great deal. As a prediction of what you will pay, very little. Both vendors discount substantially and by different mechanisms, Salesforce typically on the seat price at renewal, Microsoft through Enterprise Agreement terms, attach licensing, Team Member licences and existing Microsoft 365 entitlements.</p>
+        <p>Every rate on this page is a published one, including the ones people assume are not: Salesforce publishes Premier Success at 30% of net licence fees, Partial Copy sandboxes at 20% and Full Copy at 30% of net spend, and external portal access at $4 per login or $10 per member. Two inputs are yours rather than ours, the percentage-of-spend field starts at zero so the page assumes no add-ons you have not bought, and the Team Member rate on the Microsoft side is not on Microsoft&#39;s public Sales pricing page and is marked for confirmation.</p>
+      </div></details>
+      <details><summary>What would make you refuse to give a recommendation?</summary><div class="a">
+        <p>An evaluation that has not yet answered three things: which ISVs the business genuinely depends on, where the ERP lives, and who will own change in three years. Without those, a platform recommendation is a preference dressed as advice.</p>
+        <p>With them, a workshop can usually establish the likely direction quickly. That is not the same as a decision: an enterprise selection still needs technical proof on the hard cases, a security and compliance review, a commercial model both finance and procurement will defend, and an honest answer about who owns change in three years. This page is built to accelerate the first step, not to replace the other four.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CLOSE ══════════ -->
+<section class="band tight">
+  <div class="wrap" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:1.2rem">
+    <span class="pill accent"><i></i>The short version</span>
+    <h2 style="max-width:26ch">Buy the platform that already covers the hardest seventy per cent.</h2>
+    <p class="lede" style="text-align:center">Salesforce has the more cohesive CRM application and deeper packaged CRM verticals. Microsoft combines a broader business-application platform with Microsoft 365, Azure and first-party ERP. Both can run the same commercial core. Choose the platform whose native strengths cover the hardest seventy per cent of your operating model, then prove the remaining risks on real work.</p>
+    <div class="hero-cta"><a class="btn primary" href="#proof">Run the proof, not a beauty contest</a><a class="btn" href="#choose">Back to the decision guide</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap stack g6">
+    <div class="stack g3">
+      <span class="pill">Sources &amp; method</span>
+      <p class="small" style="max-width:88ch">Prepared by <a href="https://schockaertks.com/">Kristof Schockaert</a> (<a href="https://fetchmint.com/">Fetchmint</a>), reviewed 2 September 2026. Priority was given to current official pricing pages, product documentation and developer references from both vendors. All figures are published United States list prices, paid yearly, and exclude negotiated discounts, Enterprise Agreement terms, attach licensing and existing entitlements. Product behaviour and licensing must be verified for the edition, tenant and contract being evaluated.</p>
+      <p class="micro" style="max-width:88ch"><b>Method.</b> A verdict of <b>Salesforce</b> or <b>Microsoft</b> means one side is meaningfully ahead on published capability at the review date. <b>Even</b> means both solve the capability well enough that the row should not move a decision. <b>Different model</b> means the two platforms constrain or express the thing differently and neither is ahead, used in particular where one vendor publishes a per-transaction quota and the other does not, because an unpublished or differently-measured limit is not unlimited capacity and is resolved by load testing rather than by reading. <b>Depends</b> means the answer is determined by the customer&#39;s estate, team or regulator. Verdicts are engineering judgements, not benchmark results, and no vendor sponsored, reviewed or approved this analysis. Where a limit is described as not published, that means no comparable public figure was identified, not that no limit exists. Every rate in the economics models is a published list price except the Dynamics 365 Team Member rate, which is marked for confirmation, and the percentage-of-spend field, which starts at zero so that no add-on is assumed. This is an independent analysis and is not affiliated with, endorsed by or published by Salesforce or Microsoft.</p>
+    </div>
+    <div class="srcgrid">
+      <div><b>S1 · Salesforce Sales pricing</b>, Starter $25, Pro Suite $100, Enterprise $175, Unlimited $350, Agentforce 1 Sales $550 per user per month. <a href="https://www.salesforce.com/sales/pricing/">Sales pricing</a></div>
+      <div><b>S2 · Salesforce Service pricing</b>, Professional, Enterprise, Unlimited and Agentforce 1 Service, plus $75 Knowledge and Einstein Bots add-ons and the $25 Web Services API add-on on Pro Suite. <a href="https://www.salesforce.com/service/pricing/">Service pricing</a></div>
+      <div><b>S3 · Revenue Cloud pricing</b>, Growth $150 and Advanced $200 per user per month. <a href="https://www.salesforce.com/sales/revenue-lifecycle-management/pricing/">Revenue Cloud pricing</a></div>
+      <div><b>S4 · Marketing Cloud pricing</b>, Next Growth $1,500 and Advanced $3,250 per organisation per month. <a href="https://www.salesforce.com/marketing/pricing/">Marketing pricing</a></div>
+      <div><b>S5 · Agentforce pricing</b>, Flex Credits at $500 per 100,000, one action at 20 credits, $2 per conversation, $125 per user per month add-on. <a href="https://help.salesforce.com/s/articleView?id=004811240&amp;language=en_US&amp;type=1">Agentforce pricing</a></div>
+      <div><b>S6 · Apex governor limits</b>, per-transaction SOQL, DML, CPU, heap and callout ceilings. <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_gov_limits.htm">Apex governor limits</a></div>
+      <div><b>S7 · Salesforce API request limits</b>, 100,000 base plus 1,000 per licence on Enterprise, 5,000 on Unlimited and Performance, per 24 hours, with 25 concurrent long-running requests in production. <a href="https://developer.salesforce.com/docs/atlas.en-us.salesforce_app_limits_cheatsheet.meta/salesforce_app_limits_cheatsheet/salesforce_app_limits_platform_api.htm">API request limits</a></div>
+      <div><b>S8 · Salesforce ALM</b>, packaging, sandboxes, DevOps Center and the Salesforce CLI. <a href="https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm">Salesforce DX</a></div>
+      <div><b>S9 · Salesforce sharing and security</b>, profiles, permission sets, org-wide defaults, role hierarchy, sharing rules and manual sharing. <a href="https://help.salesforce.com/s/articleView?id=sf.security_data_access.htm&amp;type=5">Data security</a></div>
+      <div><b>S10 · Salesforce Platform pricing</b>, Platform Starter $25 per user per month with 10 custom objects, Platform Plus $100 with 110. Commonly sold as licence types alongside an Enterprise or Unlimited org. <a href="https://www.salesforce.com/platform/enterprise-app-development/pricing/">Platform pricing</a></div>
+      <div><b>S11 · Salesforce external access pricing</b>, Agentforce Service Portal Login at $4 per 24-hour login and Service Portal Member at $10 per member per month, billed annually. Regional pages differ. <a href="https://www.salesforce.com/eu/service/customer-self-service/pricing/">Self-service pricing</a></div>
+      <div><b>S12 · Salesforce sandbox and success pricing</b>, Partial Copy sandbox 20% of net spend, Full Copy 30%, Premier Success 30% of net licence fees. <a href="https://www.salesforce.com/platform/sandboxes-environments/pricing/">Sandbox and success pricing</a></div>
+      <div><b>S13 · OmniStudio on core</b>, a first-party Salesforce product suite moving from managed package to core platform, not an AppExchange ISV. <a href="https://www.salesforce.com/industries/omnistudio/omnistudio-on-core-guide/">OmniStudio on core</a></div>
+      <div><b>S14 · Veeva platform transition</b>, Vault CRM as the go-forward product and the bounded transition for Veeva CRM customers on Salesforce, as disclosed in Veeva&#39;s filings. <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001393052&amp;type=10-Q">Veeva Systems SEC filings</a></div>
+      <div><b>S15 · Apex triggers and transactions</b>, before and after triggers execute inside a single transaction; addError and unhandled exceptions roll it back. <a href="https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/apex_triggers.htm">Apex triggers</a></div>
+      <div><b>S16 · Salesforce 2025 price increase</b>, approximately 6% across Enterprise and Unlimited on Sales, Service, Field Service and select industry clouds. <a href="https://www.salesforceben.com/salesforce-announces-6-pricing-increase-and-unlimited-agentforce-licenses/">Pricing change coverage</a></div>
+      <div><b>S17 · Data 360 naming</b>, Salesforce now markets the product as Data 360, formerly Data Cloud. <a href="https://www.salesforce.com/data/">Data 360</a></div>
+      <div><b>M1 · Power Apps pricing</b>, Premium $22 per user per month, $14 with a 2,000-seat minimum, Dataverse database capacity $40 per GB per month, 250 MB database and 2 GB file accrual per seat. Power Apps includes flows and premium connectors within the licensed app context. <a href="https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing">Power Apps pricing</a></div>
+      <div><b>M2 · Power Automate pricing</b>, Premium $15 per user, Process $150 per bot, Hosted Process $215 per bot, Process Mining $5,000 per tenant per month. <a href="https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing">Power Automate pricing</a></div>
+      <div><b>M3 · Power Pages pricing</b>, $200 per site per month per 100 authenticated users; $75 per 500 anonymous users. <a href="https://www.microsoft.com/en-us/power-platform/products/power-pages/pricing">Power Pages pricing</a></div>
+      <div><b>M4 · Power BI pricing</b>, Pro $14 and Premium Per User $24 per user per month. <a href="https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing">Power BI pricing</a></div>
+      <div><b>M5 · D365 Sales pricing</b>, Professional $65, Enterprise $105, Premium $150 per user per month. <a href="https://www.microsoft.com/en-us/dynamics-365/products/sales/pricing">Sales pricing</a></div>
+      <div><b>M6 · D365 Customer Service pricing</b>, Professional $50, Enterprise $105, Premium $195, Contact Center $110 per user per month. <a href="https://www.microsoft.com/en-us/dynamics-365/products/customer-service/pricing">Customer Service pricing</a></div>
+      <div><b>M7 · D365 Field Service pricing</b>, $105 per user, Contractor $50, Resource Scheduling Optimization $30 per resource per month. <a href="https://www.microsoft.com/en-us/dynamics-365/products/field-service/pricing">Field Service pricing</a></div>
+      <div><b>M8 · D365 Customer Insights pricing</b>, $1,700 per tenant per month, $1,000 attached, with Unified and Interacted People capacity packs. <a href="https://www.microsoft.com/en-us/dynamics-365/products/customer-insights/pricing">Customer Insights pricing</a></div>
+      <div><b>M9 · D365 Finance and Supply Chain pricing</b>, Finance $210 and Premium $300; Supply Chain Management $210 and Premium $300 per user per month. <a href="https://www.microsoft.com/en-us/dynamics-365/products/finance/pricing">Finance pricing</a></div>
+      <div><b>M10 · Dataverse event framework</b>, Four event-pipeline stages are documented. MainOperation is normally reserved for internal or specialized platform scenarios. Synchronous plug-ins can cancel an operation with InvalidPluginExecutionException. <a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/event-framework">Event framework</a></div>
+      <div><b>M11 · Plug-in performance</b>, "There&#39;s a hard 2-minute time limit for a Dataverse message operation to complete", with a two-second recommendation. <a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/analyze-performance">Analyze plug-in performance</a></div>
+      <div><b>M12 · Dataverse service protection limits</b>, 6,000 requests, 1,200 seconds of execution and 52 concurrent requests per user per web server within a five-minute sliding window. <a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits">Service protection API limits</a></div>
+      <div><b>M13 · Power Platform request allocations</b>, 40,000 requests per 24 hours per paid user, 6,000 for per-app and Team Member, 200 per paid portals login. <a href="https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations">Request limits</a></div>
+      <div><b>M14 · Dataverse security model</b>, business units, security roles, owning and access teams, record sharing, hierarchy and column security. <a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-security-cds">Security in Dataverse</a></div>
+      <div><b>M15 · Dataverse capacity</b>, default environment 3 GB database, 3 GB file, 1 GB log, and per-licence accruals. <a href="https://learn.microsoft.com/en-us/power-platform/admin/capacity-storage">Capacity and storage</a></div>
+      <div><b>M16 · Solution ALM</b>, managed and unmanaged solutions, layering, dependencies and lifecycle. <a href="https://learn.microsoft.com/en-us/power-platform/alm/solution-concepts-alm">Solution concepts</a></div>
+      <div><b>M17 · Data loss prevention policies</b>, connector classification, blocking and tenant governance. <a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention">Data policies</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $ = function(s){ return document.querySelector(s); };
+document.documentElement.classList.add('js');
+
+$('#navBtn').addEventListener('click', function(){
+  var list = $('#navlist'), open = list.classList.toggle('open');
+  this.setAttribute('aria-expanded', String(open));
+});
+$('#navlist').addEventListener('click', function(e){
+  if (e.target.tagName === 'A'){ this.classList.remove('open'); $('#navBtn').setAttribute('aria-expanded','false'); }
+});
+try {
+  var saved = localStorage.getItem('cb-theme');
+  if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+} catch (err) {}
+$('#themeBtn').addEventListener('click', function(){
+  var cur = document.documentElement.getAttribute('data-theme');
+  var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var next = cur ? (cur === 'dark' ? 'light' : 'dark') : (sysDark ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('cb-theme', next); } catch (err) {}
+});
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.06});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+}
+
+/* ═══════════ HEAD-TO-HEAD ATLAS ═══════════ */
+var A = [
+['Data model','Standard CRM objects','Account, Contact, Lead, Opportunity, Case, opinionated and mature','Account, Contact, Lead, Opportunity, Case in Dataverse, shared across first-party apps','even','Both ship a complete, conventional CRM model'],
+['Data model','Custom objects and tables','200 on Enterprise, 2,000 on Unlimited; Platform Starter licences allow 10 and Platform Plus 110','No per-environment table cap documented; storage capacity binds instead','diff','A published hard ceiling against a capacity-shaped limit. Count your objects before you read this as headroom'],
+['Data model','Field and column types','Roughly 25 types including geolocation and encrypted text','Comparable set plus file, image and choice columns','even','Neither meaningfully constrains a normal build'],
+['Data model','Formula fields','Declarative formula fields on any object, widely used','Calculated columns with a formula editor','even','Both solve it declaratively; Salesforce syntax is better documented'],
+['Data model','Roll-up summaries','Roll-up summary fields on master-detail relationships only','Rollup columns, recalculated on a schedule','even','Both carry restrictions; different ones'],
+['Data model','Virtual and external data','Salesforce Connect external objects, licensed separately','Virtual tables with documented provider limitations','ms','Included rather than an add-on'],
+['Data model','High-volume telemetry tables','Big Objects for archival-scale data','Elastic tables backed by Cosmos DB','even','Both are niche and both need design work'],
+['Data model','Validation rules','Declarative validation rules that block the save','Business rules plus PreValidation plug-ins','even','Both can refuse an invalid write'],
+['Data model','Duplicate management','Duplicate and matching rules, configurable per object','Duplicate detection rules and jobs','even','Comparable, both imperfect'],
+['Data model','Record types and forms by type','Record types driving page layouts and picklist values','Forms and business process flows by table, with security-role assignment','sf','Record types are a cleaner, more widely used pattern'],
+['Data model','Alternate keys and upsert','External ID fields with upsert','Alternate keys with upsert','even','Functionally equivalent'],
+['Data model','Auditing','Field history tracking, with Field Audit Trail for longer retention as a paid add-on','Column-level auditing configured per table and environment, with retention settings','ms','Comparable capability without the separate add-on'],
+['Data model','Data storage economics','Metered per org, with paid capacity as data grows','Dataverse database metered at $40 per GB per month beyond per-seat accruals','even','Both require a capacity and archival strategy'],
+['Data model','Multi-currency','Multi-currency with dated exchange rates','Multi-currency with exchange rates','even','Both mature'],
+
+['Business logic','Declarative automation','Flow Builder, record-triggered, scheduled, screen and autolaunched','Power Automate cloud flows plus classic workflows','sf','One consolidated surface is easier to reason about and govern'],
+['Business logic','Runtime resource ceilings','Published per-transaction quotas: 100 SOQL queries, 150 DML statements, 10,000 ms CPU, 6 MB heap','No per-transaction quotas published; a two-minute message ceiling, service protection limits and connector throttling bind instead','diff','Different resources constrained, not more headroom. An unpublished limit is resolved by load testing, not by assumption'],
+['Business logic','Code extension','Apex, transactional, inside per-transaction governor limits','C# plug-ins in a sandboxed transactional pipeline, plus Azure Functions','ms','Mainstream languages, a staged event pipeline and a direct Azure path. Both can enforce transactional invariants'],
+['Business logic','Blocking a bad write','Validation rules declaratively; before-triggers with addError in Apex','PreValidation and PreOperation plug-in stages','even','Both can reject the write; different mechanisms'],
+['Business logic','Asynchronous processing','Batch Apex, Queueable, Future and Scheduled Apex, mature and widely used','Asynchronous plug-in steps, the async service and Azure Functions','even','Salesforce has more packaged async patterns; Microsoft has more headroom'],
+['Business logic','Scheduled jobs','Scheduled Flow and Scheduled Apex','Scheduled flows and recurring jobs','even','Comparable'],
+['Business logic','Approval processes','Native approval processes with entry criteria and step logic','Approvals through Power Automate, or a modelled approval table','sf','Packaged and mature versus assembled'],
+['Business logic','Event-driven architecture','Platform Events, Change Data Capture and the Streaming API','Webhooks, service endpoints, Azure Service Bus and Event Grid','even','Platform Events are first-class; Azure options are broader but need Azure'],
+['Business logic','Formula language for makers','Formula fields and Flow formulas','Power Fx across apps, columns and automation','ms','One expression language across surfaces is a genuine advantage'],
+['Business logic','Assignment and routing','Assignment rules, queues and Omni-Channel routing','Unified routing and assignment rules','even','Both work; Omni-Channel is more packaged'],
+['Business logic','Desktop RPA','No first-party desktop automation; partner RPA products integrate through the API','Power Automate Desktop, attended and unattended','ms','First-party on one side, a partner purchase on the other'],
+['Business logic','Process mining','Not offered first-party','Process Mining at $5,000 per tenant per month','ms','Available, at a price'],
+['Business logic','Debugging and observability','Debug logs, Flow error emails and the developer console','Plug-in trace logs, flow run history and Application Insights integration','ms','Application Insights is a material advantage for production diagnosis'],
+
+['User interface','Component model','Lightning Web Components on web standards','PCF code components in TypeScript','sf','LWC is a cleaner and more modern component model'],
+['User interface','Page assembly','Lightning App Builder with Dynamic Forms','Model-driven form designer and app designer','even','Both are competent; different idioms'],
+['User interface','Freeform app building','Lightning App Builder assembles components on a grid; freeform layout means writing an LWC','Canvas apps with pixel-level layout and Power Fx','ms','No direct Salesforce equivalent with the same low-code, free-layout model, the Salesforce route is code'],
+['User interface','List and board views','List views, Kanban and split view','Views, editable grids and Kanban control','even','Comparable'],
+['User interface','Guided processes','Path and Guidance for Success','Business process flows across tables','ms','Business process flows span tables; Path does not'],
+['User interface','Mobile application','Salesforce mobile app with offline briefcase, very widely deployed','Model-driven mobile with configurable offline-first profiles','even','Microsoft&#39;s offline model is more configurable; Salesforce&#39;s is more used'],
+['User interface','Embedded in productivity tools','Outlook and Gmail integrations; Slack owned in-house','Native Outlook and Teams surfaces, SharePoint document management','depends','Depends entirely on where your workforce actually works'],
+['User interface','Accessibility and localisation','Mature, with a long compliance record','Mature, with a long compliance record','even','Both are enterprise-grade'],
+['User interface','Design system','Lightning Design System, well documented','Fluent, well documented','even','Both are solid'],
+
+['Reporting','In-platform reports','Report builder with summary, matrix and joined reports, plus dashboards','Views, charts and dashboards in the model-driven app','sf','The Salesforce report builder is genuinely better than the Dataverse equivalent'],
+['Reporting','Enterprise BI','CRM Analytics or Tableau, licensed separately','Power BI Pro at $14 or Premium Per User at $24 per user per month','ms','Stronger default fit in a Microsoft estate and lower public per-user BI pricing'],
+['Reporting','Semantic modelling','Tableau or CRM Analytics datasets','Power BI semantic models with DAX','ms','More mature modelling layer'],
+['Reporting','Paginated and scheduled reports','Report subscriptions and scheduled dashboards','Paginated reports in Power BI, plus subscriptions','even','Both cover it, by different routes'],
+['Reporting','Analytical data egress','Data 360, Bulk API or an ETL pipeline','Synapse Link and Fabric, near real-time and first-party','ms','Microsoft provides a more direct first-party route into its analytics stack'],
+['Reporting','Embedded analytics','CRM Analytics dashboards embedded in record pages','Power BI embedded in forms and dashboards','ms','Cheaper and better integrated'],
+
+['Sales','Pipeline and opportunity management','Opportunities with stages, Path, products and quotes','Opportunities with business process flows and product lines','even','Both mature'],
+['Sales','Forecasting','Collaborative Forecasts with hierarchy, adjustments and quotas','Forecasting with hierarchy and adjustments','sf','More mature, more widely deployed at scale'],
+['Sales','Territory management','Enterprise Territory Management with rules and assignment','Territory hierarchy, simpler in practice','sf','Salesforce territory management is deeper'],
+['Sales','Opportunity splits and teams','Opportunity splits, sales teams and account teams','Connections and custom modelling','sf','Packaged versus built'],
+['Sales','Sales engagement and cadences','Sales Engagement with cadences and an inbox-integrated workspace','Sales accelerator with a prioritised work list','even','Both credible; both often replaced by a specialist'],
+['Sales','Conversation intelligence','Einstein Conversation Insights','Conversation intelligence in Sales Premium','even','Comparable; both are often replaced by Gong or similar'],
+['Sales','Lead and opportunity scoring','Einstein scoring, packaged into higher editions','Predictive scoring in Sales Premium','even','Both bundle it at the premium tier'],
+['Sales','LinkedIn integration','LinkedIn Sales Navigator integration available to both','Sales Navigator with Microsoft Relationship Sales bundling','ms','Microsoft owns LinkedIn; the bundle is real'],
+['Sales','Quoting and CPQ','Revenue Cloud, packaged, at $150–$200 per user per month','No first-party CPQ of equivalent scope','sf','A packaged product versus a build or a partner solution'],
+['Sales','Contracts and subscriptions','Revenue Cloud contract and subscription management','Contract handling in F&O, or a build','depends','If you run Microsoft ERP, the ERP already does this'],
+['Sales','Partner relationship management','Experience Cloud partner communities, mature','Power Pages partner portals, less packaged','sf','More packaged partner functionality'],
+
+['Service','Case management','Cases with entitlements, milestones and Service Console','Cases with SLAs, entitlements and the Customer Service workspace','even','Both mature and comparable'],
+['Service','Omnichannel routing','Omni-Channel with skills-based routing and presence','Unified routing with skills, capacity and presence','even','Both are capable; both need configuration'],
+['Service','Voice and telephony','Service Cloud Voice, or a CTI partner','Dynamics 365 Contact Center at $110 per user per month, with Teams voice','depends','Decided by your existing voice estate more than by the products'],
+['Service','Knowledge management','Salesforce Knowledge, mature, with a $75 per user per month add-on on some editions','Knowledge articles included in Customer Service','even','Salesforce&#39;s is the deeper product; Microsoft&#39;s is included'],
+['Service','Self-service portals','Experience Cloud help centres, packaged templates','Power Pages sites with portal templates','sf','More packaged service portal functionality'],
+['Service','Chatbots','Einstein Bots, a $75 per user per month add-on on some editions','Copilot Studio agents, credit-metered','depends','Different pricing shapes; both capable'],
+['Service','Case swarming','Swarming with Slack integration','Swarming with Teams integration','depends','Whichever collaboration tool you actually use'],
+['Service','Customer surveys','Salesforce Surveys, included in some editions','Customer Voice','even','Comparable'],
+['Service','Field-adjacent service','Field Service, packaged, at additional cost','Field Service at $105 per user, with Resource Scheduling Optimization at $30 per resource','even','Both mature; the tiebreaker is usually the ERP'],
+
+['Marketing','Marketing automation','Marketing Cloud Next at $1,500–$3,250 per organisation per month','Customer Insights Journeys at $1,700 per tenant per month, or $1,000 attached','even','Comparable scope, comparable price, both complex'],
+['Marketing','Customer data platform','Data 360, credit-metered','Customer Insights Data with Unified and Interacted People packs','even','Both provide customer-data activation and both use capacity or consumption models'],
+['Marketing','Email deliverability at volume','Mature, with a long sending reputation','Mature','even','Both fine; both often supplemented'],
+['Marketing','Journey orchestration','Journey Builder, deep and widely used','Real-time journeys in Customer Insights','sf','Journey Builder has more depth and more practitioners'],
+['Marketing','Landing pages and forms','Marketing Cloud forms and landing pages','Marketing forms and pages in Customer Insights','even','Comparable'],
+['Marketing','Consent and preference management','Consent management in the core data model','Consent in Customer Insights and Dataverse','even','Both require design work'],
+['Marketing','Attribution reporting','Campaign influence and attribution models','Attribution in Customer Insights, plus Power BI','even','Comparable in the CRM; the difference is the BI layer beside it'],
+
+['Field service &amp; operations','Work order management','Field Service work orders, service appointments and assets','Field Service work orders, bookable resources and assets','even','Very close in capability'],
+['Field service &amp; operations','Schedule optimisation','Field Service scheduling optimisation','Resource Scheduling Optimization at $30 per resource per month','even','Both are real solvers'],
+['Field service &amp; operations','Offline technician mobile','Field Service mobile with offline','Field Service mobile with offline profiles','even','Both are production-grade'],
+['Field service &amp; operations','Inventory and parts','Field Service inventory, with the ERP as the system of record','Field Service inventory with dual-write to Supply Chain Management','depends','Only an advantage where the ERP is Microsoft'],
+['Field service &amp; operations','IoT and connected assets','Salesforce IoT capabilities through partners','Connected Field Service with Azure IoT','ms','Azure IoT is a genuine platform advantage'],
+['Field service &amp; operations','Manufacturing execution','No first-party ERP or MES; integrate a separate operations system','Supply Chain Management with MRP, production orders and warehouse execution','ms','Microsoft offers a first-party manufacturing application; Salesforce relies on a separate ERP or MES'],
+['Field service &amp; operations','Financial system of record','Integrates with SAP, NetSuite, Dynamics or others','Finance and Business Central on the same tenant','ms','Only relevant if you want Microsoft ERP; decisive if you do'],
+['Field service &amp; operations','Project operations','Salesforce partner solutions, or a build','Project Operations, first-party','ms','Packaged versus assembled'],
+
+['Portals','External community platform','Experience Cloud with templates, Experience Builder and audience targeting','Power Pages with a design studio, web templates and site roles','sf','More packaged, with deeper community and partner functionality'],
+['Portals','External user licensing','Published as Agentforce Service Portal: $4 per login for a 24-hour session, or $10 per member per month, billed annually','$200 per site per month per 100 authenticated users; $75 per 500 anonymous','depends','Both now publish a rate, but they meter differently, logins against site packs. Which is cheaper is deal-specific'],
+['Portals','External identity','External Identity licences and any standard identity provider','Entra External ID, first-party','depends','An advantage only if you already run Entra'],
+['Portals','Portal API entitlement','Draws on the org-pooled API allocation shared with every other integration','200 requests per 24 hours per paid portals login','diff','One shared budget against a per-login allowance. Both bite at scale, in opposite ways'],
+['Portals','Headless portal on the API','Well-documented REST and SOAP APIs behind your own front end','Dataverse Web API behind your own front end','even','Both support the pattern'],
+
+['Integration','Public API surface','REST, SOAP, Bulk, Streaming, Composite and GraphQL','Dataverse Web API and OData v4','even','Both comprehensive'],
+['Integration','API allocation','Org-pooled: 100,000 plus 1,000 per Enterprise licence per 24 hours','Allocation accrued from qualifying licences, commonly 40,000 requests per paid user per 24 hours','ms','Microsoft often has a larger nominal allocation. Service identities, flow ownership and bursts still need separate modelling'],
+['Integration','Connector catalogue','AppExchange connectors plus MuleSoft, licensed separately','Over a thousand certified connectors, standard and premium tiers','ms','Breadth, at the cost of a licensing tier to watch'],
+['Integration','Integration middleware','MuleSoft, genuinely powerful and separately licensed','Azure Logic Apps, Service Bus and Data Factory','depends','MuleSoft is the stronger product; Azure is the cheaper one if you are already there'],
+['Integration','ETL and warehouse','Bulk API and partner tooling into Snowflake or similar','Synapse Link and Fabric, first-party and near real-time','ms','First-party analytical egress is a real advantage'],
+['Integration','Bulk data operations','Bulk API 2.0 and Data Loader','Bulk operation messages and dataflows','even','Comparable'],
+['Integration','Event streaming','Platform Events and Change Data Capture, first-party','Webhooks plus Service Bus and Event Grid in Azure','even','Both work; Microsoft&#39;s route assumes an Azure subscription'],
+['Integration','ERP connectors','Partner and MuleSoft connectors to SAP, Oracle and others','Dual-write to Finance and Supply Chain; partner connectors elsewhere','depends','Decisive if your ERP is Microsoft, neutral otherwise'],
+
+['AI &amp; agents','In-product assistant','Agentforce across the Salesforce data model, plus Slack reach','Copilot across Dynamics apps, Microsoft 365 and Teams','depends','Reach matters more than model quality; pick the one where work happens'],
+['AI &amp; agents','Agent building','Agentforce with Prompt Builder and Agent Builder','Copilot Studio with topics, actions and channel publishing','even','Both are credible; Copilot Studio reaches more channels'],
+['AI &amp; agents','Agent pricing','Flex Credits at $500 per 100,000, an action at 20 credits, a conversation at $2, or $125 per user per month','Copilot Credits, pre-purchased or pay-as-you-go, with 1,000 per user per month in Premium tiers','even','Both consumption-priced; neither transparent to forecast'],
+['AI &amp; agents','Grounding data','Data 360 as the grounding layer, credit-metered','Dataverse plus Fabric and Microsoft 365 content','depends','Microsoft has broader native reach when business content already lives in Microsoft 365'],
+['AI &amp; agents','Bring your own model','Einstein Trust Layer with model choice and zero-retention terms','Azure OpenAI in your own tenant','even','Both offer real control; Microsoft&#39;s is tenant-level, Salesforce&#39;s is contractual'],
+['AI &amp; agents','Low-code AI','Einstein Prompt Builder and Next Best Action','AI Builder models for forms, documents and prediction','ms','AI Builder covers more document and vision scenarios'],
+['AI &amp; agents','Developer agent surface','APIs plus emerging MCP support','APIs plus emerging MCP support','even','Both are moving quickly; verify at contract time'],
+
+['Security','Role and permission model','Profiles, permission sets and permission set groups','Cumulative security roles assignable to users and teams','even','Both compose well; Salesforce&#39;s profile legacy is the only real friction'],
+['Security','Organisational boundaries','Role hierarchy and org-wide defaults','Business units in hierarchical and matrix modes','ms','Business units model multi-entity groups directly'],
+['Security','Team-based access','Account teams, opportunity teams and public groups','Owning teams, access teams and Entra group teams','ms','More expressive and directly tied to Entra groups'],
+['Security','Record sharing','Manual sharing, sharing rules and Apex managed sharing','Record sharing with granular privileges','even','Both support ad-hoc sharing'],
+['Security','Field-level security','Field-level security on profiles and permission sets','Column security profiles with separate create, update and read','ms','Finer-grained control per operation'],
+['Security','Hierarchy-based visibility','Role hierarchy rollup','Manager and position hierarchy security','even','Different models, similar outcomes'],
+['Security','Encryption','Shield Platform Encryption, priced as a share of net spend','Customer-managed keys and Azure Key Vault integration','ms','Included in the platform rather than a percentage add-on'],
+['Security','Event monitoring','Shield Event Monitoring, a paid add-on','Audit logs, Purview integration and Application Insights','ms','Broader and not separately metered'],
+['Security','Compliance surface','Extensive certifications, Government Cloud and Hyperforce data residency','Extensive certifications, sovereign cloud options, Purview and in-country residency','even','Both clear almost any bar; check the specific attestation you need'],
+['Security','Identity','SSO to any provider, MFA, and a mature identity story','Entra ID with conditional access, PIM and identity governance','depends','Entra is deeper, but only counts if you already run it'],
+['Security','Data loss prevention','Shield, Event Monitoring, transaction security policies and org-level controls','Tenant-wide DLP policies classifying connectors into business, non-business and blocked','ms','A distinctive tenant-level connector policy model; Salesforce governs the org and the permission layer instead'],
+
+['ALM','Source-driven development','Salesforce DX, source tracking and the Salesforce CLI','Power Platform CLI and solution export','sf','Salesforce DX is more mature as a source-of-truth workflow'],
+['ALM','Packaging and layering','Unlocked and managed packages','Managed and unmanaged solutions with explicit layering','ms','Solution layering makes customisation stacks visible'],
+['ALM','Environments','Developer, Developer Pro, Partial and Full Copy sandboxes; Full Copy commonly priced as a share of contract','Environment types drawing on tenant capacity, with managed environments','depends','Salesforce sandboxes are richer for data; Microsoft&#39;s are cheaper to multiply'],
+['ALM','Ephemeral development environments','Scratch orgs, purpose-built for this','Developer environments, less ephemeral in practice','sf','Scratch orgs are a genuinely better developer experience'],
+['ALM','Deployment tooling','DevOps Center plus a mature third-party market, Gearset, Copado, Flosum','Power Platform pipelines plus Azure DevOps and GitHub Actions','even','Both work; Salesforce has more specialised tooling'],
+['ALM','Test framework','Apex unit tests with a mandatory 75% coverage gate','Your own test strategy, with no platform gate','depends','A gate is a floor and a ceiling; opinions differ'],
+['ALM','Metadata coverage in source','Broad metadata API coverage, with known gaps','Broad solution coverage, with known gaps','even','Both have edge cases that bite'],
+['ALM','Governance tooling','Org health checks and optimiser reports','Managed environments, DLP and centre-of-excellence toolkit','ms','A more complete tenant governance story'],
+['ALM','Talent market','Deep, certification-shaped, hireable at every level','Deep, but split across Dataverse, Power Platform and .NET skills','sf','Easier to hire a known quantity'],
+['ALM','Learning resources','Trailhead, effectively best in class','Microsoft Learn, comprehensive but more fragmented','sf','Trailhead is the better onboarding path'],
+
+['Commercials','Entry price per seat','Starter $25, Pro Suite $100, Enterprise $175, Unlimited $350','Sales Professional $65, Sales Enterprise $105, Sales Premium $150','ms','Lower at every comparable tier'],
+['Commercials','Bill predictability','One large seat price, plus add-ons priced as a share of that spend','Component licensing across apps, flows, portals, capacity and credits','sf','Fewer lines to forecast, even if each is larger'],
+['Commercials','Light-user licensing','Platform licences for internal users who do not need CRM','Team Member licences, capped at 6,000 API requests per 24 hours','even','Both offer a cheaper tier with real restrictions'],
+['Commercials','Percentage-of-spend add-ons','Shield, Full Copy sandboxes and success plans commonly quoted this way','Not the Microsoft model','sf','Listed as a Salesforce weakness, not a strength, see the traps table'],
+['Commercials','Storage cost','Metered per org, with paid capacity as data grows','$40 per GB per month for Dataverse database beyond accruals','even','Both make archival and retention design part of the commercial model'],
+['Commercials','Bundling with existing spend','Slack, Tableau and MuleSoft under one vendor','Microsoft 365, Azure, Power BI and ERP under one agreement','depends','Whichever bundle you already buy is the one that saves you money'],
+['Commercials','Discount mechanics','Seat price, negotiated hardest at renewal and quarter end','Enterprise Agreement terms, attach licensing and existing entitlements','depends','Different levers; both material'],
+['Commercials','ISV ecosystem depth','AppExchange, operating since 2005, with established vertical ISVs','AppSource plus a very large partner channel','sf','Packaged CRM vertical depth is a strong Salesforce advantage'],
+['Commercials','Partner channel scale','Large and CRM-specialised','Larger overall, spanning the whole Microsoft estate','even','More Microsoft firms, but proportionally fewer CRM specialists'],
+['Commercials','Vendor concentration risk','One vendor for CRM, collaboration and analytics if you buy the suite','One vendor for identity, productivity, cloud, CRM and ERP','sf','Microsoft concentration is deeper and harder to unwind'],
+['Commercials','Exit difficulty','Proprietary metadata, automation and data model','Proprietary metadata, automation and data model','even','Neither makes leaving easy; plan for a decade either way']
+];
+
+var VERDICT = {sf:'Salesforce', ms:'Microsoft', even:'Even', diff:'Different model', depends:'Depends'};
+var f = 'all', q = '', visible = [];
+
+function matches(r){
+  if (f !== 'all' && r[4] !== f) return false;
+  if (q && (r[0]+' '+r[1]+' '+r[2]+' '+r[3]+' '+r[5]).toLowerCase().indexOf(q) === -1) return false;
+  return true;
+}
+function render(){
+  var out = '', last = '';
+  visible = A.filter(matches);
+  visible.forEach(function(r){
+    if (r[0] !== last){ out += '<tr class="grp"><td colspan="5">'+r[0]+'</td></tr>'; last = r[0]; }
+    out += '<tr><td data-label="Capability"><b>'+r[1]+'</b></td>'
+         + '<td data-label="Salesforce">'+r[2]+'</td>'
+         + '<td data-label="Microsoft">'+r[3]+'</td>'
+         + '<td data-label="Verdict"><span class="chip '+r[4]+'">'+VERDICT[r[4]]+'</span></td>'
+         + '<td data-label="Why" class="micro">'+r[5]+'</td></tr>';
+  });
+  document.getElementById('atlasBody').innerHTML = out || '<tr><td colspan="5" class="micro">Nothing matches that filter.</td></tr>';
+  var c = {sf:0, ms:0, even:0, diff:0, depends:0};
+  A.forEach(function(r){ c[r[4]]++; });
+  document.getElementById('cnt').textContent = visible.length + ' of ' + A.length
+    + '  ·  SF ' + c.sf + ' / MS ' + c.ms + ' / even ' + c.even + ' / diff ' + c.diff + ' / depends ' + c.depends;
+  document.querySelectorAll('[data-count]').forEach(function(e){ e.textContent = A.length; });
+}
+document.getElementById('q').addEventListener('input', function(e){ q = e.target.value.toLowerCase().trim(); render(); });
+document.querySelectorAll('.fpill[data-f]').forEach(function(p){
+  p.addEventListener('click', function(){
+    f = p.dataset.f;
+    document.querySelectorAll('.fpill[data-f]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === p)); });
+    render();
+  });
+});
+var strip = function(h){ var d = document.createElement('div'); d.innerHTML = h; return (d.textContent||'').replace(/\s+/g,' ').trim(); };
+document.getElementById('tsvBtn').addEventListener('click', function(){
+  var btn = this;
+  var tsv = 'Domain\tCapability\tSalesforce\tMicrosoft\tVerdict\tWhy\n'
+    + visible.map(function(r){ return [strip(r[0]),strip(r[1]),strip(r[2]),strip(r[3]),VERDICT[r[4]],strip(r[5])].join('\t'); }).join('\n');
+  var done = function(ok){ btn.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function(){ btn.textContent = 'Copy as TSV'; }, 1600); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(tsv).then(function(){ done(true); }, function(){ done(false); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = tsv; document.body.appendChild(ta); ta.select();
+    try { done(document.execCommand('copy')); } catch(err) { done(false); }
+    document.body.removeChild(ta);
+  }
+});
+
+/* ═══════════ ECONOMICS ═══════════ */
+var money = function(v){ return '$' + Math.round(v).toLocaleString('en-US'); };
+function val(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; }
+function set(id, txt){ var e = document.getElementById(id); if (e) e.textContent = txt; }
+function meters(a, b, av, bv){
+  var max = Math.max(av, bv, 1);
+  document.getElementById(a).style.width = Math.max(2, av / max * 100) + '%';
+  document.getElementById(b).style.width = Math.max(2, bv / max * 100) + '%';
+}
+function verdictNote(el, sf, ms, users, extra){
+  var hi = sf >= ms ? 'Salesforce' : 'Microsoft';
+  var lo = sf >= ms ? 'Microsoft' : 'Salesforce';
+  var ratio = Math.min(sf, ms) > 0 ? Math.max(sf, ms) / Math.min(sf, ms) : 0;
+  document.getElementById(el).innerHTML = '<b>At ' + users.toLocaleString('en-US') + ' users, on these inputs:</b> '
+    + 'Salesforce ' + money(sf) + ' against Microsoft ' + money(ms) + ', ' + hi + ' is '
+    + ratio.toFixed(2) + '× ' + lo + '. ' + extra;
+}
+
+function econA(){
+  var users = Math.max(1, val('a_users'));
+  var sfRate = val('a_sf'), sfPct = val('a_sfpct');
+  var sfDisc = 1 - Math.min(90, Math.max(0, val('a_sfdisc'))) / 100;
+  var msRate = val('a_ms'), bi = val('a_bi'), gb = val('a_gb');
+  var msDisc = 1 - Math.min(90, Math.max(0, val('a_msdisc'))) / 100;
+
+  var sfBase = users * sfRate * 12 * sfDisc;
+  var sfAdd = sfBase * sfPct / 100;
+  var sf = sfBase + sfAdd;
+  var msBase = users * msRate * 12 * msDisc;
+  var biC = users * bi * 12 * msDisc;
+  var gbC = gb * 40 * 12 * msDisc;
+  var ms = msBase + biC + gbC;
+
+  set('a_sfPrice', money(sf)); set('a_msPrice', money(ms));
+  set('a_sfBase', '$' + sfRate + '/user/mo → ' + money(sfBase));
+  set('a_sfAdd', sfPct ? sfPct + '% of net → ' + money(sfAdd) : 'None entered');
+  set('a_sfApi', sfRate === 175
+    ? (100000 + users * 1000).toLocaleString('en-US') + ' calls / 24h, org-pooled'
+    : sfRate === 350
+      ? (100000 + users * 5000).toLocaleString('en-US') + ' calls / 24h, org-pooled'
+      : 'Confirm edition entitlement or API add-on');
+  set('a_msBase', '$' + msRate + '/user/mo → ' + money(msBase));
+  set('a_biYear', bi ? '$' + bi + '/user/mo → ' + money(biC) : 'Not included');
+  set('a_gbYear', gb ? gb + ' GB × $40/mo → ' + money(gbC) : 'Within entitlement');
+  set('a_msApi', (users * 40000).toLocaleString('en-US') + ' allocated requests / 24h across qualifying users');
+  meters('a_sfMeter', 'a_msMeter', sf, ms);
+  verdictNote('a_note', sf, ms, users,
+    'Neither figure includes implementation, integration or people, and both exclude the modules each vendor sells separately. '
+    + 'Change the two discount fields before you read anything into the gap, at this size both vendors discount, and the list-price ratio rarely survives a negotiation intact.');
+}
+
+function econC(){
+  var users = Math.max(0, val('c_users'));
+  var sfRate = val('c_sf'), gb = val('c_gb');
+  var sfDisc = 1 - Math.min(90, Math.max(0, val('c_sfdisc'))) / 100;
+  var msRate = val('c_ms');
+  var msDisc = 1 - Math.min(90, Math.max(0, val('c_msdisc'))) / 100;
+
+  var sf = users * sfRate * 12 * sfDisc;
+  var msBase = users * msRate * 12 * msDisc;
+  var gbC = gb * 40 * 12 * msDisc;
+  var ms = msBase + gbC;
+
+  set('c_sfPrice', money(sf)); set('c_msPrice', money(ms));
+  set('c_sfBase', '$' + sfRate + '/user/mo → ' + money(sf));
+  set('c_sfObj', sfRate === 25 ? '10 custom objects' : '110 custom objects');
+  set('c_msBase', '$' + msRate + '/user/mo → ' + money(msBase));
+  set('c_gbYear', gb ? gb + ' GB × $40/mo → ' + money(gbC) : 'Within the per-seat accrual');
+  meters('c_sfMeter', 'c_msMeter', sf, ms);
+  var warn = (msRate === 14 && users < 2000)
+    ? ' The $14 rate needs at least 2,000 seats. Switch to $22 for a rate available below that minimum.'
+    : '';
+  verdictNote('c_note', sf, ms, users,
+    'Neither line buys a CRM. The question this scenario answers is what it costs to give a population a place to build internal '
+    + 'applications, and the object ceiling on the Salesforce side is the constraint that decides whether $25 is real or whether '
+    + 'the answer is $100.' + warn);
+}
+
+function econB(){
+  var users = Math.max(0, val('b_users'));
+  var plat = Math.max(0, val('b_plat')), platRate = val('b_platrate');
+  var sfRate = val('b_sf'), sfPct = val('b_sfpct');
+  var sfDisc = 1 - Math.min(90, Math.max(0, val('b_sfdisc'))) / 100;
+  var msRate = val('b_ms');
+  var team = Math.max(0, val('b_team')), teamRate = val('b_teamrate');
+  var apps = Math.max(0, val('b_apps'));
+  var biUsers = Math.max(0, val('b_biusers')), bi = val('b_bi');
+  var msDisc = 1 - Math.min(90, Math.max(0, val('b_msdisc'))) / 100;
+  var ext = Math.max(0, val('b_ext')), model = document.getElementById('b_extmodel').value;
+  var logins = Math.max(0, val('b_logins'));
+  var extDisc = 1 - Math.min(90, Math.max(0, val('b_extdisc'))) / 100;
+  var portalDisc = 1 - Math.min(90, Math.max(0, val('b_portaldisc'))) / 100;
+
+  var sfBase = users * sfRate * 12 * sfDisc;
+  var sfPlat = plat * platRate * 12 * sfDisc;
+  var sfAdd = (sfBase + sfPlat) * sfPct / 100;
+  var sfExtMonthly = model === 'login' ? ext * logins * 4 : ext * 10;
+  var sfExt = sfExtMonthly * 12 * extDisc;
+  var sf = sfBase + sfPlat + sfAdd + sfExt;
+
+  var msBase = users * msRate * 12 * msDisc;
+  var msTeam = team * teamRate * 12 * msDisc;
+  var msApps = apps * 22 * 12 * msDisc;
+  var biC = biUsers * bi * 12 * msDisc;
+  var packs = Math.ceil(ext / 100);
+  var extC = packs * 200 * 12 * portalDisc;
+  var ms = msBase + msTeam + msApps + biC + extC;
+
+  var sfPop = users + plat;
+  var msPop = users + team + apps;
+
+  set('b_sfPrice', money(sf)); set('b_msPrice', money(ms));
+  set('b_sfBase', users ? users.toLocaleString('en-US') + ' × $' + sfRate + '/mo → ' + money(sfBase) : 'None');
+  set('b_sfPlat', plat ? plat.toLocaleString('en-US') + ' × $' + platRate + '/mo → ' + money(sfPlat) : 'None');
+  set('b_sfAdd', sfPct ? sfPct + '% of net licence → ' + money(sfAdd) : 'None entered');
+  set('b_sfExt', ext ? (model === 'login'
+      ? ext.toLocaleString('en-US') + ' × ' + logins + ' logins × $4 → ' + money(sfExt)
+      : ext.toLocaleString('en-US') + ' × $10/mo → ' + money(sfExt)) : 'No community modelled');
+  set('b_sfPop', sfPop.toLocaleString('en-US'));
+  set('b_msBase', users ? users.toLocaleString('en-US') + ' × $' + msRate + '/mo → ' + money(msBase) : 'None');
+  set('b_msTeam', team ? team.toLocaleString('en-US') + ' × $' + teamRate + '/mo → ' + money(msTeam) : 'None');
+  set('b_msApps', apps ? apps.toLocaleString('en-US') + ' × $22/mo → ' + money(msApps) : 'None');
+  set('b_biYear', (biUsers && bi) ? biUsers.toLocaleString('en-US') + ' × $' + bi + '/mo → ' + money(biC) : 'Not included');
+  set('b_extYear', ext ? packs + ' packs × $200/mo → ' + money(extC) : 'No community modelled');
+  set('b_msPop', msPop.toLocaleString('en-US'));
+  meters('b_sfMeter', 'b_msMeter', sf, ms);
+  var populationWarning = sfPop === msPop
+    ? 'Both columns cover the same internal population.'
+    : '<b>Population warning:</b> Salesforce covers ' + sfPop.toLocaleString('en-US') + ' internal users and Microsoft covers ' + msPop.toLocaleString('en-US') + '. Align the role counts before comparing totals.';
+  var hi = sf >= ms ? 'Salesforce' : 'Microsoft';
+  var lo = sf >= ms ? 'Microsoft' : 'Salesforce';
+  var ratio = Math.min(sf, ms) > 0 ? Math.max(sf, ms) / Math.min(sf, ms) : 0;
+  document.getElementById('b_note').innerHTML = populationWarning + ' On these inputs, Salesforce is ' + money(sf)
+    + ' and Microsoft is ' + money(ms) + '. ' + hi + ' is ' + ratio.toFixed(2) + '× ' + lo
+    + '. Change the role mix before the discount. Neither column includes CPQ, marketing, field service or AI consumption.';
+}
+
+['a_users','a_sf','a_sfpct','a_sfdisc','a_ms','a_bi','a_gb','a_msdisc'].forEach(function(id){
+  var el = document.getElementById(id);
+  el.addEventListener('input', econA); el.addEventListener('change', econA);
+});
+['c_users','c_sf','c_sfdisc','c_ms','c_gb','c_msdisc'].forEach(function(id){
+  var el = document.getElementById(id);
+  el.addEventListener('input', econC); el.addEventListener('change', econC);
+});
+['b_users','b_sf','b_plat','b_platrate','b_sfpct','b_sfdisc','b_ms','b_team','b_teamrate','b_apps',
+ 'b_biusers','b_bi','b_msdisc','b_ext','b_extmodel','b_logins','b_extdisc','b_portaldisc'].forEach(function(id){
+  var el = document.getElementById(id);
+  el.addEventListener('input', econB); el.addEventListener('change', econB);
+});
+econA(); econB(); econC();
+
+var opened = [];
+window.addEventListener('beforeprint', function(){
+  opened = [];
+  document.querySelectorAll('details:not([open])').forEach(function(d){ d.open = true; opened.push(d); });
+});
+window.addEventListener('afterprint', function(){ opened.forEach(function(d){ d.open = false; }); opened = []; });
+
+render();
+})();
+</script>
+</body>
+</html>
